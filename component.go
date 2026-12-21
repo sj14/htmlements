@@ -1,4 +1,6 @@
-// Package htmlements composes streaming HTML components.
+// Package htmlements composes streaming HTML components. Build elements with
+// the html and svg subpackages, then call Component.Render for an io.Writer
+// or Render for an HTTP response.
 package htmlements
 
 import (
@@ -9,10 +11,16 @@ import (
 	"strings"
 )
 
+// Component writes HTML to a stream. Implementations should honor context
+// cancellation and return the first error. Output may already have been
+// written when rendering fails.
 type Component interface {
 	Render(context.Context, io.Writer) error
 }
 
+// ComponentFunc adapts a function to Component. It checks for cancellation
+// before calling the function. Bytes written directly to the writer are
+// not escaped; render dynamic text with html.Text or an element's Text field.
 type ComponentFunc func(context.Context, io.Writer) error
 
 func (f ComponentFunc) Render(ctx context.Context, w io.Writer) error {

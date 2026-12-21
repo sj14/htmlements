@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5a: Praxisbenchmark, Rendering, HTML-Semantik und erste Sicherheitsprüfung bearbeitet.
-Als Nächstes: Dokumentation und Beispiele.** Die Nummern
+**v0.5a abgeschlossen. Als Nächstes: v0.5b – gemeinsame UI und Layout
+in darts-o-mat migrieren.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -76,9 +76,10 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
    URL-Behandlung für die unterstützten URL-Attribute. Attribute wie
    `srcset` erfordern eigene Regeln. Seltene Textattribute wie `commandfor`
    und `accept-charset` bleiben über `h.Extra` verfügbar.
-6. **Dokumentation und Beispiele (1–2).** Öffentliche API, normale Go-
-   Verzweigungen, Context und eigene Komponenten unabhängig von darts-o-mat
-   zeigen. Gepuffertes HTTP-Rendering nur bei konkretem Bedarf ergänzen.
+6. **Dokumentation und Beispiele (abgeschlossen).** README und Go-Dokumentation
+   zeigen normale Go-Verzweigungen, eigene Komponenten und Request-Context.
+   `go test -v -run '^Example' .` prüft die HTML-Ausgabe der drei Beispiele
+   in `example_test.go`. Gepuffertes HTTP-Rendering nur bei konkretem Bedarf ergänzen.
 
 **Kontrollfluss:** Für Alternativen ein normales `if/else` verwenden, das vor
 `.With(...)` eine `m.Component` auswählt, oder früh aus einer wiederverwendbaren

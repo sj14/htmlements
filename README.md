@@ -5,11 +5,11 @@ standard library and needs no generation step.
 
 ```go
 import (
-    "github.com/sj14/htmlements"
+    m "github.com/sj14/htmlements"
     h "github.com/sj14/htmlements/html"
 )
 
-func Profile(name, link string) htmlements.Component {
+func Profile(name, link string) m.Component {
     return h.Div{Class: "profile"}.With(
         h.H2{Text: name},
         h.A{Href: link, Text: "Profile"},
@@ -23,7 +23,7 @@ for nested components. Optional children stay inline:
 ```go
 return h.Div{}.With(
     h.H2{Text: name},
-    htmlements.If(info != "", h.P{Class: "notice", Text: info}),
+    m.If(info != "", h.P{Class: "notice", Text: info}),
 )
 ```
 
@@ -36,7 +36,7 @@ base := h.P{Text: "Hello "}.With(h.Strong{Text: name})
 greeting := base.With(h.Text("!"))
 ```
 
-Pass a `[]htmlements.Component` with `.With(children...)` for a dynamic list.
+Pass a `[]m.Component` with `.With(children...)` for a dynamic list.
 Void elements and external scripts have no content fields.
 
 Use `Text` for dynamic content in `Title`, `Textarea` and `Noscript`.
@@ -45,15 +45,39 @@ Browsers treat markup inside `title` and `textarea` as text. In a body
 literal when scripting is enabled. `.With` renders children as supplied;
 custom components are trusted code and must escape their own output.
 
-`If` skips rendering, not construction. Use a Go `if` when a child is
-expensive to construct or depends on a pointer being non-nil.
+## Choosing and rendering components
+
+`m.If` skips rendering, not construction. Use a Go `if` when a child is
+expensive to construct or depends on a pointer being non-nil. Return
+`m.Component` when the branches produce different element types:
+
+```go
+func account(name string) m.Component {
+    if name == "" {
+        return h.A{Href: "/login", Text: "Sign in"}
+    }
+    return h.Span{Text: "Hello, "}.With(h.Strong{Text: name})
+}
+```
+
+Use the result like any other child: `h.Nav{}.With(account(name))`.
+If a function always builds the same element, return its concrete type
+to let callers append children with `.With(...)`.
 
 Call `component.Render(ctx, w)` with an `io.Writer`. Text and attributes are
 escaped. Links accept relative references and HTTP(S) URLs. Rendering may
 return an error after earlier elements have been written.
 
-`htmlements.For` takes a slice and `htmlements.Each` takes an `iter.Seq`.
-`htmlements.EachErr` accepts `iter.Seq2[T, error]` and stops on a source error.
+Use `m.WithContext` when the view depends on the context at render time.
+Use `m.ComponentFunc` when rendering itself needs to return an error, for
+example while loading data. Pass `ctx` and `w` through to the child’s
+`Render` method so escaping and error handling stay with the element.
+See the [executable examples](example_test.go) or run `go test -v -run '^Example' .`.
+
+## Streaming lists
+
+`m.For` takes a slice and `m.Each` takes an `iter.Seq`.
+`m.EachErr` accepts `iter.Seq2[T, error]` and stops on a source error.
 All three build one child at a time. When the callback always returns the
 same element type, return it directly (e.g. `func(name string) h.H2`) to
 avoid allocating an interface copy per item. See [the example](examples/main.go) for a
