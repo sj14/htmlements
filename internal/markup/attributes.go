@@ -23,17 +23,27 @@ var (
 type Data map[string]string
 
 type Builder struct {
+	tag  string
 	buf  strings.Builder
 	err  error
 	seen map[string]bool
 }
 
-func NewBuilder(ext m.Attributes) Builder {
-	var b Builder
+func NewBuilder(tag string, ext m.Attributes) Builder {
+	b := Builder{tag: tag}
 	if ext != nil {
 		b.seen = make(map[string]bool)
 	}
 	return b
+}
+
+// Keep attribute-free tags allocation-free. On the first attribute, reserve
+// space for the whole tag including its closing bracket.
+func (b *Builder) start(attributeLen int) {
+	if b.buf.Len() == 0 && b.tag != "" {
+		b.buf.Grow(len(b.tag) + attributeLen)
+		b.buf.WriteString(strings.TrimSuffix(b.tag, ">"))
+	}
 }
 
 func (b *Builder) record(name string) {
@@ -48,8 +58,12 @@ func (b *Builder) record(name string) {
 
 func (b *Builder) Value(name, value string) {
 	b.record(name)
-	b.buf.WriteString(` ` + name + `="`)
-	b.buf.WriteString(html.EscapeString(value))
+	escaped := html.EscapeString(value)
+	b.start(len(name) + len(escaped) + len(` =""`))
+	b.buf.WriteByte(' ')
+	b.buf.WriteString(name)
+	b.buf.WriteString(`="`)
+	b.buf.WriteString(escaped)
 	b.buf.WriteByte('"')
 }
 
@@ -62,7 +76,9 @@ func (b *Builder) Add(name, value string) {
 func (b *Builder) Flag(name string, enabled bool) {
 	if enabled {
 		b.record(name)
-		b.buf.WriteString(" " + name)
+		b.start(1 + len(name))
+		b.buf.WriteByte(' ')
+		b.buf.WriteString(name)
 	}
 }
 
@@ -129,7 +145,7 @@ func (b *Builder) Data(data Data) {
 	}
 }
 
-func (b *Builder) Open(tag string, ext m.Attributes) (Text, error) {
+func (b *Builder) Open(ext m.Attributes) (Text, error) {
 	if b.err != nil {
 		return "", b.err
 	}
@@ -142,10 +158,14 @@ func (b *Builder) Open(tag string, ext m.Attributes) (Text, error) {
 		if extra.b.err != nil {
 			return "", extra.b.err
 		}
-		b.buf.WriteString(extra.b.buf.String())
+		if extra.b.buf.Len() > 0 {
+			b.start(extra.b.buf.Len())
+			b.buf.WriteString(extra.b.buf.String())
+		}
 	}
 	if b.buf.Len() == 0 {
-		return Text(tag), nil
+		return Text(b.tag), nil
 	}
-	return Text(strings.TrimSuffix(tag, ">") + b.buf.String() + ">"), nil
+	b.buf.WriteByte('>')
+	return Text(b.buf.String()), nil
 }

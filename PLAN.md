@@ -9,11 +9,11 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**Der v0.5-Pilot ist abgeschlossen und die Lesbarkeit positiv bewertet.
-Als Nächstes: reproduzierbare Praxisbenchmarks in htmlements.** Die Nummern
+**v0.5a: Praxisbenchmark und erste Optimierung der öffnenden Tags umgesetzt.
+Als Nächstes: Interface-Kopien und `.With(...)` getrennt messen.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
-- `htmlements`: `main`, letzter Code-Commit `1d2fd2f`. Eigene abgeschlossene
+- `htmlements`: `main`. Eigene abgeschlossene
   Änderungen hier selbständig committen. [README.md](README.md) und Beispiele
   zeigen die aktuelle API.
 - `../darts-o-mat`: `migration/htmlements`, Pilot mit ausdrücklicher Freigabe
@@ -48,13 +48,11 @@ des privaten Moduls benötigt Zugriff auf das Repository und eine passende
 Die Architektur beibehalten. Die folgenden Arbeitspakete in dieser Reihenfolge
 angehen (Schätzungen in Personentagen, zusammen 6,5–14):
 
-1. **Praxisbenchmarks (0,5–1).** Im separaten Benchmarkmodul eine eigenständige
-   Seite mit Formularen, Klassen, optionalen Abschnitten und 0, 10 und 100
-   Einträgen ergänzen. Gleichwertige Ausgabe vor dem Zeitlauf prüfen. Aufbau
-   und Rendering gemeinsam sowie getrennt messen. Keine Abhängigkeit der
-   Bibliothek von darts-o-mat. Messwerte des Piloten siehe unten.
-2. **Rendering und Allokationen (1–3).** Zuerst Attributpuffer und die zweite
-   String-Konstruktion in `markup.Builder.Open` untersuchen. Danach Kosten von
+1. **Praxisbenchmarks (0,5–1), erledigt.** `BenchmarkPage` in `benchmarks/`
+   vergleicht eine Bücherliste mit 0, 10 und 100 Einträgen in vier Renderern.
+   Aufbau und Rendering getrennt und gemeinsam messen, siehe README.
+2. **Rendering und Allokationen (1–3), begonnen.** Der Attributpuffer enthält
+   jetzt den ganzen öffnenden Tag. Als Nächstes Kosten von
    Interface-Kopien großer Structs und der ersten `.With(...)`-Verwendung
    isolieren. Änderungen einzeln messen. Direkt zugängliche Attribute,
    unabhängige Kinder-Slices, Streaming und Fehler vor dem öffnenden Tag erhalten.
@@ -304,6 +302,12 @@ Bei 100 Freunden entfielen im `alloc_space`-Profil 32 % auf
 Das sind Allokationsstellen, keine Zuordnung der gesamten Kosten zu Ursachen.
 
 ### Bibliotheksbenchmarks
+
+`BenchmarkPage/books=100/htmlements/combined` vor (`1b2a663`) und nach
+der Tag-Optimierung: 2.715 → 1.908 Allokationen, 217.648 → 198.872 B/op,
+Median aus drei lokalen 350-ms-Läufen 466 → 340 µs. Beim Pilot mit 100
+Freunden sank der Aufwand im temporären Overlay von rund 6.070 auf 4.858
+Allokationen und von 492 auf 439 KB/op. Keine festen Zeitziele daraus ableiten.
 
 Lokale Einzelmessungen nach `1d2fd2f`, keine Zielwerte: Board ohne Heatmap
 live ca. 291 µs und 124 KB, mit vorbereiteter Oberfläche ca. 3,85 µs und 2 KB,

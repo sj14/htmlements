@@ -69,7 +69,7 @@ type HTML struct {
 }
 
 func (a *HTML) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<html>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -87,7 +87,7 @@ func (a *HTML) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<html>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a HTML) Render(ctx context.Context, w io.Writer) error {
@@ -120,7 +120,7 @@ type Head struct {
 }
 
 func (a *Head) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<head>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -138,7 +138,7 @@ func (a *Head) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<head>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Head) Render(ctx context.Context, w io.Writer) error {
@@ -171,7 +171,7 @@ type Body struct {
 }
 
 func (a *Body) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<body>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -189,7 +189,7 @@ func (a *Body) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<body>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Body) Render(ctx context.Context, w io.Writer) error {
@@ -222,7 +222,7 @@ type Header struct {
 }
 
 func (a *Header) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<header>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -240,7 +240,7 @@ func (a *Header) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<header>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Header) Render(ctx context.Context, w io.Writer) error {
@@ -273,7 +273,7 @@ type Footer struct {
 }
 
 func (a *Footer) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<footer>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -291,7 +291,7 @@ func (a *Footer) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<footer>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Footer) Render(ctx context.Context, w io.Writer) error {
@@ -324,7 +324,7 @@ type Main struct {
 }
 
 func (a *Main) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<main>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -342,7 +342,7 @@ func (a *Main) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<main>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Main) Render(ctx context.Context, w io.Writer) error {
@@ -375,7 +375,7 @@ type Nav struct {
 }
 
 func (a *Nav) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<nav>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -393,7 +393,7 @@ func (a *Nav) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<nav>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Nav) Render(ctx context.Context, w io.Writer) error {
@@ -426,7 +426,7 @@ type Section struct {
 }
 
 func (a *Section) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<section>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -444,7 +444,7 @@ func (a *Section) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<section>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Section) Render(ctx context.Context, w io.Writer) error {
@@ -477,7 +477,7 @@ type Article struct {
 }
 
 func (a *Article) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<article>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -495,7 +495,7 @@ func (a *Article) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<article>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Article) Render(ctx context.Context, w io.Writer) error {
@@ -528,7 +528,7 @@ type Aside struct {
 }
 
 func (a *Aside) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<aside>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -546,7 +546,7 @@ func (a *Aside) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<aside>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Aside) Render(ctx context.Context, w io.Writer) error {
@@ -579,7 +579,7 @@ type Address struct {
 }
 
 func (a *Address) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<address>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -597,7 +597,7 @@ func (a *Address) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<address>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Address) Render(ctx context.Context, w io.Writer) error {
@@ -630,7 +630,7 @@ type H1 struct {
 }
 
 func (a *H1) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h1>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -648,7 +648,7 @@ func (a *H1) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h1>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H1) Render(ctx context.Context, w io.Writer) error {
@@ -681,7 +681,7 @@ type H2 struct {
 }
 
 func (a *H2) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h2>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -699,7 +699,7 @@ func (a *H2) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h2>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H2) Render(ctx context.Context, w io.Writer) error {
@@ -732,7 +732,7 @@ type H3 struct {
 }
 
 func (a *H3) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h3>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -750,7 +750,7 @@ func (a *H3) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h3>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H3) Render(ctx context.Context, w io.Writer) error {
@@ -783,7 +783,7 @@ type H4 struct {
 }
 
 func (a *H4) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h4>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -801,7 +801,7 @@ func (a *H4) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h4>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H4) Render(ctx context.Context, w io.Writer) error {
@@ -834,7 +834,7 @@ type H5 struct {
 }
 
 func (a *H5) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h5>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -852,7 +852,7 @@ func (a *H5) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h5>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H5) Render(ctx context.Context, w io.Writer) error {
@@ -885,7 +885,7 @@ type H6 struct {
 }
 
 func (a *H6) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<h6>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -903,7 +903,7 @@ func (a *H6) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<h6>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a H6) Render(ctx context.Context, w io.Writer) error {
@@ -936,7 +936,7 @@ type Div struct {
 }
 
 func (a *Div) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<div>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -954,7 +954,7 @@ func (a *Div) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<div>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Div) Render(ctx context.Context, w io.Writer) error {
@@ -987,7 +987,7 @@ type P struct {
 }
 
 func (a *P) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<p>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1005,7 +1005,7 @@ func (a *P) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<p>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a P) Render(ctx context.Context, w io.Writer) error {
@@ -1038,7 +1038,7 @@ type Span struct {
 }
 
 func (a *Span) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<span>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1056,7 +1056,7 @@ func (a *Span) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<span>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Span) Render(ctx context.Context, w io.Writer) error {
@@ -1089,7 +1089,7 @@ type Strong struct {
 }
 
 func (a *Strong) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<strong>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1107,7 +1107,7 @@ func (a *Strong) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<strong>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Strong) Render(ctx context.Context, w io.Writer) error {
@@ -1140,7 +1140,7 @@ type Em struct {
 }
 
 func (a *Em) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<em>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1158,7 +1158,7 @@ func (a *Em) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<em>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Em) Render(ctx context.Context, w io.Writer) error {
@@ -1191,7 +1191,7 @@ type B struct {
 }
 
 func (a *B) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<b>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1209,7 +1209,7 @@ func (a *B) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<b>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a B) Render(ctx context.Context, w io.Writer) error {
@@ -1242,7 +1242,7 @@ type I struct {
 }
 
 func (a *I) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<i>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1260,7 +1260,7 @@ func (a *I) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<i>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a I) Render(ctx context.Context, w io.Writer) error {
@@ -1293,7 +1293,7 @@ type U struct {
 }
 
 func (a *U) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<u>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1311,7 +1311,7 @@ func (a *U) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<u>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a U) Render(ctx context.Context, w io.Writer) error {
@@ -1344,7 +1344,7 @@ type S struct {
 }
 
 func (a *S) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<s>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1362,7 +1362,7 @@ func (a *S) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<s>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a S) Render(ctx context.Context, w io.Writer) error {
@@ -1395,7 +1395,7 @@ type Small struct {
 }
 
 func (a *Small) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<small>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1413,7 +1413,7 @@ func (a *Small) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<small>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Small) Render(ctx context.Context, w io.Writer) error {
@@ -1446,7 +1446,7 @@ type Sub struct {
 }
 
 func (a *Sub) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<sub>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1464,7 +1464,7 @@ func (a *Sub) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<sub>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Sub) Render(ctx context.Context, w io.Writer) error {
@@ -1497,7 +1497,7 @@ type Sup struct {
 }
 
 func (a *Sup) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<sup>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1515,7 +1515,7 @@ func (a *Sup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<sup>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Sup) Render(ctx context.Context, w io.Writer) error {
@@ -1548,7 +1548,7 @@ type Mark struct {
 }
 
 func (a *Mark) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<mark>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1566,7 +1566,7 @@ func (a *Mark) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<mark>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Mark) Render(ctx context.Context, w io.Writer) error {
@@ -1599,7 +1599,7 @@ type Code struct {
 }
 
 func (a *Code) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<code>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1617,7 +1617,7 @@ func (a *Code) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<code>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Code) Render(ctx context.Context, w io.Writer) error {
@@ -1650,7 +1650,7 @@ type Pre struct {
 }
 
 func (a *Pre) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<pre>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1668,7 +1668,7 @@ func (a *Pre) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<pre>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Pre) Render(ctx context.Context, w io.Writer) error {
@@ -1701,7 +1701,7 @@ type Kbd struct {
 }
 
 func (a *Kbd) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<kbd>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1719,7 +1719,7 @@ func (a *Kbd) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<kbd>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Kbd) Render(ctx context.Context, w io.Writer) error {
@@ -1752,7 +1752,7 @@ type Samp struct {
 }
 
 func (a *Samp) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<samp>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1770,7 +1770,7 @@ func (a *Samp) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<samp>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Samp) Render(ctx context.Context, w io.Writer) error {
@@ -1803,7 +1803,7 @@ type Var struct {
 }
 
 func (a *Var) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<var>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1821,7 +1821,7 @@ func (a *Var) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<var>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Var) Render(ctx context.Context, w io.Writer) error {
@@ -1854,7 +1854,7 @@ type Abbr struct {
 }
 
 func (a *Abbr) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<abbr>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1872,7 +1872,7 @@ func (a *Abbr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<abbr>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Abbr) Render(ctx context.Context, w io.Writer) error {
@@ -1905,7 +1905,7 @@ type Cite struct {
 }
 
 func (a *Cite) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<cite>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1923,7 +1923,7 @@ func (a *Cite) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<cite>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Cite) Render(ctx context.Context, w io.Writer) error {
@@ -1956,7 +1956,7 @@ type Bdi struct {
 }
 
 func (a *Bdi) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<bdi>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -1974,7 +1974,7 @@ func (a *Bdi) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<bdi>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Bdi) Render(ctx context.Context, w io.Writer) error {
@@ -2007,7 +2007,7 @@ type Bdo struct {
 }
 
 func (a *Bdo) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<bdo>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2025,7 +2025,7 @@ func (a *Bdo) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<bdo>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Bdo) Render(ctx context.Context, w io.Writer) error {
@@ -2058,7 +2058,7 @@ type Ruby struct {
 }
 
 func (a *Ruby) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<ruby>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2076,7 +2076,7 @@ func (a *Ruby) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<ruby>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Ruby) Render(ctx context.Context, w io.Writer) error {
@@ -2109,7 +2109,7 @@ type Rt struct {
 }
 
 func (a *Rt) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<rt>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2127,7 +2127,7 @@ func (a *Rt) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<rt>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Rt) Render(ctx context.Context, w io.Writer) error {
@@ -2160,7 +2160,7 @@ type Rp struct {
 }
 
 func (a *Rp) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<rp>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2178,7 +2178,7 @@ func (a *Rp) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<rp>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Rp) Render(ctx context.Context, w io.Writer) error {
@@ -2208,7 +2208,7 @@ type Wbr struct {
 }
 
 func (a *Wbr) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<wbr>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2226,7 +2226,7 @@ func (a *Wbr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<wbr>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Wbr) Render(ctx context.Context, w io.Writer) error {
@@ -2251,7 +2251,7 @@ type Br struct {
 }
 
 func (a *Br) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<br>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2269,7 +2269,7 @@ func (a *Br) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<br>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Br) Render(ctx context.Context, w io.Writer) error {
@@ -2294,7 +2294,7 @@ type Hr struct {
 }
 
 func (a *Hr) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<hr>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2312,7 +2312,7 @@ func (a *Hr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<hr>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Hr) Render(ctx context.Context, w io.Writer) error {
@@ -2340,7 +2340,7 @@ type Ul struct {
 }
 
 func (a *Ul) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<ul>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2358,7 +2358,7 @@ func (a *Ul) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<ul>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Ul) Render(ctx context.Context, w io.Writer) error {
@@ -2391,7 +2391,7 @@ type Dl struct {
 }
 
 func (a *Dl) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<dl>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2409,7 +2409,7 @@ func (a *Dl) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<dl>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Dl) Render(ctx context.Context, w io.Writer) error {
@@ -2442,7 +2442,7 @@ type Dt struct {
 }
 
 func (a *Dt) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<dt>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2460,7 +2460,7 @@ func (a *Dt) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<dt>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Dt) Render(ctx context.Context, w io.Writer) error {
@@ -2493,7 +2493,7 @@ type Dd struct {
 }
 
 func (a *Dd) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<dd>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2511,7 +2511,7 @@ func (a *Dd) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<dd>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Dd) Render(ctx context.Context, w io.Writer) error {
@@ -2544,7 +2544,7 @@ type Figure struct {
 }
 
 func (a *Figure) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<figure>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2562,7 +2562,7 @@ func (a *Figure) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<figure>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Figure) Render(ctx context.Context, w io.Writer) error {
@@ -2595,7 +2595,7 @@ type Figcaption struct {
 }
 
 func (a *Figcaption) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<figcaption>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2613,7 +2613,7 @@ func (a *Figcaption) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<figcaption>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Figcaption) Render(ctx context.Context, w io.Writer) error {
@@ -2646,7 +2646,7 @@ type Summary struct {
 }
 
 func (a *Summary) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<summary>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2664,7 +2664,7 @@ func (a *Summary) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<summary>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Summary) Render(ctx context.Context, w io.Writer) error {
@@ -2697,7 +2697,7 @@ type Legend struct {
 }
 
 func (a *Legend) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<legend>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2715,7 +2715,7 @@ func (a *Legend) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<legend>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Legend) Render(ctx context.Context, w io.Writer) error {
@@ -2748,7 +2748,7 @@ type Picture struct {
 }
 
 func (a *Picture) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<picture>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2766,7 +2766,7 @@ func (a *Picture) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<picture>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Picture) Render(ctx context.Context, w io.Writer) error {
@@ -2799,7 +2799,7 @@ type Datalist struct {
 }
 
 func (a *Datalist) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<datalist>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2817,7 +2817,7 @@ func (a *Datalist) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<datalist>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Datalist) Render(ctx context.Context, w io.Writer) error {
@@ -2850,7 +2850,7 @@ type Noscript struct {
 }
 
 func (a *Noscript) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<noscript>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2868,7 +2868,7 @@ func (a *Noscript) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<noscript>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Noscript) Render(ctx context.Context, w io.Writer) error {
@@ -2902,7 +2902,7 @@ type Li struct {
 }
 
 func (a *Li) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<li>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2922,7 +2922,7 @@ func (a *Li) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<li>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Li) Render(ctx context.Context, w io.Writer) error {
@@ -2955,7 +2955,7 @@ type Title struct {
 }
 
 func (a *Title) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<title>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -2973,7 +2973,7 @@ func (a *Title) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<title>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Title) Render(ctx context.Context, w io.Writer) error {
@@ -3007,7 +3007,7 @@ type Details struct {
 }
 
 func (a *Details) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<details>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3027,7 +3027,7 @@ func (a *Details) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<details>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Details) Render(ctx context.Context, w io.Writer) error {
@@ -3063,7 +3063,7 @@ type Ol struct {
 }
 
 func (a *Ol) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<ol>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3087,7 +3087,7 @@ func (a *Ol) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<ol>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Ol) Render(ctx context.Context, w io.Writer) error {
@@ -3121,7 +3121,7 @@ type Blockquote struct {
 }
 
 func (a *Blockquote) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<blockquote>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3141,7 +3141,7 @@ func (a *Blockquote) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<blockquote>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Blockquote) Render(ctx context.Context, w io.Writer) error {
@@ -3175,7 +3175,7 @@ type Q struct {
 }
 
 func (a *Q) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<q>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3195,7 +3195,7 @@ func (a *Q) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<q>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Q) Render(ctx context.Context, w io.Writer) error {
@@ -3229,7 +3229,7 @@ type Time struct {
 }
 
 func (a *Time) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<time>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3249,7 +3249,7 @@ func (a *Time) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<time>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Time) Render(ctx context.Context, w io.Writer) error {
@@ -3288,7 +3288,7 @@ type A struct {
 }
 
 func (a *A) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<a>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3318,7 +3318,7 @@ func (a *A) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<a>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a A) Render(ctx context.Context, w io.Writer) error {
@@ -3354,7 +3354,7 @@ type Area struct {
 }
 
 func (a *Area) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<area>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3384,7 +3384,7 @@ func (a *Area) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<area>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Area) Render(ctx context.Context, w io.Writer) error {
@@ -3415,7 +3415,7 @@ type Link struct {
 }
 
 func (a *Link) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<link>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3445,7 +3445,7 @@ func (a *Link) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<link>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Link) Render(ctx context.Context, w io.Writer) error {
@@ -3473,7 +3473,7 @@ type Meta struct {
 }
 
 func (a *Meta) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<meta>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3497,7 +3497,7 @@ func (a *Meta) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<meta>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Meta) Render(ctx context.Context, w io.Writer) error {
@@ -3528,7 +3528,7 @@ type Script struct {
 }
 
 func (a *Script) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<script>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3558,7 +3558,7 @@ func (a *Script) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<script>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Script) Render(ctx context.Context, w io.Writer) error {
@@ -3590,7 +3590,7 @@ type Img struct {
 }
 
 func (a *Img) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<img>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3622,7 +3622,7 @@ func (a *Img) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<img>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Img) Render(ctx context.Context, w io.Writer) error {
@@ -3657,7 +3657,7 @@ type Form struct {
 }
 
 func (a *Form) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<form>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3689,7 +3689,7 @@ func (a *Form) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<form>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Form) Render(ctx context.Context, w io.Writer) error {
@@ -3730,7 +3730,7 @@ type Button struct {
 }
 
 func (a *Button) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<button>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3764,7 +3764,7 @@ func (a *Button) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<button>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Button) Render(ctx context.Context, w io.Writer) error {
@@ -3818,7 +3818,7 @@ type Input struct {
 }
 
 func (a *Input) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<input>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3884,7 +3884,7 @@ func (a *Input) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<input>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Input) Render(ctx context.Context, w io.Writer) error {
@@ -3919,7 +3919,7 @@ type Select struct {
 }
 
 func (a *Select) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<select>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -3951,7 +3951,7 @@ func (a *Select) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<select>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Select) Render(ctx context.Context, w io.Writer) error {
@@ -3986,7 +3986,7 @@ type Optgroup struct {
 }
 
 func (a *Optgroup) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<optgroup>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4008,7 +4008,7 @@ func (a *Optgroup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<optgroup>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Optgroup) Render(ctx context.Context, w io.Writer) error {
@@ -4045,7 +4045,7 @@ type Option struct {
 }
 
 func (a *Option) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<option>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4071,7 +4071,7 @@ func (a *Option) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<option>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Option) Render(ctx context.Context, w io.Writer) error {
@@ -4115,7 +4115,7 @@ type Textarea struct {
 }
 
 func (a *Textarea) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<textarea>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4155,7 +4155,7 @@ func (a *Textarea) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<textarea>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Textarea) Render(ctx context.Context, w io.Writer) error {
@@ -4191,7 +4191,7 @@ type Output struct {
 }
 
 func (a *Output) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<output>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4215,7 +4215,7 @@ func (a *Output) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<output>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Output) Render(ctx context.Context, w io.Writer) error {
@@ -4250,7 +4250,7 @@ type Label struct {
 }
 
 func (a *Label) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<label>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4272,7 +4272,7 @@ func (a *Label) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<label>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Label) Render(ctx context.Context, w io.Writer) error {
@@ -4308,7 +4308,7 @@ type Fieldset struct {
 }
 
 func (a *Fieldset) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<fieldset>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4332,7 +4332,7 @@ func (a *Fieldset) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<fieldset>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Fieldset) Render(ctx context.Context, w io.Writer) error {
@@ -4365,7 +4365,7 @@ type Table struct {
 }
 
 func (a *Table) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<table>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4383,7 +4383,7 @@ func (a *Table) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<table>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Table) Render(ctx context.Context, w io.Writer) error {
@@ -4416,7 +4416,7 @@ type Thead struct {
 }
 
 func (a *Thead) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<thead>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4434,7 +4434,7 @@ func (a *Thead) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<thead>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Thead) Render(ctx context.Context, w io.Writer) error {
@@ -4467,7 +4467,7 @@ type Tbody struct {
 }
 
 func (a *Tbody) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<tbody>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4485,7 +4485,7 @@ func (a *Tbody) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<tbody>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Tbody) Render(ctx context.Context, w io.Writer) error {
@@ -4518,7 +4518,7 @@ type Tfoot struct {
 }
 
 func (a *Tfoot) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<tfoot>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4536,7 +4536,7 @@ func (a *Tfoot) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<tfoot>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Tfoot) Render(ctx context.Context, w io.Writer) error {
@@ -4569,7 +4569,7 @@ type Tr struct {
 }
 
 func (a *Tr) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<tr>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4587,7 +4587,7 @@ func (a *Tr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<tr>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Tr) Render(ctx context.Context, w io.Writer) error {
@@ -4620,7 +4620,7 @@ type Caption struct {
 }
 
 func (a *Caption) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<caption>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4638,7 +4638,7 @@ func (a *Caption) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<caption>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Caption) Render(ctx context.Context, w io.Writer) error {
@@ -4674,7 +4674,7 @@ type Td struct {
 }
 
 func (a *Td) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<td>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4698,7 +4698,7 @@ func (a *Td) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<td>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Td) Render(ctx context.Context, w io.Writer) error {
@@ -4736,7 +4736,7 @@ type Th struct {
 }
 
 func (a *Th) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<th>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4764,7 +4764,7 @@ func (a *Th) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<th>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Th) Render(ctx context.Context, w io.Writer) error {
@@ -4795,7 +4795,7 @@ type Col struct {
 }
 
 func (a *Col) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<col>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4815,7 +4815,7 @@ func (a *Col) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<col>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Col) Render(ctx context.Context, w io.Writer) error {
@@ -4844,7 +4844,7 @@ type Colgroup struct {
 }
 
 func (a *Colgroup) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<colgroup>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4864,7 +4864,7 @@ func (a *Colgroup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<colgroup>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Colgroup) Render(ctx context.Context, w io.Writer) error {
@@ -4899,7 +4899,7 @@ type Progress struct {
 }
 
 func (a *Progress) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<progress>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4921,7 +4921,7 @@ func (a *Progress) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<progress>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Progress) Render(ctx context.Context, w io.Writer) error {
@@ -4956,7 +4956,7 @@ type Canvas struct {
 }
 
 func (a *Canvas) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<canvas>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -4978,7 +4978,7 @@ func (a *Canvas) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<canvas>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Canvas) Render(ctx context.Context, w io.Writer) error {
@@ -5019,7 +5019,7 @@ type Video struct {
 }
 
 func (a *Video) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<video>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -5053,7 +5053,7 @@ func (a *Video) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<video>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Video) Render(ctx context.Context, w io.Writer) error {
@@ -5091,7 +5091,7 @@ type Audio struct {
 }
 
 func (a *Audio) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<audio>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -5119,7 +5119,7 @@ func (a *Audio) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<audio>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Audio) Render(ctx context.Context, w io.Writer) error {
@@ -5152,7 +5152,7 @@ type Source struct {
 }
 
 func (a *Source) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<source>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -5176,7 +5176,7 @@ func (a *Source) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<source>", a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a Source) Render(ctx context.Context, w io.Writer) error {

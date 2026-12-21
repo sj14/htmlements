@@ -119,7 +119,7 @@ type {{.Name}} struct {
 }
 
 func (a *{{.Name}}) opening() (markup.Text, error) {
-	b := markup.NewBuilder(a.Ext)
+	b := markup.NewBuilder("<{{.Tag}}>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 	{{range .Fields}}
@@ -146,7 +146,7 @@ func (a *{{.Name}}) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
-	return b.Open("<{{.Tag}}>",a.Ext)
+	return b.Open(a.Ext)
 }
 
 func (a {{.Name}}) Render(ctx context.Context, w io.Writer) error {
