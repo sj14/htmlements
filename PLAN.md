@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5b als `4a61487` committed. v0.5c in darts-o-mat begonnen, noch nicht
-committed. Als Nächstes: Admin- und Informationsseiten.** Die Nummern
+**v0.5b als `4a61487`, erster Teil von v0.5c als `314a21c` committed.
+Admin- und Informationsseiten lokal migriert. Als Nächstes: offene Spiele.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -96,9 +96,12 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
   Adapter mit seinem letzten Aufrufer entfernen. `forms.js` übernimmt
   Sprachwechsel und Bestätigungen auch nach HTMX-Swaps.
 - **v0.5c:** Authentifizierung, Einstellungen, Startseite mit Spielstart und
-  Trainingsvorschau sowie Boardverwaltung lokal migriert. Der Checkbox-Adapter
+  Trainingsvorschau sowie Boardverwaltung als `314a21c` migriert. Der Checkbox-Adapter
   ist entfernt. In 14 Vergleichsfällen stimmten Elemente, Attributwerte und
-  Texte bis auf Leerraum überein. Weiter mit `pages.templ`, `lobbies.templ`,
+  Texte bis auf Leerraum überein. `admin.go` und `pages.go` ersetzen `pages.templ`;
+  `statTile` und `statRow` liegen in `ui.go`. 14 weitere HTML-Vergleiche
+  für Admin, Impressum und Datenschutz (Deutsch und Englisch) stimmten
+  nach Normalisierung überein. Weiter mit `lobbies.templ`,
   `stats.templ`, `seats.templ` und `tournament.templ`. Vor jedem Schritt die Projektregeln
   in `AGENTS.md` und `internal/server/AGENTS.md` lesen, Branch, Arbeitsbaum,
   Frontend-Tests und HTML-Ausgabe prüfen. Danach `make generate`,
