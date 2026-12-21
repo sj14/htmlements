@@ -39,6 +39,12 @@ greeting := base.With(h.Text("!"))
 Pass a `[]htmlements.Component` with `.With(children...)` for a dynamic list.
 Void elements and external scripts have no content fields.
 
+Use `Text` for dynamic content in `Title`, `Textarea` and `Noscript`.
+Browsers treat markup inside `title` and `textarea` as text. In a body
+`noscript`, escaped text is decoded when scripting is disabled and remains
+literal when scripting is enabled. `.With` renders children as supplied;
+custom components are trusted code and must escape their own output.
+
 `If` skips rendering, not construction. Use a Go `if` when a child is
 expensive to construct or depends on a pointer being non-nil.
 

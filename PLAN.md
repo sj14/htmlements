@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5a: Praxisbenchmark, Rendering und HTML-Semantik bearbeitet.
-Als Nächstes: Sicherheitsprüfung und Fuzztests.** Die Nummern
+**v0.5a: Praxisbenchmark, Rendering, HTML-Semantik und erste Sicherheitsprüfung bearbeitet.
+Als Nächstes: Generator und Katalog.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -62,10 +62,13 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
    README. `Label.Form`, `Area.Type` und `Area.Hreflang` entfernt. Chromium
    bestätigte Formularwerte, leeres `pattern`, `download`, `crossorigin`
    und führende Zeilenumbrüche in `textarea` und `pre`.
-4. **Sicherheit (1–2).** URL-Verarbeitung gegen Browser prüfen, Textkontexte
-   (`title`, `textarea`, `noscript`) und Vertrauensgrenzen von Erweiterungen
-   untersuchen. Fuzztests für Text, Attribute, URLs, `Data`, CSS und
-   Erweiterungen ergänzen. Kein allgemeines `RawHTML`.
+4. **Sicherheit (erster Durchlauf abgeschlossen).** `CHROMIUM=chromium go test
+   ./html -run TestBrowserParsing` prüft Links mit HTTPS-Basis und Text in
+   `title`, `textarea` und `noscript` (auch mit deaktiviertem Scripting).
+   `FuzzText`, `FuzzAttributes` (inkl. `Data` und `Extra`), `FuzzURL` (HTML
+   und HTMX) und `FuzzStyle` (CSS-Variablen) jeweils einzeln ausführen,
+   z. B. `go test ./html -fuzz '^FuzzURL$' -fuzztime 30s`. Erweiterungen
+   wählen Attributnamen und die passende Wertprüfung selbst. Kein `RawHTML`.
 5. **Generator und Katalog (2–4).** Abdeckung mit dem HTML-Standard abgleichen,
    Ausnahmen dokumentieren. Strukturierte Go-Metadaten gegen die kompakte
    Feldbeschreibung abwägen. Vollständige Abdeckung ist keine Voraussetzung
