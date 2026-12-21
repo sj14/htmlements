@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5a abgeschlossen. Als Nächstes: v0.5b – gemeinsame UI und Layout
-in darts-o-mat migrieren.** Die Nummern
+**v0.5b lokal umgesetzt, Änderungen in darts-o-mat noch nicht committed.
+Als Nächstes: v0.5c – Authentifizierung, Einstellungen und Startseite.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -36,7 +36,7 @@ und Panels über `templ.WithChildren`. Der Wechsel von 101 Zeilen Vorlage auf
 waren pixelgleich (leer, gefüllt, Deutsch, Startseite). Beim Präsenzwechsel
 ersetzte HTMX nach 30 Sekunden nur `#friend-list`; die Eingabe blieb erhalten.
 
-`go.mod` referenziert `1d2fd2f`. Für lokale Entwicklung in darts-o-mat bei
+`go.mod` referenziert für v0.5b `07e0181`. Für lokale Entwicklung in darts-o-mat bei
 Bedarf `go work init . ../htmlements ./tools` ausführen. `./tools` ist für
 Tailwind nötig. `go.work` und `go.work.sum` lokal lassen. Vor einem Commit
 auch mit `GOWORK=off` gegen die festgelegte Modulversion testen. Der Abruf
@@ -90,8 +90,11 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
 
 ### Danach
 
-- **v0.5b:** Gemeinsame UI und Layout migrieren, Übergangsadapter entfernen,
-  sobald ihre letzten Aufrufer umgestellt sind. Praxisbenchmark wiederholen.
+- **v0.5b (lokal umgesetzt):** `layout.go` und `ui.go` verwenden htmlements.
+  `Friends` braucht kein `withChildren` mehr. `templ_slots.go` übergibt Kinder
+  der verbleibenden templ-Seiten an Layout, Panels und Checkboxen. Jeden
+  Adapter mit seinem letzten Aufrufer entfernen. `forms.js` übernimmt
+  Sprachwechsel und Bestätigungen auch nach HTMX-Swaps.
 - **v0.5c:** Authentifizierung, Einstellungen, Startseite und weitere reguläre
   Serveransichten schrittweise migrieren. Vor jedem Schritt die Projektregeln
   in `AGENTS.md` und `internal/server/AGENTS.md` lesen, Branch, Arbeitsbaum,
@@ -294,6 +297,20 @@ nach dieser Probe und der ersten echten Seite neu schätzen.
   Byte behandelt werden.
 
 ## Benchmarks
+
+### v0.5b – Freundeseite mit Go-Layout
+
+`GOWORK=off go test -run '^$' -bench '^BenchmarkFriends$' -cpu=1 -benchtime=250ms -count=3 ./internal/server/frontend/view`
+in darts-o-mat. Median, gleiche Daten vor und nach der Umstellung inklusive
+Bibliotheksupdate (`1d2fd2f` → `07e0181`), auf `io.Discard`. Das Layout
+kostet bei kurzen Listen mehr, bei 100 Freunden überwiegen die Einsparungen
+pro Eintrag. Der Vergleich isoliert die Layoutkosten nicht.
+
+| Freunde | vorher → nachher | B/op | Allokationen/op |
+|---:|---:|---:|---:|
+| 0 | 47 → 88 µs | 17.699 → 36.546 | 267 → 367 |
+| 10 | 159 → 174 µs | 64.915 → 75.284 | 838 → 747 |
+| 100 | 1.179 → 855 µs | 489.087 → 423.880 | 5.969 → 4.168 |
 
 ### v0.5 – Ausgangsmessung der echten Freundeseite
 
