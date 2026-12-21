@@ -198,16 +198,23 @@ separately. Keep per-user content and translations outside a shared snapshot.
 For library contributors: edit `internal/gen/spec.go`, run
 `go generate ./html ./svg` and commit both generated files. CI checks them.
 
-## Comparison benchmark
+## Comparison benchmarks
 
-The separate benchmark module builds and renders 10,000 headings to
-`io.Discard` per iteration. It checks identical escaped HTML before timing.
-The generated templ fixture is checked in.
+The separate benchmark module checks byte-for-byte identical escaped HTML
+before timing writes to `io.Discard`. `BenchmarkList` renders 10,000 headings.
+`BenchmarkPage` renders a reading list with 0, 10 or 100 books, optional
+authors, classes and POST forms. The generated templ fixtures are checked in.
+
+Compare `combined` for total work per request. `build` constructs a view;
+`render` reuses it. Where work happens varies: `m.For` builds rows during
+rendering, while gomponents' `Map` constructs them up front. The pre-parsed
+`html/template` baseline only has `render`, which includes all per-request
+work. Fixture data and URL construction are outside the timed loops.
 
 ```sh
 cd benchmarks
 go test -bench=. -benchmem
 ```
 
-After editing `list.templ`, regenerate it from that directory with
+After editing a `.templ` file, regenerate it from that directory with
 `go run github.com/a-h/templ/cmd/templ@v0.3.1118 generate`.

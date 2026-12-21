@@ -1,0 +1,26 @@
+package benchmarks
+
+templ readingList(books []book) {
+	<main class="mx-auto max-w-3xl">
+		<h1 class="text-3xl font-bold">Reading list</h1>
+		if len(books) == 0 {
+			<p class="text-gray-500">No books yet.</p>
+		} else {
+			<ul class="divide-y">
+				for _, item := range books {
+					<li class="flex items-center justify-between gap-3 py-3">
+						<div>
+							<h2 class="font-semibold">{ item.Title }</h2>
+							if item.Author != "" {
+								<p class="text-sm text-gray-500">{ item.Author }</p>
+							}
+						</div>
+						<form method="post" action={ templ.URL(item.Action) }>
+							<button class="rounded bg-blue-600 px-4 py-2 text-white" type="submit">Done</button>
+						</form>
+					</li>
+				}
+			</ul>
+		}
+	</main>
+}

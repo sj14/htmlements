@@ -108,7 +108,7 @@ Dieser Browsertest deckt nicht die echte darts-o-mat-Anwendung ab.
 go test -race ./...
 go vet ./...
 go test ./examples/board -bench=. -benchmem
-go -C benchmarks test -bench=List -benchmem
+go -C benchmarks test -bench='List|Page' -benchmem
 ```
 
 ## Aktuelle API
