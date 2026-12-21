@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5b lokal umgesetzt, Änderungen in darts-o-mat noch nicht committed.
-Als Nächstes: v0.5c – Authentifizierung, Einstellungen und Startseite.** Die Nummern
+**v0.5b als `4a61487` committed. v0.5c in darts-o-mat begonnen, noch nicht
+committed. Als Nächstes: Admin- und Informationsseiten.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -90,16 +90,21 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
 
 ### Danach
 
-- **v0.5b (lokal umgesetzt):** `layout.go` und `ui.go` verwenden htmlements.
+- **v0.5b:** `layout.go` und `ui.go` verwenden htmlements.
   `Friends` braucht kein `withChildren` mehr. `templ_slots.go` übergibt Kinder
   der verbleibenden templ-Seiten an Layout, Panels und Checkboxen. Jeden
   Adapter mit seinem letzten Aufrufer entfernen. `forms.js` übernimmt
   Sprachwechsel und Bestätigungen auch nach HTMX-Swaps.
-- **v0.5c:** Authentifizierung, Einstellungen, Startseite und weitere reguläre
-  Serveransichten schrittweise migrieren. Vor jedem Schritt die Projektregeln
+- **v0.5c:** Authentifizierung, Einstellungen, Startseite mit Spielstart und
+  Trainingsvorschau sowie Boardverwaltung lokal migriert. Der Checkbox-Adapter
+  ist entfernt. In 14 Vergleichsfällen stimmten Elemente, Attributwerte und
+  Texte bis auf Leerraum überein. Weiter mit `pages.templ`, `lobbies.templ`,
+  `stats.templ`, `seats.templ` und `tournament.templ`. Vor jedem Schritt die Projektregeln
   in `AGENTS.md` und `internal/server/AGENTS.md` lesen, Branch, Arbeitsbaum,
-  Frontend-Tests und Browseransicht prüfen. Danach `make generate`,
-  `go test ./internal/server/frontend/...` und Browservergleich durchführen.
+  Frontend-Tests und HTML-Ausgabe prüfen. Danach `make generate`,
+  `go test ./internal/server/frontend/...` und HTML vergleichen. Attributreihenfolge
+  ignorieren, Leerraum bei Inline-Text beachten. Browser gezielt für Interaktionen
+  oder unklare visuelle Unterschiede einsetzen.
 - **v0.6:** Spielansicht und Kamera-UI, einschließlich SVG, HTMX/SSE, Heatmap,
   Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
   templ aus Build, Modulen und Dokumentation entfernen.
