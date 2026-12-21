@@ -153,7 +153,8 @@ func (a {{.Name}}) Render(ctx context.Context, w io.Writer) error {
 	if err != nil { return err }
 	{{if eq .Name "Script"}}return (open + "</script>").Render(ctx,w)
 	{{else if .Void}}return open.Render(ctx,w)
-	{{else}}return markup.Render(ctx,w,open,"</{{.Tag}}>",a.Text,a.children){{end}}
+	{{else}}{{if or (eq .Name "Pre") (eq .Name "Textarea")}}open = preserveLeadingNewline(open, a.Text, len(a.children))
+	{{end}}return markup.Render(ctx,w,open,"</{{.Tag}}>",a.Text,a.children){{end}}
 }
 {{if not (or .Void (eq .Name "Script"))}}
 // With returns a copy with children appended after any existing children.

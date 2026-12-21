@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5a: Praxisbenchmark, Tag-Aufbau und `.With(...)` bearbeitet.
-Als Nächstes: HTML-Semantik, zuerst explizit leere Attributwerte.** Die Nummern
+**v0.5a: Praxisbenchmark, Rendering und HTML-Semantik bearbeitet.
+Als Nächstes: Sicherheitsprüfung und Fuzztests.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -56,11 +56,12 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
    Kinder in einen exakt dimensionierten Slice. Die direkte Feldsyntax
    trotz der Kosten großer Structs beibehalten. Nach der UI-Migration erneut
    profilieren, bevor die öffentliche API zur Optimierung geändert wird.
-3. **HTML-Semantik (1–2).** Fehlende und explizit leere Werte unterscheiden,
-   wo das Browserverhalten abweicht. Ein Radio-Input mit `value=""` darf
-   nicht versehentlich `on` senden (Farbauswahl in den Einstellungen).
-   Auch `download`, `crossorigin`, führende Zeilenumbrüche in `textarea` und
-   `pre`, `Label.Form` und die getrennten Attribute von `A` und `Area` prüfen.
+3. **HTML-Semantik (1–2), erledigt.** Bei der Migration für die Farbauswahl
+   `Value: new("")` verwenden (ohne `value` sendet ein Radio-Input `on`),
+   für Font-Preloads `CrossOrigin: new("")`. Weitere `*string`-Felder siehe
+   README. `Label.Form`, `Area.Type` und `Area.Hreflang` entfernt. Chromium
+   bestätigte Formularwerte, leeres `pattern`, `download`, `crossorigin`
+   und führende Zeilenumbrüche in `textarea` und `pre`.
 4. **Sicherheit (1–2).** URL-Verarbeitung gegen Browser prüfen, Textkontexte
    (`title`, `textarea`, `noscript`) und Vertrauensgrenzen von Erweiterungen
    untersuchen. Fuzztests für Text, Attribute, URLs, `Data`, CSS und

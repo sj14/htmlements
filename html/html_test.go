@@ -43,6 +43,25 @@ func TestEscaping(t *testing.T) {
 	}
 }
 
+func TestLeadingNewline(t *testing.T) {
+	view := m.Fragment(
+		h.Pre{Text: "\r\none"},
+		h.Textarea{Text: "\n\ntwo"},
+		h.Textarea{}.With(h.Text("\n<&")),
+		h.Pre{Text: "three"},
+		h.Textarea{},
+	)
+	var out strings.Builder
+	if err := view.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := "<pre>\n\r\none</pre><textarea>\n\n\ntwo</textarea>" +
+		"<textarea>\n\n&lt;&amp;</textarea><pre>three</pre><textarea></textarea>"
+	if out.String() != want {
+		t.Fatalf("got %q, want %q", out.String(), want)
+	}
+}
+
 func TestUnsafeLinks(t *testing.T) {
 	for _, href := range []string{"JaVaScript:alert(1)", " data:text/html,hi", "java\nscript:x", "data:text/html,x"} {
 		var out strings.Builder

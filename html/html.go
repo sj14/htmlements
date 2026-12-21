@@ -28,6 +28,16 @@ func Doctype() htmlements.Component {
 	return markup.Text("<!doctype html>")
 }
 
+// HTML parsers discard one initial newline in pre and textarea. Supply it
+// ourselves when the text starts with a line break or a streamed child
+// could start with one. The parser normalizes CR and CRLF to LF.
+func preserveLeadingNewline(open markup.Text, text string, children int) markup.Text {
+	if strings.HasPrefix(text, "\n") || strings.HasPrefix(text, "\r") || (text == "" && children > 0) {
+		return open + "\n"
+	}
+	return open
+}
+
 // Classes joins nonempty class lists in source order without splitting
 // Tailwind expressions or removing duplicates.
 func Classes(parts ...string) string {

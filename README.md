@@ -109,6 +109,20 @@ The catalog is a subset of HTML, not a validator. Common fields include
 `Class`, `AriaLabel`, `Data` and `Ext`. Use `new(false)`, `new(0)` or
 `new("")` on pointer fields to distinguish an explicit value from omission.
 
+For example, a checked radio button without a `value` submits `"on"`. To
+submit an empty string instead, set `Value: new("")`:
+
+```go
+h.Input{Type: h.InputRadio, Name: "color", Value: new(""), Checked: true}
+```
+
+`Input.Value`, `Button.Value`, `Option.Value`, `Input.Pattern`, `Download`,
+`Area.Alt` and `CrossOrigin` take `*string`. Use `new("Subscribe")` for a
+literal, `&value` for a variable, or `nil` to omit the attribute.
+
+`Pre` and `Textarea` account for the initial newline discarded by HTML
+parsers. Pass the original text, including any leading line breaks.
+
 ## Optional framework packages
 
 The HTML and SVG packages do not depend on HTMX. Use `Ext` for a single

@@ -66,3 +66,27 @@ func TestOptionalValues(t *testing.T) {
 		t.Fatal(out.String())
 	}
 }
+
+func TestEmptyStringAttributes(t *testing.T) {
+	// A checked radio without a value submits "on", not the empty string.
+	view := m.Fragment(
+		h.Input{Type: h.InputRadio, Checked: true},
+		h.Input{Type: h.InputRadio, Value: new(""), Checked: true},
+		h.Input{Pattern: new(""), Value: new(`A&B`)},
+		h.Button{Value: new("")},
+		h.A{Href: "/report", Download: new("")},
+		h.Area{Href: "/map", Alt: new(""), Shape: "default"},
+		h.Link{Rel: "preload", CrossOrigin: new("")},
+	)
+	var out strings.Builder
+	if err := view.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := `<input type="radio" checked><input type="radio" value="" checked>` +
+		`<input value="A&amp;B" pattern=""><button value=""></button>` +
+		`<a href="/report" download=""></a><area href="/map" alt="" shape="default">` +
+		`<link rel="preload" crossorigin="">`
+	if out.String() != want {
+		t.Fatal(out.String())
+	}
+}

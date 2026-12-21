@@ -1675,6 +1675,7 @@ func (a Pre) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	open = preserveLeadingNewline(open, a.Text, len(a.children))
 	return markup.Render(ctx, w, open, "</pre>", a.Text, a.children)
 }
 
@@ -3278,7 +3279,7 @@ type A struct {
 	Href                                                      string
 	Target                                                    string
 	Rel                                                       string
-	Download                                                  string
+	Download                                                  *string
 	Hreflang                                                  string
 	Type                                                      string
 
@@ -3297,7 +3298,7 @@ func (a *A) opening() (markup.Text, error) {
 
 	b.Add("rel", a.Rel)
 
-	b.Add("download", a.Download)
+	markup.Optional(&b, "download", a.Download)
 
 	b.Add("hreflang", a.Hreflang)
 
@@ -3347,9 +3348,10 @@ type Area struct {
 	Href                                                      string
 	Target                                                    string
 	Rel                                                       string
-	Download                                                  string
-	Hreflang                                                  string
-	Type                                                      string
+	Download                                                  *string
+	Alt                                                       *string
+	Coords                                                    string
+	Shape                                                     string
 }
 
 func (a *Area) opening() (markup.Text, error) {
@@ -3363,11 +3365,13 @@ func (a *Area) opening() (markup.Text, error) {
 
 	b.Add("rel", a.Rel)
 
-	b.Add("download", a.Download)
+	markup.Optional(&b, "download", a.Download)
 
-	b.Add("hreflang", a.Hreflang)
+	markup.Optional(&b, "alt", a.Alt)
 
-	b.Add("type", a.Type)
+	b.Add("coords", a.Coords)
+
+	b.Add("shape", a.Shape)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3410,7 +3414,7 @@ type Link struct {
 	As                                                        string
 	Type                                                      string
 	Media                                                     string
-	CrossOrigin                                               string
+	CrossOrigin                                               *string
 }
 
 func (a *Link) opening() (markup.Text, error) {
@@ -3428,7 +3432,7 @@ func (a *Link) opening() (markup.Text, error) {
 
 	b.Add("media", a.Media)
 
-	b.Add("crossorigin", a.CrossOrigin)
+	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3522,7 +3526,7 @@ type Script struct {
 	Type                                                      string
 	Async                                                     bool
 	Defer                                                     bool
-	CrossOrigin                                               string
+	CrossOrigin                                               *string
 	Integrity                                                 string
 }
 
@@ -3539,7 +3543,7 @@ func (a *Script) opening() (markup.Text, error) {
 
 	b.Flag("defer", a.Defer)
 
-	b.Add("crossorigin", a.CrossOrigin)
+	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Add("integrity", a.Integrity)
 
@@ -3585,7 +3589,7 @@ type Img struct {
 	Height                                                    *uint
 	Loading                                                   string
 	Decoding                                                  string
-	CrossOrigin                                               string
+	CrossOrigin                                               *string
 }
 
 func (a *Img) opening() (markup.Text, error) {
@@ -3605,7 +3609,7 @@ func (a *Img) opening() (markup.Text, error) {
 
 	b.Add("decoding", a.Decoding)
 
-	b.Add("crossorigin", a.CrossOrigin)
+	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3717,7 +3721,7 @@ type Button struct {
 	Ext                                                       htmlements.Attributes
 	Type                                                      ButtonType
 	Name                                                      string
-	Value                                                     string
+	Value                                                     *string
 	Disabled                                                  bool
 	Form                                                      string
 	FormAction                                                string
@@ -3737,7 +3741,7 @@ func (a *Button) opening() (markup.Text, error) {
 
 	b.Add("name", a.Name)
 
-	b.Add("value", a.Value)
+	markup.Optional(&b, "value", a.Value)
 
 	b.Flag("disabled", a.Disabled)
 
@@ -3792,12 +3796,12 @@ type Input struct {
 	Ext                                                       htmlements.Attributes
 	Type                                                      InputType
 	Name                                                      string
-	Value                                                     string
+	Value                                                     *string
 	Placeholder                                               string
 	Autocapitalize                                            string
 	Autocomplete                                              string
 	InputMode                                                 string
-	Pattern                                                   string
+	Pattern                                                   *string
 	Required                                                  bool
 	MinLength                                                 *uint
 	MaxLength                                                 *uint
@@ -3825,7 +3829,7 @@ func (a *Input) opening() (markup.Text, error) {
 
 	b.Add("name", a.Name)
 
-	b.Add("value", a.Value)
+	markup.Optional(&b, "value", a.Value)
 
 	b.Add("placeholder", a.Placeholder)
 
@@ -3835,7 +3839,7 @@ func (a *Input) opening() (markup.Text, error) {
 
 	b.Add("inputmode", a.InputMode)
 
-	b.Add("pattern", a.Pattern)
+	markup.Optional(&b, "pattern", a.Pattern)
 
 	b.Flag("required", a.Required)
 
@@ -4162,6 +4166,7 @@ func (a Textarea) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
+	open = preserveLeadingNewline(open, a.Text, len(a.children))
 	return markup.Render(ctx, w, open, "</textarea>", a.Text, a.children)
 }
 
@@ -4242,7 +4247,6 @@ type Label struct {
 	Style                                                     *Style
 	Ext                                                       htmlements.Attributes
 	For                                                       string
-	Form                                                      string
 
 	Text     string
 	children []htmlements.Component
@@ -4254,8 +4258,6 @@ func (a *Label) opening() (markup.Text, error) {
 	b.Add("class", a.Class)
 
 	b.Add("for", a.For)
-
-	b.Add("form", a.Form)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -5006,6 +5008,7 @@ type Video struct {
 	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Poster                                                    string
+	CrossOrigin                                               *string
 	Controls                                                  bool
 	Autoplay                                                  bool
 	Loop                                                      bool
@@ -5025,6 +5028,8 @@ func (a *Video) opening() (markup.Text, error) {
 	b.URL("src", a.Src)
 
 	b.URL("poster", a.Poster)
+
+	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Flag("controls", a.Controls)
 
@@ -5080,6 +5085,7 @@ type Audio struct {
 	Style                                                     *Style
 	Ext                                                       htmlements.Attributes
 	Src                                                       string
+	CrossOrigin                                               *string
 	Controls                                                  bool
 	Autoplay                                                  bool
 	Loop                                                      bool
@@ -5095,6 +5101,8 @@ func (a *Audio) opening() (markup.Text, error) {
 	b.Add("class", a.Class)
 
 	b.URL("src", a.Src)
+
+	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Flag("controls", a.Controls)
 

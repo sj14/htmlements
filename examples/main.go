@@ -30,7 +30,7 @@ func main() {
 		profile("Alice & Bob"),
 		h.Form{}.With(
 			h.Input{Type: h.InputEmail, Name: "email", Required: true},
-			h.Input{Type: h.InputSubmit, Value: "Subscribe"},
+			h.Input{Type: h.InputSubmit, Value: new("Subscribe")},
 		),
 		m.Each(names, profile),
 	)
