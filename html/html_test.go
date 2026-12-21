@@ -8,9 +8,9 @@ import (
 )
 
 func TestEscaping(t *testing.T) {
-	card := h.DivAttrs{Class: `a"b`}.With(
-		h.H2(h.Text("<script>")),
-		h.AAttrs{Href: "/?a=1&b=2"}.With(h.Text("A&B")),
+	card := h.Div{Class: `a"b`}.With(
+		h.H2{}.Text("<script>"),
+		h.A{Href: "/?a=1&b=2"}.Text("A&B"),
 	)
 	var out strings.Builder
 	if err := card.Render(t.Context(), &out); err != nil {
@@ -25,7 +25,7 @@ func TestEscaping(t *testing.T) {
 func TestUnsafeLinks(t *testing.T) {
 	for _, href := range []string{"JaVaScript:alert(1)", " data:text/html,hi", "java\nscript:x", "data:text/html,x"} {
 		var out strings.Builder
-		err := h.AAttrs{Href: href}.With().Render(t.Context(), &out)
+		err := h.A{Href: href}.With().Render(t.Context(), &out)
 		if err != h.ErrUnsafeURL || out.Len() != 0 {
 			t.Errorf("%q: output %q, error %v", href, out.String(), err)
 		}
@@ -33,7 +33,7 @@ func TestUnsafeLinks(t *testing.T) {
 }
 
 func TestInputZeroValues(t *testing.T) {
-	form := h.Form(h.Input{}, h.Input{Type: h.InputEmail, Required: true, MinLength: new(uint(0))})
+	form := h.Form{}.With(h.Input{}, h.Input{Type: h.InputEmail, Required: true, MinLength: new(uint(0))})
 	var out strings.Builder
 	if err := form.Render(t.Context(), &out); err != nil {
 		t.Fatal(err)

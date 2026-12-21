@@ -21,6 +21,15 @@ func (f ComponentFunc) Render(ctx context.Context, w io.Writer) error {
 	return f(ctx, w)
 }
 
+// If renders child only when show is true. Go evaluates child either way;
+// use an ordinary if statement when construction itself must be conditional.
+func If(show bool, child Component) Component {
+	if show {
+		return child
+	}
+	return ComponentFunc(func(context.Context, io.Writer) error { return nil })
+}
+
 // For builds one component at a time during rendering.
 func For[T any](items []T, build func(T) Component) Component {
 	return Each(slices.Values(items), build)

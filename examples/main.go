@@ -11,9 +11,9 @@ import (
 )
 
 func profile(name string) m.Component {
-	return h.DivAttrs{Class: "profile"}.With(
-		h.H2(h.Text(name)),
-		h.AAttrs{Href: "/profile"}.With(h.Text("Profile")),
+	return h.Div{Class: "profile"}.With(
+		h.H2{}.Text(name),
+		h.A{Href: "/profile"}.Text("Profile"),
 	)
 }
 
@@ -26,9 +26,9 @@ func names(yield func(string) bool) {
 }
 
 func main() {
-	page := h.Div(
+	page := h.Div{}.With(
 		profile("Alice & Bob"),
-		h.Form(
+		h.Form{}.With(
 			h.Input{Type: h.InputEmail, Name: "email", Required: true},
 			h.Input{Type: h.InputSubmit, Value: "Subscribe"},
 		),

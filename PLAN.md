@@ -34,15 +34,15 @@ type Component interface {
 }
 ```
 
-Das Unterpaket `html` bietet Funktionen für einfache Elemente, Attribut-Structs
-mit `With` für konfigurierte Elemente und Structs ohne `With` für leere Elemente
-wie `input`. Im Beispiel steht `h` für `htmlements/html`.
+Im Unterpaket `html` ist jedes Element ein Struct. `.With(...)` nimmt Kinder
+entgegen, `.Text(...)` escaped Text. Leere Elemente wie `input` werden direkt
+gerendert. Im Beispiel steht `h` für `htmlements/html`.
 
 ```go
 func UserCard(user User) htmlements.Component {
-    return h.DivAttrs{Class: "card"}.With(
-        h.H2(h.Text(user.Name)),
-        h.AAttrs{Href: user.URL}.With(h.Text("Profil")),
+    return h.Div{Class: "card"}.With(
+        h.H2{}.Text(user.Name),
+        h.A{Href: user.URL}.Text("Profil"),
     )
 }
 
@@ -55,7 +55,7 @@ func EmailField() htmlements.Component {
 }
 
 func Users(users iter.Seq[User]) htmlements.Component {
-    return h.Div(htmlements.Each(users, UserCard))
+    return h.Div{}.With(htmlements.Each(users, UserCard))
 }
 ```
 
@@ -71,12 +71,12 @@ Eigene Go-Typen unterscheiden Attributwerte (Stufe 2). Für Kinder bleibt
 `For`, `Each` und Fragmente überall gleich verwendet werden.
 
 Die Eltern-Kind-Struktur prüft der Compiler bewusst nicht (Stufe 3).
-`Ul(Div(...))` bleibt damit kompilierbar. Dafür muss etwa `UserItem` keinen
+`h.Ul{}.With(h.Div{}.With())` bleibt damit kompilierbar. Dafür muss etwa `UserItem` keinen
 speziellen `ListItem`-Rückgabetyp offenlegen.
 
 ### Entscheidungen vor dem Generator
 
-- **Attribute:** `DivAttrs{Href: ...}` soll nicht kompilieren. Globale Attribute
+- **Attribute:** `Div{Href: ...}` soll nicht kompilieren. Globale Attribute
   wie `Class` sollen direkt im Struct-Literal verfügbar sein. Eingebettete
   Structs erlauben das für ihre Felder nicht.
 - **Werte:** Eigene Typen für `InputType` und `ButtonType` verhindern Verwechslungen.

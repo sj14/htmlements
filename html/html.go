@@ -54,16 +54,15 @@ func attr(name, value string) string {
 	return ` ` + name + `="` + html.EscapeString(value) + `"`
 }
 
-func Div(children ...htmlements.Component) htmlements.Component {
-	return element{"<div>", "</div>", children}
-}
-
-type DivAttrs struct {
+type Div struct {
 	ID, Class string
 	HX        HX
 }
 
-func (a DivAttrs) With(children ...htmlements.Component) htmlements.Component {
+func (a Div) With(children ...htmlements.Component) htmlements.Component {
+	if a.HX == (HX{}) {
+		return common{ID: a.ID, Class: a.Class}.wrap("<div>", "</div>", children)
+	}
 	if !validURL(a.HX.Get) {
 		return htmlements.ComponentFunc(unsafeURL)
 	}
@@ -71,15 +70,15 @@ func (a DivAttrs) With(children ...htmlements.Component) htmlements.Component {
 	return element{text(open), "</div>", children}
 }
 
-func H2(children ...htmlements.Component) htmlements.Component {
-	return element{"<h2>", "</h2>", children}
+func (a Div) Text(value string) htmlements.Component {
+	return a.With(Text(value))
 }
 
-func A(children ...htmlements.Component) htmlements.Component {
-	return element{"<a>", "</a>", children}
+func (a A) Text(value string) htmlements.Component {
+	return a.With(Text(value))
 }
 
-type AAttrs struct {
+type A struct {
 	ID, Class, Href string
 }
 
@@ -90,6 +89,9 @@ func unsafeURL(context.Context, io.Writer) error {
 }
 
 func validURL(value string) bool {
+	if value == "" {
+		return true
+	}
 	u, err := url.Parse(value)
 	return err == nil && strings.TrimSpace(value) == value &&
 		(u.Scheme == "" || u.Scheme == "http" || u.Scheme == "https")
@@ -97,7 +99,7 @@ func validURL(value string) bool {
 
 // With accepts relative references and HTTP(S) URLs. Invalid links return
 // ErrUnsafeURL at render time, before the opening anchor is written.
-func (a AAttrs) With(children ...htmlements.Component) htmlements.Component {
+func (a A) With(children ...htmlements.Component) htmlements.Component {
 	if !validURL(a.Href) {
 		return htmlements.ComponentFunc(unsafeURL)
 	}
@@ -134,8 +136,4 @@ func (i Input) Render(ctx context.Context, w io.Writer) error {
 		tag += attr("minlength", strconv.FormatUint(uint64(*i.MinLength), 10))
 	}
 	return text(tag+">").Render(ctx, w)
-}
-
-func Form(children ...htmlements.Component) htmlements.Component {
-	return element{"<form>", "</form>", children}
 }

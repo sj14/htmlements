@@ -10,12 +10,25 @@ import (
 )
 
 func Profile(name, link string) htmlements.Component {
-    return h.DivAttrs{Class: "profile"}.With(
-        h.H2(h.Text(name)),
-        h.AAttrs{Href: link}.With(h.Text("Profile")),
+    return h.Div{Class: "profile"}.With(
+        h.H2{}.Text(name),
+        h.A{Href: link}.Text("Profile"),
     )
 }
 ```
+
+Use `.With(...)` for children and `.Text(...)` for escaped text. Void elements
+like `h.Input{}` are components themselves. Optional children stay inline:
+
+```go
+return h.Div{}.With(
+    h.H2{}.Text(name),
+    htmlements.If(info != "", h.P{Class: "notice"}.Text(info)),
+)
+```
+
+`If` skips rendering, not construction. Use a Go `if` when a child is
+expensive to construct or depends on a pointer being non-nil.
 
 Call `component.Render(ctx, w)` with an `io.Writer`. Text and attributes are
 escaped. Links accept relative references and HTTP(S) URLs. Rendering may

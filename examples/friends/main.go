@@ -31,8 +31,8 @@ func panel(title, extra string, body Component) Component {
 	if extra != "" {
 		class += " " + extra
 	}
-	return h.SectionAttrs{Class: class}.With(
-		h.H2Attrs{Class: "mb-3 font-display text-2xl font-extrabold uppercase"}.Text(title),
+	return h.Section{Class: class}.With(
+		h.H2{Class: "mb-3 font-display text-2xl font-extrabold uppercase"}.Text(title),
 		body,
 	)
 }
@@ -45,7 +45,7 @@ func presenceBadge(status string) Component {
 	case "Online":
 		colors = "bg-board-green/25 text-emerald-300"
 	}
-	return h.SpanAttrs{Class: "ml-2 rounded-full px-2 " + colors}.Text(status)
+	return h.Span{Class: "ml-2 rounded-full px-2 " + colors}.Text(status)
 }
 
 func main() {
