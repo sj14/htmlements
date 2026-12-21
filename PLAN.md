@@ -10,7 +10,7 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 ## Übergabe – 21. Dezember 2026
 
 **v0.5a: Praxisbenchmark, Rendering, HTML-Semantik und erste Sicherheitsprüfung bearbeitet.
-Als Nächstes: Generator und Katalog.** Die Nummern
+Als Nächstes: Dokumentation und Beispiele.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -69,10 +69,13 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
    und HTMX) und `FuzzStyle` (CSS-Variablen) jeweils einzeln ausführen,
    z. B. `go test ./html -fuzz '^FuzzURL$' -fuzztime 30s`. Erweiterungen
    wählen Attributnamen und die passende Wertprüfung selbst. Kein `RawHTML`.
-5. **Generator und Katalog (2–4).** Abdeckung mit dem HTML-Standard abgleichen,
-   Ausnahmen dokumentieren. Strukturierte Go-Metadaten gegen die kompakte
-   Feldbeschreibung abwägen. Vollständige Abdeckung ist keine Voraussetzung
-   für die weitere Migration.
+5. **Generator und Katalog (abgeglichen).** 107 von 113 HTML-Elementen im
+   WHATWG-Index, Ausnahmen siehe README. Die kompakte Feldliste bleibt:
+   Die meisten Einträge brauchen nur einen Namen, und der Generator wandelt
+   sie bereits in strukturierte Go-Daten um. Er prüft Feldarten und die
+   URL-Behandlung für die unterstützten URL-Attribute. Attribute wie
+   `srcset` erfordern eigene Regeln. Seltene Textattribute wie `commandfor`
+   und `accept-charset` bleiben über `h.Extra` verfügbar.
 6. **Dokumentation und Beispiele (1–2).** Öffentliche API, normale Go-
    Verzweigungen, Context und eigene Komponenten unabhängig von darts-o-mat
    zeigen. Gepuffertes HTTP-Rendering nur bei konkretem Bedarf ergänzen.
@@ -217,7 +220,7 @@ nachvollziehbar in `internal/gen/spec.go` pflegen.
 
 ## Stand v0.2 und Praxistest mit darts-o-mat
 
-Der interne Generator erzeugt 94 Element-Structs aus einem von Hand gepflegten
+Der interne Generator erzeugte in v0.2 94 Element-Structs aus einem von Hand gepflegten
 Katalog. Abgedeckt sind die 45 HTML-Elementtypen aus den untersuchten Views,
 nicht sämtliche Attribute oder SVG. Der Anwendungscode braucht keinen Generator.
 

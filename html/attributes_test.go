@@ -38,6 +38,10 @@ func TestRejectedAttributes(t *testing.T) {
 		{h.Div{Data: h.Data{`x" onclick`: "x"}}, h.ErrDataName},
 		{h.Div{Data: h.Data{"hx-post": "/post"}}, h.ErrDataName},
 		{h.Form{Action: "javascript:x"}, h.ErrUnsafeURL},
+		{h.Input{FormAction: "javascript:x"}, h.ErrUnsafeURL},
+		{h.Track{Src: "javascript:x"}, h.ErrUnsafeURL},
+		{h.Ins{Cite: "javascript:x"}, h.ErrUnsafeURL},
+		{h.Del{Cite: "javascript:x"}, h.ErrUnsafeURL},
 		{h.Script{Src: "data:text/javascript,x"}, h.ErrUnsafeURL},
 		{h.Input{Ext: htmx.Attrs{Post: "javascript:x"}}, h.ErrUnsafeURL},
 		{h.Div{Ext: htmx.SSE{Connect: "javascript:x"}}, h.ErrUnsafeURL},
@@ -46,6 +50,21 @@ func TestRejectedAttributes(t *testing.T) {
 		if err := tc.node.Render(t.Context(), &out); err != tc.err || out.Len() != 0 {
 			t.Errorf("got %q, %v; want no output and %v", out.String(), err, tc.err)
 		}
+	}
+}
+
+func TestVideoCaptions(t *testing.T) {
+	view := h.Video{Preload: new(""), PlaysInline: true}.With(
+		h.Track{Src: "/captions.vtt", Kind: "captions", SrcLang: "en", Default: true},
+		h.Text("Fallback"),
+	)
+	var out strings.Builder
+	if err := view.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := `<video preload="" playsinline><track src="/captions.vtt" kind="captions" srclang="en" default>Fallback</video>`
+	if out.String() != want {
+		t.Fatalf("got %q, want %q", out.String(), want)
 	}
 }
 

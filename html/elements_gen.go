@@ -569,6 +569,100 @@ func (a Address) With(children ...htmlements.Component) Address {
 	return a
 }
 
+// Search represents the <search> element.
+type Search struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Search) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<search>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Search) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</search>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Search) With(children ...htmlements.Component) Search {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Hgroup represents the <hgroup> element.
+type Hgroup struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Hgroup) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<hgroup>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Hgroup) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</hgroup>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Hgroup) With(children ...htmlements.Component) Hgroup {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
 // H1 represents the <h1> element.
 type H1 struct {
 	ID, Class, Title, Lang, Role string
@@ -2661,6 +2755,194 @@ func (a Noscript) With(children ...htmlements.Component) Noscript {
 	return a
 }
 
+// Dfn represents the <dfn> element.
+type Dfn struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Dfn) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<dfn>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Dfn) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</dfn>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Dfn) With(children ...htmlements.Component) Dfn {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Menu represents the <menu> element.
+type Menu struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Menu) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<menu>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Menu) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</menu>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Menu) With(children ...htmlements.Component) Menu {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Template represents the <template> element.
+type Template struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Template) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<template>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Template) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</template>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Template) With(children ...htmlements.Component) Template {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// SelectedContent represents the <selectedcontent> element.
+type SelectedContent struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *SelectedContent) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<selectedcontent>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a SelectedContent) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</selectedcontent>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a SelectedContent) With(children ...htmlements.Component) SelectedContent {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
 // Li represents the <li> element.
 type Li struct {
 	ID, Class, Title, Lang, Role string
@@ -2769,6 +3051,7 @@ type Details struct {
 	Style                        *Style
 	Ext                          htmlements.Attributes
 	Open                         bool
+	Name                         string
 
 	Text     string
 	children []htmlements.Component
@@ -2780,6 +3063,8 @@ func (a *Details) opening() (markup.Text, error) {
 	b.Add("class", a.Class)
 
 	b.Flag("open", a.Open)
+
+	b.Add("name", a.Name)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -2804,6 +3089,262 @@ func (a Details) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Details) With(children ...htmlements.Component) Details {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Dialog represents the <dialog> element.
+type Dialog struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Open                         bool
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Dialog) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<dialog>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Flag("open", a.Open)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Dialog) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</dialog>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Dialog) With(children ...htmlements.Component) Dialog {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Map represents the <map> element.
+type Map struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Name                         string
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Map) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<map>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("name", a.Name)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Map) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</map>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Map) With(children ...htmlements.Component) Map {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Slot represents the <slot> element.
+type Slot struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Name                         string
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Slot) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<slot>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("name", a.Name)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Slot) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</slot>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Slot) With(children ...htmlements.Component) Slot {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Ins represents the <ins> element.
+type Ins struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Cite                         string
+	DateTime                     string
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Ins) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<ins>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.URL("cite", a.Cite)
+
+	b.Add("datetime", a.DateTime)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Ins) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</ins>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Ins) With(children ...htmlements.Component) Ins {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
+// Del represents the <del> element.
+type Del struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Cite                         string
+	DateTime                     string
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Del) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<del>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.URL("cite", a.Cite)
+
+	b.Add("datetime", a.DateTime)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Del) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</del>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Del) With(children ...htmlements.Component) Del {
 	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
@@ -3030,6 +3571,7 @@ type A struct {
 	Download                     *string
 	Hreflang                     string
 	Type                         string
+	ReferrerPolicy               string
 
 	Text     string
 	children []htmlements.Component
@@ -3051,6 +3593,8 @@ func (a *A) opening() (markup.Text, error) {
 	b.Add("hreflang", a.Hreflang)
 
 	b.Add("type", a.Type)
+
+	b.Add("referrerpolicy", a.ReferrerPolicy)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3096,6 +3640,7 @@ type Area struct {
 	Alt                          *string
 	Coords                       string
 	Shape                        string
+	ReferrerPolicy               string
 }
 
 func (a *Area) opening() (markup.Text, error) {
@@ -3116,6 +3661,8 @@ func (a *Area) opening() (markup.Text, error) {
 	b.Add("coords", a.Coords)
 
 	b.Add("shape", a.Shape)
+
+	b.Add("referrerpolicy", a.ReferrerPolicy)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3155,6 +3702,12 @@ type Link struct {
 	Type                         string
 	Media                        string
 	CrossOrigin                  *string
+	ReferrerPolicy               string
+	Integrity                    string
+	FetchPriority                string
+	Disabled                     bool
+	Hreflang                     string
+	Sizes                        string
 }
 
 func (a *Link) opening() (markup.Text, error) {
@@ -3173,6 +3726,18 @@ func (a *Link) opening() (markup.Text, error) {
 	b.Add("media", a.Media)
 
 	markup.Optional(&b, "crossorigin", a.CrossOrigin)
+
+	b.Add("referrerpolicy", a.ReferrerPolicy)
+
+	b.Add("integrity", a.Integrity)
+
+	b.Add("fetchpriority", a.FetchPriority)
+
+	b.Flag("disabled", a.Disabled)
+
+	b.Add("hreflang", a.Hreflang)
+
+	b.Add("sizes", a.Sizes)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3209,6 +3774,7 @@ type Meta struct {
 	Charset                      string
 	Name                         string
 	Content                      string
+	Media                        string
 }
 
 func (a *Meta) opening() (markup.Text, error) {
@@ -3221,6 +3787,8 @@ func (a *Meta) opening() (markup.Text, error) {
 	b.Add("name", a.Name)
 
 	b.Add("content", a.Content)
+
+	b.Add("media", a.Media)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3260,6 +3828,9 @@ type Script struct {
 	Defer                        bool
 	CrossOrigin                  *string
 	Integrity                    string
+	ReferrerPolicy               string
+	FetchPriority                string
+	NoModule                     bool
 }
 
 func (a *Script) opening() (markup.Text, error) {
@@ -3278,6 +3849,12 @@ func (a *Script) opening() (markup.Text, error) {
 	markup.Optional(&b, "crossorigin", a.CrossOrigin)
 
 	b.Add("integrity", a.Integrity)
+
+	b.Add("referrerpolicy", a.ReferrerPolicy)
+
+	b.Add("fetchpriority", a.FetchPriority)
+
+	b.Flag("nomodule", a.NoModule)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3318,6 +3895,9 @@ type Img struct {
 	Loading                      string
 	Decoding                     string
 	CrossOrigin                  *string
+	ReferrerPolicy               string
+	FetchPriority                string
+	IsMap                        bool
 }
 
 func (a *Img) opening() (markup.Text, error) {
@@ -3338,6 +3918,12 @@ func (a *Img) opening() (markup.Text, error) {
 	b.Add("decoding", a.Decoding)
 
 	markup.Optional(&b, "crossorigin", a.CrossOrigin)
+
+	b.Add("referrerpolicy", a.ReferrerPolicy)
+
+	b.Add("fetchpriority", a.FetchPriority)
+
+	b.Flag("ismap", a.IsMap)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3378,6 +3964,7 @@ type Form struct {
 	Autocomplete                 string
 	NoValidate                   bool
 	Target                       string
+	Rel                          string
 
 	Text     string
 	children []htmlements.Component
@@ -3401,6 +3988,8 @@ func (a *Form) opening() (markup.Text, error) {
 	b.Flag("novalidate", a.NoValidate)
 
 	b.Add("target", a.Target)
+
+	b.Add("rel", a.Rel)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3447,6 +4036,8 @@ type Button struct {
 	FormAction                   string
 	FormMethod                   FormMethod
 	FormNoValidate               bool
+	FormEnctype                  string
+	FormTarget                   string
 
 	Text     string
 	children []htmlements.Component
@@ -3472,6 +4063,10 @@ func (a *Button) opening() (markup.Text, error) {
 	b.Add("formmethod", string(a.FormMethod))
 
 	b.Flag("formnovalidate", a.FormNoValidate)
+
+	b.Add("formenctype", a.FormEnctype)
+
+	b.Add("formtarget", a.FormTarget)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3530,10 +4125,18 @@ type Input struct {
 	Multiple                     bool
 	Accept                       string
 	List                         string
-	Form                         string
 	Size                         *uint
 	Src                          string
 	Alt                          string
+	Width                        *uint
+	Height                       *uint
+	DirName                      string
+	Form                         string
+	FormAction                   string
+	FormMethod                   FormMethod
+	FormNoValidate               bool
+	FormEnctype                  string
+	FormTarget                   string
 }
 
 func (a *Input) opening() (markup.Text, error) {
@@ -3581,13 +4184,29 @@ func (a *Input) opening() (markup.Text, error) {
 
 	b.Add("list", a.List)
 
-	b.Add("form", a.Form)
-
 	markup.Optional(&b, "size", a.Size)
 
 	b.URL("src", a.Src)
 
 	b.Add("alt", a.Alt)
+
+	markup.Optional(&b, "width", a.Width)
+
+	markup.Optional(&b, "height", a.Height)
+
+	b.Add("dirname", a.DirName)
+
+	b.Add("form", a.Form)
+
+	b.URL("formaction", a.FormAction)
+
+	b.Add("formmethod", string(a.FormMethod))
+
+	b.Flag("formnovalidate", a.FormNoValidate)
+
+	b.Add("formenctype", a.FormEnctype)
+
+	b.Add("formtarget", a.FormTarget)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -3812,6 +4431,8 @@ type Textarea struct {
 	Disabled                     bool
 	Autocomplete                 string
 	Form                         string
+	DirName                      string
+	Wrap                         string
 
 	Text     string
 	children []htmlements.Component
@@ -3843,6 +4464,10 @@ func (a *Textarea) opening() (markup.Text, error) {
 	b.Add("autocomplete", a.Autocomplete)
 
 	b.Add("form", a.Form)
+
+	b.Add("dirname", a.DirName)
+
+	b.Add("wrap", a.Wrap)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -4579,6 +5204,71 @@ func (a Progress) With(children ...htmlements.Component) Progress {
 	return a
 }
 
+// Meter represents the <meter> element.
+type Meter struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Value                        string
+	Min                          string
+	Max                          string
+	Low                          string
+	High                         string
+	Optimum                      string
+
+	Text     string
+	children []htmlements.Component
+}
+
+func (a *Meter) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<meter>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.Add("value", a.Value)
+
+	b.Add("min", a.Min)
+
+	b.Add("max", a.Max)
+
+	b.Add("low", a.Low)
+
+	b.Add("high", a.High)
+
+	b.Add("optimum", a.Optimum)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Meter) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return markup.Render(ctx, w, open, "</meter>", a.Text, a.children)
+}
+
+// With returns a copy with children appended after any existing children.
+func (a Meter) With(children ...htmlements.Component) Meter {
+	a.children = markup.AppendChildren(a.children, children)
+	return a
+}
+
 // Canvas represents the <canvas> element.
 type Canvas struct {
 	ID, Class, Title, Lang, Role string
@@ -4651,6 +5341,9 @@ type Video struct {
 	Muted                        bool
 	Width                        *uint
 	Height                       *uint
+	Preload                      *string
+	Loading                      string
+	PlaysInline                  bool
 
 	Text     string
 	children []htmlements.Component
@@ -4678,6 +5371,12 @@ func (a *Video) opening() (markup.Text, error) {
 	markup.Optional(&b, "width", a.Width)
 
 	markup.Optional(&b, "height", a.Height)
+
+	markup.Optional(&b, "preload", a.Preload)
+
+	b.Add("loading", a.Loading)
+
+	b.Flag("playsinline", a.PlaysInline)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -4722,6 +5421,8 @@ type Audio struct {
 	Autoplay                     bool
 	Loop                         bool
 	Muted                        bool
+	Preload                      *string
+	Loading                      string
 
 	Text     string
 	children []htmlements.Component
@@ -4743,6 +5444,10 @@ func (a *Audio) opening() (markup.Text, error) {
 	b.Flag("loop", a.Loop)
 
 	b.Flag("muted", a.Muted)
+
+	markup.Optional(&b, "preload", a.Preload)
+
+	b.Add("loading", a.Loading)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -4784,6 +5489,8 @@ type Source struct {
 	Src                          string
 	Type                         string
 	Media                        string
+	Width                        *uint
+	Height                       *uint
 }
 
 func (a *Source) opening() (markup.Text, error) {
@@ -4796,6 +5503,10 @@ func (a *Source) opening() (markup.Text, error) {
 	b.Add("type", a.Type)
 
 	b.Add("media", a.Media)
+
+	markup.Optional(&b, "width", a.Width)
+
+	markup.Optional(&b, "height", a.Height)
 
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
@@ -4811,6 +5522,60 @@ func (a *Source) opening() (markup.Text, error) {
 }
 
 func (a Source) Render(ctx context.Context, w io.Writer) error {
+	open, err := a.opening()
+	if err != nil {
+		return err
+	}
+	return open.Render(ctx, w)
+
+}
+
+// Track represents the <track> element.
+type Track struct {
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	Kind                         string
+	SrcLang                      string
+	Label                        string
+	Default                      bool
+}
+
+func (a *Track) opening() (markup.Text, error) {
+	b := markup.NewBuilder("<track>", a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
+
+	b.URL("src", a.Src)
+
+	b.Add("kind", a.Kind)
+
+	b.Add("srclang", a.SrcLang)
+
+	b.Add("label", a.Label)
+
+	b.Flag("default", a.Default)
+
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Aria(a.Aria)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open(a.Ext)
+}
+
+func (a Track) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
 		return err

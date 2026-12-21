@@ -22,17 +22,33 @@ type element struct {
 	Fields    []field
 }
 
-func fields(spec string) []field {
+func fields(tag, spec string) []field {
 	var result []field
 	for _, entry := range strings.Fields(spec) {
 		name, kind, _ := strings.Cut(entry, ":")
 		typ := kind
-		if kind == "" || kind == "url" || kind == "imageurl" || kind == "always" || kind == "paint" {
+		switch kind {
+		case "", "url", "imageurl", "always", "paint":
 			typ = "string"
+		case "bool", "*int", "*uint", "*string":
+		default:
+			if !slices.ContainsFunc(enums, func(e enum) bool { return e.Type == kind }) {
+				log.Fatalf("unknown field kind in %q", entry)
+			}
 		}
 		attr := svgAttrs[name]
 		if attr == "" {
 			attr = strings.ToLower(name)
+		}
+		switch attr {
+		case "action", "cite", "formaction", "href", "poster", "src":
+			want := "url"
+			if (tag == "img" && attr == "src") || (tag == "image" && attr == "href") {
+				want = "imageurl"
+			}
+			if kind != want {
+				log.Fatalf("<%s> field %q requires kind %q", tag, entry, want)
+			}
 		}
 		result = append(result, field{name, typ, attr, kind})
 	}
@@ -72,7 +88,7 @@ import (
 			e := element{
 				Name: name, Tag: tag, SVG: pkg == "svg",
 				Void:   slices.Contains(strings.Fields(voidTags), tag),
-				Fields: fields(g.Fields),
+				Fields: fields(tag, g.Fields),
 			}
 			if err := t.Execute(&out, e); err != nil {
 				log.Fatal(err)

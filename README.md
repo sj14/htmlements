@@ -110,7 +110,15 @@ h.Span{
 
 ## Element coverage
 
-The [element catalog](internal/gen/spec.go) currently covers 94 HTML tags.
+The [element catalog](internal/gen/spec.go) covers 107 of the 113 HTML tags
+in the [WHATWG index](https://html.spec.whatwg.org/multipage/indices.html#elements-3)
+as of December 2026. It omits `base` (changes URL resolution), `embed`,
+`iframe` and `object` (embedded content), `style` (raw CSS), and `data`
+(`h.Data` already names the `data-*` map). SVG has a separate catalog.
+Some attributes need their own handling, including URL lists (`ping`,
+`srcset`, `imagesrcset`), `usemap`, `http-equiv` and inline event handlers.
+These cannot be supplied via `h.Extra`.
+
 The catalog is a subset of HTML, not a validator. Common fields include
 `Class`, `Aria`, `Data` and `Ext`. Group ARIA attributes as in
 `h.Button{Aria: &h.Aria{Label: "Mute", Pressed: "false"}}`.
