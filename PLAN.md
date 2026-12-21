@@ -9,19 +9,16 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.4 und die anschließende API-Überarbeitung sind umgesetzt. Nächster
-Meilenstein: v0.5, die erste echte Migration in darts-o-mat.** Die Nummern
+**Der v0.5-Pilot ist abgeschlossen und die Lesbarkeit positiv bewertet.
+Als Nächstes: reproduzierbare Praxisbenchmarks in htmlements.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
-- `/home/simon/repos/personal/htmlements`: `main`, letzter Code-Commit
-  `1d2fd2f`. Eigene abgeschlossene Änderungen hier selbständig committen.
-- `/home/simon/repos/personal/darts-o-mat`: `migration/htmlements`, bei
-  Übergabe auf `670748f` wie `main`. **Hier nichts committen**, bis der Nutzer
-  es ausdrücklich erlaubt. In keinem Repository ohne Auftrag pushen.
-- Beide Arbeitsbäume waren vor dieser Dokumentationsänderung sauber.
-  Noch keine Anwendung migriert. Der frühere Overlay-Test war temporär und
-  verwendete eine ältere API. [README.md](README.md) und die Beispiele sind
-  für die heutige API maßgeblich.
+- `htmlements`: `main`, letzter Code-Commit `1d2fd2f`. Eigene abgeschlossene
+  Änderungen hier selbständig committen. [README.md](README.md) und Beispiele
+  zeigen die aktuelle API.
+- `../darts-o-mat`: `migration/htmlements`, Pilot mit ausdrücklicher Freigabe
+  als `a7d3ec2` committed. Weitere Commits dort nur nach ausdrücklichem Auftrag.
+  In keinem Repository ohne Auftrag pushen.
 
 **Leitplanken:** Lesbarkeit und idiomatisches Go haben Vorrang vor bequemer
 Migration. darts-o-mat ist der Praxistest, nicht die Spezifikation der Bibliothek.
@@ -30,33 +27,70 @@ zusammenhalten und primär wiederverwendbare Bestandteile auslagern. Keine
 Dot-Imports. Konvention: `m` für `htmlements`, `h` für `html`, `svg` und `htmx`
 unter ihrem Paketnamen. Vor v1.0 sind begründete API-Änderungen möglich.
 
-### v0.5 – zuerst die Freundeseite
+### v0.5 – Ergebnis des Piloten
 
-1. In darts-o-mat `AGENTS.md` und `internal/server/AGENTS.md` lesen. Branch und
-   Arbeitsbaum beider Repositories prüfen. Vor der Änderung den Ausgangszustand
-   mit `go test ./internal/server/frontend/...` und einer Browseransicht sichern.
-2. Unter `internal/server/frontend/view/` zuerst `friends.templ`, `home.templ`,
-   `layout.templ` und `ui.templ` lesen. [examples/friends/friends.go](examples/friends/friends.go)
-   zeigt die gewünschte Struktur, verwendet aber Beispieldaten und englische
-   Texte. Echte Service-Typen, Übersetzungen, Layout, Klassen und Routen erhalten.
-3. Die lokale Bibliothek für die Entwicklung einbinden, keine maschinenspezifischen
-   Pfade in dauerhafte Projektkonfiguration übernehmen. `Friends` nach Go portieren.
-   `friendItem` wird auch von der Startseite aufgerufen. Beide Aufrufer prüfen.
-   Generiertes `friends_templ.go` nicht von Hand bearbeiten; beim Ablösen der
-   Vorlage auf veraltete generierte Deklarationen achten.
-4. `m.WithContext` für `T(ctx)` und bei Bedarf `templ.WithChildren` für bestehende
-   Layout-Slots verwenden. `h.Div{Ext: htmx.Attrs{...}}` ist die aktuelle API.
-   Keine alten `.Text(...)`-Methoden, `HX`-Felder oder öffentlichen `Children`.
-5. Generierung und Frontend-Tests laut Projektanleitung ausführen. Im Browser
-   leere und gefüllte Listen, Anfragen, Aktionen, Präsenz, Meldungen, Abstände,
-   Übersetzungen und die 30-Sekunden-Aktualisierung von `#friend-list` prüfen.
-   Auch die Startseite prüfen. Diff zur Lesbarkeitsbewertung vorlegen, bevor
-   weitere Seiten umgestellt werden. Änderungen in darts-o-mat uncommitted lassen.
+`internal/server/frontend/view/friends.go` rendert die Freundeseite und
+`friendItem` auch für `home.templ`. `withChildren` füllt die Slots von Layout
+und Panels über `templ.WithChildren`. Der Wechsel von 101 Zeilen Vorlage auf
+125 Zeilen Go einschließlich Adapter war gut lesbar. Vier Chromium-Vergleiche
+waren pixelgleich (leer, gefüllt, Deutsch, Startseite). Beim Präsenzwechsel
+ersetzte HTMX nach 30 Sekunden nur `#friend-list`; die Eingabe blieb erhalten.
+
+`go.mod` referenziert `1d2fd2f`. Für lokale Entwicklung in darts-o-mat bei
+Bedarf `go work init . ../htmlements ./tools` ausführen. `./tools` ist für
+Tailwind nötig. `go.work` und `go.work.sum` lokal lassen. Vor einem Commit
+auch mit `GOWORK=off` gegen die festgelegte Modulversion testen. Der Abruf
+des privaten Moduls benötigt Zugriff auf das Repository und eine passende
+`GOPRIVATE`-Einstellung.
+
+### v0.5a – Bibliothek nach dem Architektur-Review
+
+Die Architektur beibehalten. Die folgenden Arbeitspakete in dieser Reihenfolge
+angehen (Schätzungen in Personentagen, zusammen 6,5–14):
+
+1. **Praxisbenchmarks (0,5–1).** Im separaten Benchmarkmodul eine eigenständige
+   Seite mit Formularen, Klassen, optionalen Abschnitten und 0, 10 und 100
+   Einträgen ergänzen. Gleichwertige Ausgabe vor dem Zeitlauf prüfen. Aufbau
+   und Rendering gemeinsam sowie getrennt messen. Keine Abhängigkeit der
+   Bibliothek von darts-o-mat. Messwerte des Piloten siehe unten.
+2. **Rendering und Allokationen (1–3).** Zuerst Attributpuffer und die zweite
+   String-Konstruktion in `markup.Builder.Open` untersuchen. Danach Kosten von
+   Interface-Kopien großer Structs und der ersten `.With(...)`-Verwendung
+   isolieren. Änderungen einzeln messen. Direkt zugängliche Attribute,
+   unabhängige Kinder-Slices, Streaming und Fehler vor dem öffnenden Tag erhalten.
+3. **HTML-Semantik (1–2).** Fehlende und explizit leere Werte unterscheiden,
+   wo das Browserverhalten abweicht. Ein Radio-Input mit `value=""` darf
+   nicht versehentlich `on` senden (Farbauswahl in den Einstellungen).
+   Auch `download`, `crossorigin`, führende Zeilenumbrüche in `textarea` und
+   `pre`, `Label.Form` und die getrennten Attribute von `A` und `Area` prüfen.
+4. **Sicherheit (1–2).** URL-Verarbeitung gegen Browser prüfen, Textkontexte
+   (`title`, `textarea`, `noscript`) und Vertrauensgrenzen von Erweiterungen
+   untersuchen. Fuzztests für Text, Attribute, URLs, `Data`, CSS und
+   Erweiterungen ergänzen. Kein allgemeines `RawHTML`.
+5. **Generator und Katalog (2–4).** Abdeckung mit dem HTML-Standard abgleichen,
+   Ausnahmen dokumentieren. Strukturierte Go-Metadaten gegen die kompakte
+   Feldbeschreibung abwägen. Vollständige Abdeckung ist keine Voraussetzung
+   für die weitere Migration.
+6. **Dokumentation und Beispiele (1–2).** Öffentliche API, normale Go-
+   Verzweigungen, Context und eigene Komponenten unabhängig von darts-o-mat
+   zeigen. Gepuffertes HTTP-Rendering nur bei konkretem Bedarf ergänzen.
+
+**Kontrollfluss:** Für Alternativen ein normales `if/else` verwenden, das vor
+`.With(...)` eine `m.Component` auswählt, oder früh aus einer wiederverwendbaren
+Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
+`Switch` oder `LazyIf`. `m.If` bleibt für einfache optionale Kinder, `For` und
+`Each` für Streaming. Komponenten wie `panel` können nach der Migration direkt
+`h.Section` zurückgeben und dessen `.With(...)` nutzen.
 
 ### Danach
 
-- **v0.5:** Nach Bewertung des Piloten gemeinsame UI, Layout und einfachere
-  Serveransichten schrittweise migrieren. Aufwand anhand des Piloten neu schätzen.
+- **v0.5b:** Gemeinsame UI und Layout migrieren, Übergangsadapter entfernen,
+  sobald ihre letzten Aufrufer umgestellt sind. Praxisbenchmark wiederholen.
+- **v0.5c:** Authentifizierung, Einstellungen, Startseite und weitere reguläre
+  Serveransichten schrittweise migrieren. Vor jedem Schritt die Projektregeln
+  in `AGENTS.md` und `internal/server/AGENTS.md` lesen, Branch, Arbeitsbaum,
+  Frontend-Tests und Browseransicht prüfen. Danach `make generate`,
+  `go test ./internal/server/frontend/...` und Browservergleich durchführen.
 - **v0.6:** Spielansicht und Kamera-UI, einschließlich SVG, HTMX/SSE, Heatmap,
   Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
   templ aus Build, Modulen und Dokumentation entfernen.
@@ -215,8 +249,7 @@ geprüft: Triple 20, Bullseye, Austausch des Boards, Live-Score 60 → 110,
 beide Treffer in der PNG-Heatmap und Reset. Für nachfolgende Klicks das
 Ende der HTMX-Settling-Phase abwarten. Die Heatmap zeigt Feldpositionen.
 
-Als Nächstes die Freundeseite samt gemeinsamer Nutzung von `friendItem`
-portieren. Vor der Migration von Einstellungen und Kamera-UI native
+Vor der Migration von Einstellungen und Kamera-UI native
 Formularbestätigungen, automatische Übermittlung und Klickkoordinaten als
 externe Event-Listener mit `data-*` testen. `hx-confirm` greift nur bei HTMX.
 
@@ -251,6 +284,26 @@ nach dieser Probe und der ersten echten Seite neu schätzen.
   Byte behandelt werden.
 
 ## Benchmarks
+
+### v0.5 – Ausgangsmessung der echten Freundeseite
+
+Temporäres Go-Overlay, zwei kurze Läufe pro Fall, gerundet. Aufbau und Rendern
+inklusive Layout nach `io.Discard`, ohne HTTP und Datenbank. Vergleich von
+`670748f` (templ) mit `a7d3ec2` (htmlements mit templ-Layout und UI). Die
+Werte messen die Integration, nicht isoliert die beiden Bibliotheken.
+
+| Freunde | templ | Pilot | templ KB/op | Pilot KB/op |
+|---:|---:|---:|---:|---:|
+| 0 | 25 µs | 41 µs | 11 | 18 |
+| 10 | 77 µs | 158 µs | 28 | 65 |
+| 100 | 498 µs | 1.110 µs | 189 | 492 |
+
+Bei 100 Freunden entfielen im `alloc_space`-Profil 32 % auf
+`strings.Builder.WriteString`, 24 % auf `friendItem`, 11 % auf
+`markup.Builder.Open` und 8 % auf den Aufbau der Aktionsformulare.
+Das sind Allokationsstellen, keine Zuordnung der gesamten Kosten zu Ursachen.
+
+### Bibliotheksbenchmarks
 
 Lokale Einzelmessungen nach `1d2fd2f`, keine Zielwerte: Board ohne Heatmap
 live ca. 291 µs und 124 KB, mit vorbereiteter Oberfläche ca. 3,85 µs und 2 KB,
