@@ -82,8 +82,9 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
 
 **Kontrollfluss:** Für Alternativen ein normales `if/else` verwenden, das vor
 `.With(...)` eine `m.Component` auswählt, oder früh aus einer wiederverwendbaren
-Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
-`Switch` oder `LazyIf`. `m.If` bleibt für einfache optionale Kinder, `For` und
+Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`
+oder `Switch`. Einen [lazy Builder für optionale Kinder](#iffn) erst anhand
+echter Aufrufer bewerten. `m.If` bleibt für einfache optionale Kinder, `For` und
 `Each` für Streaming. Komponenten wie `panel` können nach der Migration direkt
 `h.Section` zurückgeben und dessen `.With(...)` nutzen.
 
@@ -303,6 +304,62 @@ nach dieser Probe und der ersten echten Seite neu schätzen.
   Byte behandelt werden.
 
 ## Benchmarks
+
+### Spielhistorie nach der Migration – 21. Dezember 2026
+
+Gegenstück in darts-o-mat: `docs/projects/2026-12-rendering-performance.md`.
+`BenchmarkTargetGames` rendert das ganze Board mit Keypad nach `io.Discard`,
+ohne Replay. Median aus drei Läufen, eine CPU, 500 ms je Lauf, `GOWORK=off`.
+Diese Messung ersetzt die kurze Zeitschätzung unter v0.6.
+
+| Around the Clock | templ (`e530ff6`) | htmlements (`20b6899`) | temporäres View-Experiment |
+|---|---:|---:|---:|
+| 2 Runden | 210 µs | 389 µs | 375 µs |
+| 100 Runden | 2,97 ms | 5,49 ms | 4,75 ms |
+| 100 Runden, MB/op | 1,00 | 2,51 | 1,94 |
+| 100 Runden, Allokationen/op | 14.783 | 20.657 | 17.246 |
+
+Bei 100 Runden entfielen im CPU-Profil rund 85 % auf `Tbody.Render`,
+32 % auf `A.Render` und 38 % auf `runtime.mallocgc` (kumulativ, überlappend).
+Das Overlay reichte Kontext und Texte direkt an Zeilen und Dart-Links weiter,
+baute kurze Dartlisten in einer Schleife und übersprang unnötige Leg-Trenner.
+Das ist ein gemeinsames Ergebnis mehrerer Änderungen, kein Nachweis für `IfFn`.
+
+1. Zunächst die Views in darts-o-mat vereinfachen. Danach mit derselben
+   Bibliotheksversion erneut messen und CPU- sowie `alloc_space`-Profile aufnehmen.
+2. Verbleibende Kosten mit kleinen Benchmarks nachstellen: einfache Tags,
+   Dart-Link mit `href="#"` und HTMX-Attributen, sowie ganze Tabellenzeilen.
+   Aufbau und Rendering getrennt und zusammen messen.
+3. Jeweils einzeln prüfen: Pufferwachstum in `Builder.Value`, `url.Parse`
+   für häufige einfache URLs sowie Duplikatprüfung und zweiter Puffer in
+   `Builder.Open` bei Extensions. Escaping, URL-Prüfung, Fehlerverhalten und
+   Erkennung doppelter Attribute auch über Extension-Grenzen beibehalten.
+4. Nur reproduzierbare Verbesserungen mit gleichwertiger Ausgabe übernehmen.
+   Bibliothekstests einschließlich Sicherheitsfällen und den Anwendungsbenchmark
+   wiederholen. Die quadratische Suche in `mayEditDart` danach separat in
+   darts-o-mat behandeln.
+
+#### IfFn
+
+**Vorerst normales `if` bevorzugen.** Bei `m.If(ok, build())` führt Go
+`build()` immer aus. Nur das Rendern entfällt bei `false`. Ein möglicher
+`IfFn(show bool, build func() Component) Component` würde den Builder bei
+`false` nie und bei `true` genau einmal beim Aufbau aufrufen. Das ist
+bedingter Aufbau, keine erneute Auswertung bei jedem `Render`. Die Closure
+selbst wird trotzdem erzeugt; sie kann große Werte einfangen.
+
+Bei teuren, oft ausgeblendeten Teilbäumen kann das gegenüber `m.If` Arbeit
+sparen. Ein normales `if` spart dieselbe Arbeit ohne Callback. Wenn `build`
+nur `WithContext` zurückgibt, entfällt bei `false` ohnehin schon dessen
+Renderarbeit. Bei der langen sichtbaren Spielhistorie ist kein Gewinn durch
+`IfFn` zu erwarten.
+
+Erst bei wiederkehrenden, lesbareren Inline-Aufrufern einen Prototyp testen:
+`if`, `m.If` und `IfFn` mit sichtbarem und verborgenem Kind, einfacher
+Komponente, aufwendig aufgebauter Liste und `WithContext` vergleichen.
+Aufrufanzahl, identisches HTML, ns/op, B/op und Allokationen prüfen. Nur
+aufnehmen, wenn der Helper reale Views vereinfacht und gegenüber `if` keinen
+nennenswerten Mehraufwand verursacht.
 
 ### v0.5b – Freundeseite mit Go-Layout
 
