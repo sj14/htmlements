@@ -42,7 +42,7 @@ type SVG struct {
 }
 
 func (a *SVG) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<svg>", a.Ext)
+	b := markup.NewSVGBuilder("<svg>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -139,7 +139,7 @@ type G struct {
 }
 
 func (a *G) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<g>", a.Ext)
+	b := markup.NewSVGBuilder("<g>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -227,7 +227,7 @@ type Path struct {
 }
 
 func (a *Path) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<path>", a.Ext)
+	b := markup.NewSVGBuilder("<path>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -319,7 +319,7 @@ type Circle struct {
 }
 
 func (a *Circle) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<circle>", a.Ext)
+	b := markup.NewSVGBuilder("<circle>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -416,7 +416,7 @@ type Line struct {
 }
 
 func (a *Line) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<line>", a.Ext)
+	b := markup.NewSVGBuilder("<line>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -517,7 +517,7 @@ type Rect struct {
 }
 
 func (a *Rect) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<rect>", a.Ext)
+	b := markup.NewSVGBuilder("<rect>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -623,7 +623,7 @@ type Text struct {
 }
 
 func (a *Text) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<text>", a.Ext)
+	b := markup.NewSVGBuilder("<text>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 
@@ -730,7 +730,7 @@ type Image struct {
 }
 
 func (a *Image) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<image>", a.Ext)
+	b := markup.NewSVGBuilder("<image>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 

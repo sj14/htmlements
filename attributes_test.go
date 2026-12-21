@@ -37,6 +37,44 @@ func TestThirdPartyExtension(t *testing.T) {
 	}
 }
 
+func TestExtraHTMLAttributes(t *testing.T) {
+	input := h.Input{
+		Type: h.InputText,
+		Ext: m.Attrs(
+			h.Extra{"enterkeyhint": "next", "autocorrect": "off", "aria-description": `A & "B"`, "inert": ""},
+			htmx.Attrs{Get: "/search?q=a&b"},
+		),
+	}
+	var out strings.Builder
+	if err := input.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := `<input type="text" aria-description="A &amp; &#34;B&#34;" autocorrect="off" enterkeyhint="next" inert="" hx-get="/search?q=a&amp;b">`
+	if out.String() != want {
+		t.Fatal(out.String())
+	}
+}
+
+func TestExtraRejectsReservedNames(t *testing.T) {
+	for _, name := range []string{
+		"", "1name", "a b", `x"`, "HREF", "onclick", "style", "srcdoc", "http-equiv",
+		"href", "src", "srcset", "imagesrcset", "action", "formaction", "ping", "poster",
+		"hx-get", "data-hx-get", "sse-connect", "data-sse-connect",
+	} {
+		var out strings.Builder
+		view := h.Div{Ext: h.Extra{name: ""}}
+		err := view.Render(t.Context(), &out)
+		if !errors.Is(err, m.ErrAttributeName) || out.Len() != 0 {
+			t.Errorf("%q: got %q, %v", name, out.String(), err)
+		}
+	}
+	var out strings.Builder
+	view := svg.Circle{Ext: h.Extra{"fill": "red"}}
+	if err := view.Render(t.Context(), &out); !errors.Is(err, m.ErrAttributeName) || out.Len() != 0 {
+		t.Errorf("SVG: got %q, %v", out.String(), err)
+	}
+}
+
 type extensionFunc func(m.AttributeWriter) error
 
 func (f extensionFunc) WriteAttributes(w m.AttributeWriter) error { return f(w) }
@@ -59,6 +97,9 @@ func TestExtensionErrorsBeforeOpeningTag(t *testing.T) {
 		{attr("data-hx-get"), m.ErrAttributeName},
 		{attr("aria-label"), m.ErrDuplicateAttribute},
 		{attr("data-sound"), m.ErrDuplicateAttribute},
+		{h.Extra{"aria-label": ""}, m.ErrDuplicateAttribute},
+		{h.Extra{"data-sound": ""}, m.ErrDuplicateAttribute},
+		{m.Attrs(h.Extra{"inert": ""}, h.Extra{"inert": ""}), m.ErrDuplicateAttribute},
 		{m.Attrs(widget{}, attr("widget-ready")), m.ErrDuplicateAttribute},
 		{widget{endpoint: "javascript:x"}, m.ErrUnsafeURL},
 		{extensionFunc(func(w m.AttributeWriter) error {

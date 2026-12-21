@@ -163,7 +163,11 @@ speziellen `ListItem`-Rückgabetyp offenlegen.
 
 ### Entscheidungen zum Generator
 
-- **Attribute:** `Div{Href: ...}` soll nicht kompilieren. Globale Attribute
+- **Attribute:** Häufige und sicherheitsrelevante Attribute typisiert abbilden.
+  Für seltene oder neue Text- und boolesche HTML-Attribute gibt es `h.Extra`
+  über `Ext` (siehe README). Kein ungeprüftes HTML. Das optionale `htmx`-Paket
+  bleibt für HTMX und SSE mit URL-Prüfung und typisierten Swap-Konstanten.
+  `Div{Href: ...}` soll nicht kompilieren. Globale Attribute
   wie `Class` sollen direkt im Struct-Literal verfügbar sein. Eingebettete
   Structs erlauben das für ihre Felder nicht.
 - **Werte:** Eigene Typen für `InputType` und `ButtonType` verhindern Verwechslungen.

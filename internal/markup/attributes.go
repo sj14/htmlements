@@ -24,9 +24,16 @@ type Data map[string]string
 
 type Builder struct {
 	tag  string
+	svg  bool
 	buf  strings.Builder
 	err  error
 	seen map[string]bool
+}
+
+func NewSVGBuilder(tag string, ext m.Attributes) Builder {
+	b := NewBuilder(tag, ext)
+	b.svg = true
+	return b
 }
 
 func NewBuilder(tag string, ext m.Attributes) Builder {
@@ -151,7 +158,7 @@ func (b *Builder) Open(ext m.Attributes) (Text, error) {
 	}
 	if ext != nil {
 		// Isolate extension calls so plain elements keep a stack-local builder.
-		extra := extensionWriter{b: Builder{seen: b.seen}}
+		extra := extensionWriter{b: Builder{seen: b.seen, svg: b.svg}}
 		if err := ext.WriteAttributes(&extra); err != nil {
 			return "", err
 		}

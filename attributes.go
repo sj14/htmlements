@@ -8,20 +8,22 @@ var (
 	ErrUnsafeURL          = errors.New("htmlements: expected a relative or HTTP(S) URL")
 )
 
-// Attributes supplies framework-specific attributes to an element's Ext field.
+// Attributes supplies additional attributes to an element's Ext field.
 // Implementations should use fixed attribute names and URL for URL-valued fields.
 type Attributes interface {
 	WriteAttributes(AttributeWriter) error
 }
 
 // AttributeWriter accepts lowercase, hyphenated extension names. Add and URL
-// omit empty values, Value preserves them. Validation errors are returned by
-// Render before the element is written. Do not retain the writer.
+// omit empty values, Value preserves them. HTML accepts additional plain HTML
+// attributes, including empty values, on HTML elements only. Validation errors
+// are returned by Render before the element is written. Do not retain the writer.
 type AttributeWriter interface {
 	Add(name, value string)
 	Value(name, value string)
 	URL(name, value string)
 	Flag(name string, enabled bool)
+	HTML(name, value string)
 }
 
 type attributes []Attributes

@@ -123,6 +123,30 @@ literal, `&value` for a variable, or `nil` to omit the attribute.
 `Pre` and `Textarea` account for the initial newline discarded by HTML
 parsers. Pass the original text, including any leading line breaks.
 
+## Additional HTML attributes
+
+Prefer typed fields when available. For a missing text or boolean attribute,
+pass `h.Extra` through `Ext`. It emits names in sorted order and escapes
+values. An empty string emits `name=""`; omit a boolean key for false.
+
+```go
+h.Input{
+    Type: h.InputText,
+    Ext: h.Extra{"enterkeyhint": "next", "autocorrect": "off"},
+}
+
+h.Div{Ext: m.Attrs(
+    h.Extra{"inert": ""},
+    htmx.Attrs{Get: "/content", Swap: htmx.OuterHTML},
+)}
+```
+
+Use fixed lowercase names, never names from user input. `Extra` cannot check
+whether an attribute belongs on an element or how a browser or framework
+interprets a new attribute. It rejects event handlers, `style`, `srcdoc`,
+known URL attributes, HTMX and SSE prefixes, and use on SVG. Duplicate
+attributes fail before the opening tag is written.
+
 ## Optional framework packages
 
 The HTML and SVG packages do not depend on HTMX. Use `Ext` for a single

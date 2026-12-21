@@ -18,7 +18,7 @@ type field struct{ Name, Type, Attr, Kind string }
 
 type element struct {
 	Name, Tag string
-	Void      bool
+	Void, SVG bool
 	Fields    []field
 }
 
@@ -69,7 +69,11 @@ import (
 		}
 		for _, name := range strings.Fields(g.Names) {
 			tag := strings.ToLower(name)
-			e := element{name, tag, slices.Contains(strings.Fields(voidTags), tag), fields(g.Fields)}
+			e := element{
+				Name: name, Tag: tag, SVG: pkg == "svg",
+				Void:   slices.Contains(strings.Fields(voidTags), tag),
+				Fields: fields(g.Fields),
+			}
 			if err := t.Execute(&out, e); err != nil {
 				log.Fatal(err)
 			}
@@ -118,7 +122,7 @@ type {{.Name}} struct {
 }
 
 func (a *{{.Name}}) opening() (markup.Text, error) {
-	b := markup.NewBuilder("<{{.Tag}}>", a.Ext)
+	b := markup.New{{if .SVG}}SVG{{end}}Builder("<{{.Tag}}>", a.Ext)
 	b.Add("id", a.ID)
 	b.Add("class", a.Class)
 	{{range .Fields}}
