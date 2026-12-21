@@ -60,10 +60,14 @@ func Div(children ...htmlements.Component) htmlements.Component {
 
 type DivAttrs struct {
 	ID, Class string
+	HX        HX
 }
 
 func (a DivAttrs) With(children ...htmlements.Component) htmlements.Component {
-	open := "<div" + attr("id", a.ID) + attr("class", a.Class) + ">"
+	if !validURL(a.HX.Get) {
+		return htmlements.ComponentFunc(unsafeURL)
+	}
+	open := "<div" + attr("id", a.ID) + attr("class", a.Class) + a.HX.attrs() + ">"
 	return element{text(open), "</div>", children}
 }
 
@@ -81,15 +85,21 @@ type AAttrs struct {
 
 var ErrUnsafeURL = errors.New("html: expected a relative or HTTP(S) URL")
 
+func unsafeURL(context.Context, io.Writer) error {
+	return ErrUnsafeURL
+}
+
+func validURL(value string) bool {
+	u, err := url.Parse(value)
+	return err == nil && strings.TrimSpace(value) == value &&
+		(u.Scheme == "" || u.Scheme == "http" || u.Scheme == "https")
+}
+
 // With accepts relative references and HTTP(S) URLs. Invalid links return
 // ErrUnsafeURL at render time, before the opening anchor is written.
 func (a AAttrs) With(children ...htmlements.Component) htmlements.Component {
-	u, err := url.Parse(a.Href)
-	if err != nil || strings.TrimSpace(a.Href) != a.Href ||
-		(u.Scheme != "" && u.Scheme != "http" && u.Scheme != "https") {
-		return htmlements.ComponentFunc(func(context.Context, io.Writer) error {
-			return ErrUnsafeURL
-		})
+	if !validURL(a.Href) {
+		return htmlements.ComponentFunc(unsafeURL)
 	}
 	open := "<a" + attr("id", a.ID) + attr("class", a.Class) + attr("href", a.Href) + ">"
 	return element{text(open), "</a>", children}
@@ -106,6 +116,7 @@ const (
 
 type Input struct {
 	ID, Class, Name, Value, Placeholder string
+	AriaLabel, Autocapitalize           string
 	Type                                InputType
 	Required                            bool
 	MinLength                           *uint
@@ -114,7 +125,8 @@ type Input struct {
 func (i Input) Render(ctx context.Context, w io.Writer) error {
 	tag := "<input" + attr("id", i.ID) + attr("class", i.Class) +
 		attr("type", string(i.Type)) + attr("name", i.Name) +
-		attr("value", i.Value) + attr("placeholder", i.Placeholder)
+		attr("value", i.Value) + attr("placeholder", i.Placeholder) +
+		attr("aria-label", i.AriaLabel) + attr("autocapitalize", i.Autocapitalize)
 	if i.Required {
 		tag += " required"
 	}

@@ -30,6 +30,12 @@ go test ./...
 go run ./examples > profiles.html
 ```
 
+The [friends view](examples/friends/friends.go) adapts the friends page from
+`sj14/darts-o-mat`. It renders a fragment with POST forms, conditional lists,
+presence badges and htmx polling. Run `go run ./examples/friends` to inspect
+the HTML. The example uses fixture data and English labels; the application
+layout, Tailwind build, htmx runtime and server routes belong to darts-o-mat.
+
 ## Comparison benchmark
 
 The separate benchmark module builds and renders 10,000 headings to
