@@ -4,7 +4,6 @@ package html
 import (
 	"context"
 	"io"
-	"slices"
 
 	"github.com/sj14/htmlements"
 	"github.com/sj14/htmlements/internal/markup"
@@ -100,7 +99,7 @@ func (a HTML) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a HTML) With(children ...htmlements.Component) HTML {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -151,7 +150,7 @@ func (a Head) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Head) With(children ...htmlements.Component) Head {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -202,7 +201,7 @@ func (a Body) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Body) With(children ...htmlements.Component) Body {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -253,7 +252,7 @@ func (a Header) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Header) With(children ...htmlements.Component) Header {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -304,7 +303,7 @@ func (a Footer) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Footer) With(children ...htmlements.Component) Footer {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -355,7 +354,7 @@ func (a Main) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Main) With(children ...htmlements.Component) Main {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -406,7 +405,7 @@ func (a Nav) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Nav) With(children ...htmlements.Component) Nav {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -457,7 +456,7 @@ func (a Section) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Section) With(children ...htmlements.Component) Section {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -508,7 +507,7 @@ func (a Article) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Article) With(children ...htmlements.Component) Article {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -559,7 +558,7 @@ func (a Aside) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Aside) With(children ...htmlements.Component) Aside {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -610,7 +609,7 @@ func (a Address) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Address) With(children ...htmlements.Component) Address {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -661,7 +660,7 @@ func (a H1) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H1) With(children ...htmlements.Component) H1 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -712,7 +711,7 @@ func (a H2) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H2) With(children ...htmlements.Component) H2 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -763,7 +762,7 @@ func (a H3) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H3) With(children ...htmlements.Component) H3 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -814,7 +813,7 @@ func (a H4) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H4) With(children ...htmlements.Component) H4 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -865,7 +864,7 @@ func (a H5) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H5) With(children ...htmlements.Component) H5 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -916,7 +915,7 @@ func (a H6) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a H6) With(children ...htmlements.Component) H6 {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -967,7 +966,7 @@ func (a Div) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Div) With(children ...htmlements.Component) Div {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1018,7 +1017,7 @@ func (a P) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a P) With(children ...htmlements.Component) P {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1069,7 +1068,7 @@ func (a Span) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Span) With(children ...htmlements.Component) Span {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1120,7 +1119,7 @@ func (a Strong) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Strong) With(children ...htmlements.Component) Strong {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1171,7 +1170,7 @@ func (a Em) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Em) With(children ...htmlements.Component) Em {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1222,7 +1221,7 @@ func (a B) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a B) With(children ...htmlements.Component) B {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1273,7 +1272,7 @@ func (a I) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a I) With(children ...htmlements.Component) I {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1324,7 +1323,7 @@ func (a U) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a U) With(children ...htmlements.Component) U {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1375,7 +1374,7 @@ func (a S) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a S) With(children ...htmlements.Component) S {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1426,7 +1425,7 @@ func (a Small) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Small) With(children ...htmlements.Component) Small {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1477,7 +1476,7 @@ func (a Sub) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Sub) With(children ...htmlements.Component) Sub {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1528,7 +1527,7 @@ func (a Sup) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Sup) With(children ...htmlements.Component) Sup {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1579,7 +1578,7 @@ func (a Mark) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Mark) With(children ...htmlements.Component) Mark {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1630,7 +1629,7 @@ func (a Code) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Code) With(children ...htmlements.Component) Code {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1681,7 +1680,7 @@ func (a Pre) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Pre) With(children ...htmlements.Component) Pre {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1732,7 +1731,7 @@ func (a Kbd) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Kbd) With(children ...htmlements.Component) Kbd {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1783,7 +1782,7 @@ func (a Samp) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Samp) With(children ...htmlements.Component) Samp {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1834,7 +1833,7 @@ func (a Var) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Var) With(children ...htmlements.Component) Var {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1885,7 +1884,7 @@ func (a Abbr) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Abbr) With(children ...htmlements.Component) Abbr {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1936,7 +1935,7 @@ func (a Cite) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Cite) With(children ...htmlements.Component) Cite {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -1987,7 +1986,7 @@ func (a Bdi) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Bdi) With(children ...htmlements.Component) Bdi {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2038,7 +2037,7 @@ func (a Bdo) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Bdo) With(children ...htmlements.Component) Bdo {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2089,7 +2088,7 @@ func (a Ruby) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Ruby) With(children ...htmlements.Component) Ruby {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2140,7 +2139,7 @@ func (a Rt) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Rt) With(children ...htmlements.Component) Rt {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2191,7 +2190,7 @@ func (a Rp) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Rp) With(children ...htmlements.Component) Rp {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2371,7 +2370,7 @@ func (a Ul) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Ul) With(children ...htmlements.Component) Ul {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2422,7 +2421,7 @@ func (a Dl) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Dl) With(children ...htmlements.Component) Dl {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2473,7 +2472,7 @@ func (a Dt) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Dt) With(children ...htmlements.Component) Dt {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2524,7 +2523,7 @@ func (a Dd) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Dd) With(children ...htmlements.Component) Dd {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2575,7 +2574,7 @@ func (a Figure) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Figure) With(children ...htmlements.Component) Figure {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2626,7 +2625,7 @@ func (a Figcaption) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Figcaption) With(children ...htmlements.Component) Figcaption {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2677,7 +2676,7 @@ func (a Summary) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Summary) With(children ...htmlements.Component) Summary {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2728,7 +2727,7 @@ func (a Legend) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Legend) With(children ...htmlements.Component) Legend {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2779,7 +2778,7 @@ func (a Picture) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Picture) With(children ...htmlements.Component) Picture {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2830,7 +2829,7 @@ func (a Datalist) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Datalist) With(children ...htmlements.Component) Datalist {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2881,7 +2880,7 @@ func (a Noscript) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Noscript) With(children ...htmlements.Component) Noscript {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2935,7 +2934,7 @@ func (a Li) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Li) With(children ...htmlements.Component) Li {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -2986,7 +2985,7 @@ func (a Title) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Title) With(children ...htmlements.Component) Title {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3040,7 +3039,7 @@ func (a Details) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Details) With(children ...htmlements.Component) Details {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3100,7 +3099,7 @@ func (a Ol) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Ol) With(children ...htmlements.Component) Ol {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3154,7 +3153,7 @@ func (a Blockquote) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Blockquote) With(children ...htmlements.Component) Blockquote {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3208,7 +3207,7 @@ func (a Q) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Q) With(children ...htmlements.Component) Q {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3262,7 +3261,7 @@ func (a Time) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Time) With(children ...htmlements.Component) Time {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3331,7 +3330,7 @@ func (a A) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a A) With(children ...htmlements.Component) A {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3702,7 +3701,7 @@ func (a Form) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Form) With(children ...htmlements.Component) Form {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3777,7 +3776,7 @@ func (a Button) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Button) With(children ...htmlements.Component) Button {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -3964,7 +3963,7 @@ func (a Select) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Select) With(children ...htmlements.Component) Select {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4021,7 +4020,7 @@ func (a Optgroup) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Optgroup) With(children ...htmlements.Component) Optgroup {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4084,7 +4083,7 @@ func (a Option) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Option) With(children ...htmlements.Component) Option {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4168,7 +4167,7 @@ func (a Textarea) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Textarea) With(children ...htmlements.Component) Textarea {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4228,7 +4227,7 @@ func (a Output) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Output) With(children ...htmlements.Component) Output {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4285,7 +4284,7 @@ func (a Label) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Label) With(children ...htmlements.Component) Label {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4345,7 +4344,7 @@ func (a Fieldset) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Fieldset) With(children ...htmlements.Component) Fieldset {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4396,7 +4395,7 @@ func (a Table) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Table) With(children ...htmlements.Component) Table {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4447,7 +4446,7 @@ func (a Thead) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Thead) With(children ...htmlements.Component) Thead {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4498,7 +4497,7 @@ func (a Tbody) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Tbody) With(children ...htmlements.Component) Tbody {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4549,7 +4548,7 @@ func (a Tfoot) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Tfoot) With(children ...htmlements.Component) Tfoot {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4600,7 +4599,7 @@ func (a Tr) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Tr) With(children ...htmlements.Component) Tr {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4651,7 +4650,7 @@ func (a Caption) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Caption) With(children ...htmlements.Component) Caption {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4711,7 +4710,7 @@ func (a Td) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Td) With(children ...htmlements.Component) Td {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4777,7 +4776,7 @@ func (a Th) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Th) With(children ...htmlements.Component) Th {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4877,7 +4876,7 @@ func (a Colgroup) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Colgroup) With(children ...htmlements.Component) Colgroup {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4934,7 +4933,7 @@ func (a Progress) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Progress) With(children ...htmlements.Component) Progress {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -4991,7 +4990,7 @@ func (a Canvas) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Canvas) With(children ...htmlements.Component) Canvas {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -5066,7 +5065,7 @@ func (a Video) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Video) With(children ...htmlements.Component) Video {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -5132,7 +5131,7 @@ func (a Audio) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Audio) With(children ...htmlements.Component) Audio {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 

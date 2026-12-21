@@ -4,7 +4,6 @@ package svg
 import (
 	"context"
 	"io"
-	"slices"
 
 	"github.com/sj14/htmlements"
 	"github.com/sj14/htmlements/internal/markup"
@@ -108,7 +107,7 @@ func (a SVG) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a SVG) With(children ...htmlements.Component) SVG {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -195,7 +194,7 @@ func (a G) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a G) With(children ...htmlements.Component) G {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -285,7 +284,7 @@ func (a Path) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Path) With(children ...htmlements.Component) Path {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -381,7 +380,7 @@ func (a Circle) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Circle) With(children ...htmlements.Component) Circle {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -480,7 +479,7 @@ func (a Line) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Line) With(children ...htmlements.Component) Line {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -585,7 +584,7 @@ func (a Rect) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Rect) With(children ...htmlements.Component) Rect {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -693,7 +692,7 @@ func (a Text) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Text) With(children ...htmlements.Component) Text {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 
@@ -798,6 +797,6 @@ func (a Image) Render(ctx context.Context, w io.Writer) error {
 
 // With returns a copy with children appended after any existing children.
 func (a Image) With(children ...htmlements.Component) Image {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }

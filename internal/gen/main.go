@@ -51,7 +51,6 @@ package %s
 import (
  "context"
  "io"
- "slices"
 
  "github.com/sj14/htmlements"
  "github.com/sj14/htmlements/internal/markup"
@@ -159,7 +158,7 @@ func (a {{.Name}}) Render(ctx context.Context, w io.Writer) error {
 {{if not (or .Void (eq .Name "Script"))}}
 // With returns a copy with children appended after any existing children.
 func (a {{.Name}}) With(children ...htmlements.Component) {{.Name}} {
-	a.children = slices.Concat(a.children, children)
+	a.children = markup.AppendChildren(a.children, children)
 	return a
 }
 {{end}}`

@@ -9,8 +9,8 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5a: Praxisbenchmark und erste Optimierung der öffnenden Tags umgesetzt.
-Als Nächstes: Interface-Kopien und `.With(...)` getrennt messen.** Die Nummern
+**v0.5a: Praxisbenchmark, Tag-Aufbau und `.With(...)` bearbeitet.
+Als Nächstes: HTML-Semantik, zuerst explizit leere Attributwerte.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -51,11 +51,11 @@ angehen (Schätzungen in Personentagen, zusammen 6,5–14):
 1. **Praxisbenchmarks (0,5–1), erledigt.** `BenchmarkPage` in `benchmarks/`
    vergleicht eine Bücherliste mit 0, 10 und 100 Einträgen in vier Renderern.
    Aufbau und Rendering getrennt und gemeinsam messen, siehe README.
-2. **Rendering und Allokationen (1–3), begonnen.** Der Attributpuffer enthält
-   jetzt den ganzen öffnenden Tag. Als Nächstes Kosten von
-   Interface-Kopien großer Structs und der ersten `.With(...)`-Verwendung
-   isolieren. Änderungen einzeln messen. Direkt zugängliche Attribute,
-   unabhängige Kinder-Slices, Streaming und Fehler vor dem öffnenden Tag erhalten.
+2. **Rendering und Allokationen (1–3), erste Runde abgeschlossen.** Der
+   Attributpuffer enthält den ganzen öffnenden Tag. HTML und SVG kopieren
+   Kinder in einen exakt dimensionierten Slice. Die direkte Feldsyntax
+   trotz der Kosten großer Structs beibehalten. Nach der UI-Migration erneut
+   profilieren, bevor die öffentliche API zur Optimierung geändert wird.
 3. **HTML-Semantik (1–2).** Fehlende und explizit leere Werte unterscheiden,
    wo das Browserverhalten abweicht. Ein Radio-Input mit `value=""` darf
    nicht versehentlich `on` senden (Farbauswahl in den Einstellungen).
@@ -106,7 +106,7 @@ Dieser Browsertest deckt nicht die echte darts-o-mat-Anwendung ab.
 go test -race ./...
 go vet ./...
 go test ./examples/board -bench=. -benchmem
-go -C benchmarks test -bench='List|Page' -benchmem
+go -C benchmarks test -bench=. -benchmem
 ```
 
 ## Aktuelle API
@@ -302,6 +302,16 @@ Bei 100 Freunden entfielen im `alloc_space`-Profil 32 % auf
 Das sind Allokationsstellen, keine Zuordnung der gesamten Kosten zu Ursachen.
 
 ### Bibliotheksbenchmarks
+
+`BenchmarkElementCopy` (linux/amd64, Go 1.27.4): Ein als `m.Component`
+gespeichertes `h.Div` belegt bei der Konvertierung 256 B, die Kopie eines
+bestehenden Interface-Werts benötigt keine weitere Allokation.
+`BenchmarkWith` isoliert die Kinder-Slices mit bereits konvertierten Kindern.
+Gegenüber `6729aeb` (Median je sechs Läufe, `-cpu=1 -benchtime=200ms`):
+ein Kind 104 → 106 ns, zwei Kinder 150 → 115 ns, ein weiteres Kind an ein
+vorhandenes anhängen 154 → 116 ns. Bücherliste mit 100 Einträgen insgesamt
+401 → 381 µs, unverändert 198.872 B und 1.908 Allokationen. Zeitwerte nur
+innerhalb derselben Messreihe vergleichen.
 
 `BenchmarkPage/books=100/htmlements/combined` vor (`1b2a663`) und nach
 der Tag-Optimierung: 2.715 → 1.908 Allokationen, 217.648 → 198.872 B/op,

@@ -211,6 +211,10 @@ rendering, while gomponents' `Map` constructs them up front. The pre-parsed
 `html/template` baseline only has `render`, which includes all per-request
 work. Fixture data and URL construction are outside the timed loops.
 
+`BenchmarkElementCopy` isolates the cost of storing a concrete element in a
+`Component` interface. `BenchmarkWith` uses already converted children to
+measure just the cost of copying the child list.
+
 ```sh
 cd benchmarks
 go test -bench=. -benchmem
