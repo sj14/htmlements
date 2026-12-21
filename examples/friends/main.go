@@ -29,7 +29,7 @@ const (
 func panel(title, extra string, body Component) Component {
 	class := "rounded-3xl border border-white/10 bg-pub-900 p-5 shadow-xl shadow-black/30"
 	return h.Section{Class: h.Classes(class, extra)}.With(
-		h.H2{Class: "mb-3 font-display text-2xl font-extrabold uppercase"}.Text(title),
+		h.H2{Class: "mb-3 font-display text-2xl font-extrabold uppercase", Text: title},
 		body,
 	)
 }
@@ -42,7 +42,7 @@ func presenceBadge(status string) Component {
 	case "Online":
 		colors = "bg-board-green/25 text-emerald-300"
 	}
-	return h.Span{Class: "ml-2 rounded-full px-2 " + colors}.Text(status)
+	return h.Span{Class: "ml-2 rounded-full px-2 " + colors, Text: status}
 }
 
 func main() {

@@ -33,21 +33,22 @@ func page(currentBoard m.Component) m.Component {
 	return m.Fragment(h.Doctype(), h.HTML{Lang: "en"}.With(
 		h.Head{}.With(
 			h.Meta{Charset: "utf-8"},
-			h.Title{}.Text("Dartboard"),
+			h.Title{Text: "Dartboard"},
 			h.Script{Src: "/htmx.min.js", Defer: true},
 			h.Script{Src: "/htmx-ext-sse.min.js", Defer: true},
 		),
 		h.Body{}.With(
-			h.H1{}.Text("Select a field"),
+			h.H1{Text: "Select a field"},
 			h.Div{HX: h.HX{Ext: "sse"}, SSE: h.SSE{Connect: "/events"}}.With(
-				h.Span{}.Text("Live score: "),
-				h.Output{ID: "score", AriaLive: "polite", SSE: h.SSE{Swap: "score"}}.With(),
+				h.Span{Text: "Live score: "},
+				h.Output{ID: "score", AriaLive: "polite", SSE: h.SSE{Swap: "score"}},
 			),
 			currentBoard,
 			h.Button{
 				Type: h.ButtonButton,
 				HX:   h.HX{Post: "/reset", Target: "#board", Swap: "outerHTML", Confirm: "Reset score?"},
-			}.Text("Reset"),
+				Text: "Reset",
+			},
 		),
 	))
 }
@@ -66,11 +67,11 @@ func board(last *field, hits map[*field]int) m.Component {
 			ViewBox: "0 0 456 456", Width: "456", Height: "456", AriaLabel: "Dartboard",
 			HX: h.HX{Target: "#board", Swap: "outerHTML"},
 		}.With(
-			h.Circle{CX: "228", CY: "228", R: "226", Fill: "#17181c"}.With(),
+			h.Circle{CX: "228", CY: "228", R: "226", Fill: "#17181c"},
 			m.For(fields, func(f field) m.Component { return f.shape }),
 			marker,
 		),
-		h.P{ID: "last"}.Text(label),
+		h.P{ID: "last", Text: label},
 	)
 }
 
@@ -132,22 +133,23 @@ func buildFields() []field {
 			{"double", sector(177, 191, angle), accent, 184},
 		} {
 			x, y := point(ring.radius, angle)
-			shape := h.Path{
+			var shape m.Component = h.Path{
 				D: ring.path, Fill: ring.fill, Stroke: "#8b8f98", StrokeWidth: "0.8",
 				HX: hit(n, ring.segment),
-			}.With()
+			}
 			if ring.segment == "single" {
 				tx, ty := point(207, angle)
 				shape = m.Fragment(shape, h.SVGText{
 					X: coord(tx), Y: coord(ty), TextAnchor: "middle", DominantBaseline: "central",
 					Fill: "white", FontSize: "20", PointerEvents: "none",
-				}.Text(strconv.Itoa(n)))
+					Text: strconv.Itoa(n),
+				})
 			}
 			result = append(result, field{n, ring.segment, x, y, shape})
 		}
 	}
 	return append(result,
-		field{25, "single", 240, 228, h.Circle{CX: "228", CY: "228", R: "18", Fill: "#1f9a5c", HX: hit(25, "single")}.With()},
-		field{25, "double", 228, 228, h.Circle{CX: "228", CY: "228", R: "7", Fill: "#d0313a", HX: hit(25, "double")}.With()},
+		field{25, "single", 240, 228, h.Circle{CX: "228", CY: "228", R: "18", Fill: "#1f9a5c", HX: hit(25, "single")}},
+		field{25, "double", 228, 228, h.Circle{CX: "228", CY: "228", R: "7", Fill: "#d0313a", HX: hit(25, "double")}},
 	)
 }

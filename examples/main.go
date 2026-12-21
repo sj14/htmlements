@@ -10,10 +10,10 @@ import (
 	h "github.com/sj14/htmlements/html"
 )
 
-func profile(name string) m.Component {
+func profile(name string) h.Div {
 	return h.Div{Class: "profile"}.With(
-		h.H2{}.Text(name),
-		h.A{Href: "/profile"}.Text("Profile"),
+		h.H2{Text: name},
+		h.A{Href: "/profile", Text: "Profile"},
 	)
 }
 

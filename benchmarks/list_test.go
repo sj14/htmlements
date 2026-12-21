@@ -36,8 +36,13 @@ func BenchmarkList(b *testing.B) {
 		})
 	}
 	run("htmlements", func(w io.Writer) error {
+		return h.Div{}.With(m.For(names, func(name string) h.H2 {
+			return h.H2{Text: name}
+		})).Render(ctx, w)
+	})
+	run("htmlements-interface", func(w io.Writer) error {
 		return h.Div{}.With(m.For(names, func(name string) m.Component {
-			return h.H2{}.Text(name)
+			return h.H2{Text: name}
 		})).Render(ctx, w)
 	})
 	run("gomponents", func(w io.Writer) error {

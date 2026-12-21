@@ -28,19 +28,24 @@ func WithContext(build func(context.Context) Component) Component {
 	})
 }
 
-// Fragment renders siblings in order without an enclosing HTML element.
-func Fragment(children ...Component) Component {
-	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		for _, child := range children {
-			if err := ctx.Err(); err != nil {
-				return err
-			}
-			if err := child.Render(ctx, w); err != nil {
-				return err
-			}
+// Children renders siblings in order without an enclosing HTML element.
+type Children []Component
+
+func (children Children) Render(ctx context.Context, w io.Writer) error {
+	for _, child := range children {
+		if err := ctx.Err(); err != nil {
+			return err
 		}
-		return ctx.Err()
-	})
+		if err := child.Render(ctx, w); err != nil {
+			return err
+		}
+	}
+	return ctx.Err()
+}
+
+// Fragment groups siblings without an enclosing HTML element.
+func Fragment(children ...Component) Component {
+	return Children(children)
 }
 
 // If renders child only when show is true. Go evaluates child either way;
@@ -53,13 +58,13 @@ func If(show bool, child Component) Component {
 }
 
 // For builds one component at a time during rendering.
-func For[T any](items []T, build func(T) Component) Component {
+func For[T any, C Component](items []T, build func(T) C) Component {
 	return Each(slices.Values(items), build)
 }
 
 // Each consumes items during rendering. A single-use sequence makes
 // the resulting component single-use too.
-func Each[T any](items iter.Seq[T], build func(T) Component) Component {
+func Each[T any, C Component](items iter.Seq[T], build func(T) C) Component {
 	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		for item := range items {
 			if err := renderItem(ctx, w, item, build); err != nil {
@@ -72,7 +77,7 @@ func Each[T any](items iter.Seq[T], build func(T) Component) Component {
 
 // EachErr stops on the first source or rendering error. A value paired
 // with a non-nil error is not rendered.
-func EachErr[T any](items iter.Seq2[T, error], build func(T) Component) Component {
+func EachErr[T any, C Component](items iter.Seq2[T, error], build func(T) C) Component {
 	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		for item, err := range items {
 			if err != nil {
@@ -86,7 +91,7 @@ func EachErr[T any](items iter.Seq2[T, error], build func(T) Component) Componen
 	})
 }
 
-func renderItem[T any](ctx context.Context, w io.Writer, item T, build func(T) Component) error {
+func renderItem[T any, C Component](ctx context.Context, w io.Writer, item T, build func(T) C) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}

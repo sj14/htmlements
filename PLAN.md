@@ -34,15 +34,16 @@ type Component interface {
 }
 ```
 
-Im Unterpaket `html` ist jedes Element ein Struct. `.With(...)` nimmt Kinder
-entgegen, `.Text(...)` escaped Text. Leere Elemente wie `input` werden direkt
-gerendert. Im Beispiel steht `h` für `htmlements/html`.
+Im Unterpaket `html` ist jedes Element ein direkt renderbares Struct.
+`Text` wird escaped vor `Children` ausgegeben. `.With(...)` ergänzt Kinder
+auf einer Kopie mit eigenem Slice. Leere Elemente wie `input` haben keine
+Inhaltsfelder. Im Beispiel steht `h` für `htmlements/html`.
 
 ```go
-func UserCard(user User) htmlements.Component {
+func UserCard(user User) h.Div {
     return h.Div{Class: "card"}.With(
-        h.H2{}.Text(user.Name),
-        h.A{Href: user.URL}.Text("Profil"),
+        h.H2{Text: user.Name},
+        h.A{Href: user.URL, Text: "Profil"},
     )
 }
 
@@ -71,7 +72,7 @@ Eigene Go-Typen unterscheiden Attributwerte (Stufe 2). Für Kinder bleibt
 `For`, `Each` und Fragmente überall gleich verwendet werden.
 
 Die Eltern-Kind-Struktur prüft der Compiler bewusst nicht (Stufe 3).
-`h.Ul{}.With(h.Div{}.With())` bleibt damit kompilierbar. Dafür muss etwa `UserItem` keinen
+`h.Ul{}.With(h.Div{})` bleibt damit kompilierbar. Dafür muss etwa `UserItem` keinen
 speziellen `ListItem`-Rückgabetyp offenlegen.
 
 ### Entscheidungen vor dem Generator

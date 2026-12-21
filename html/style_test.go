@@ -17,7 +17,8 @@ func TestTurnClock(t *testing.T) {
 		},
 	}.With(h.Span{
 		Style: &h.Style{Vars: map[string]string{"--fit-max": "1.75rem", "--fit-len": "3"}},
-	}.Text("180"))
+		Text:  "180",
+	})
 	var out strings.Builder
 	if err := clock.Render(t.Context(), &out); err != nil {
 		t.Fatal(err)

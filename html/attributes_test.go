@@ -15,8 +15,9 @@ func TestGameUpdates(t *testing.T) {
 		Data: h.Data{"sound-id": "1", "refresh": "#board"},
 	}.With(
 		h.Button{
-			HX: h.HX{Post: "/games/1/board", Vals: `{"id":"a&b"}`},
-		}.Text("Play"),
+			HX:   h.HX{Post: "/games/1/board", Vals: `{"id":"a&b"}`},
+			Text: "Play",
+		},
 	)
 	var out strings.Builder
 	if err := stream.Render(t.Context(), &out); err != nil {
@@ -34,12 +35,12 @@ func TestRejectedAttributes(t *testing.T) {
 		node m.Component
 		err  error
 	}{
-		{h.Div{Data: h.Data{`x" onclick`: "x"}}.With(), h.ErrDataName},
-		{h.Div{Data: h.Data{"hx-post": "/post"}}.With(), h.ErrDataName},
-		{h.Form{Action: "javascript:x"}.With(), h.ErrUnsafeURL},
+		{h.Div{Data: h.Data{`x" onclick`: "x"}}, h.ErrDataName},
+		{h.Div{Data: h.Data{"hx-post": "/post"}}, h.ErrDataName},
+		{h.Form{Action: "javascript:x"}, h.ErrUnsafeURL},
 		{h.Script{Src: "data:text/javascript,x"}, h.ErrUnsafeURL},
 		{h.Input{HX: h.HX{Post: "javascript:x"}}, h.ErrUnsafeURL},
-		{h.Div{SSE: h.SSE{Connect: "javascript:x"}}.With(), h.ErrUnsafeURL},
+		{h.Div{SSE: h.SSE{Connect: "javascript:x"}}, h.ErrUnsafeURL},
 	} {
 		var out strings.Builder
 		if err := tc.node.Render(t.Context(), &out); err != tc.err || out.Len() != 0 {
@@ -52,8 +53,8 @@ func TestOptionalValues(t *testing.T) {
 	form := h.Form{}.With(
 		h.Input{TabIndex: new(-1), Spellcheck: new(false)},
 		h.Select{}.With(
-			h.Option{Value: new(""), Selected: true}.Text("Choose"),
-			h.Option{}.Text("A&B"),
+			h.Option{Value: new(""), Selected: true, Text: "Choose"},
+			h.Option{Text: "A&B"},
 		),
 	)
 	var out strings.Builder

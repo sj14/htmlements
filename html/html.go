@@ -33,22 +33,17 @@ type renderError struct{ err error }
 
 func (e renderError) Render(context.Context, io.Writer) error { return e.err }
 
-type element struct {
-	open, close text
-	children    []htmlements.Component
-}
-
-func (e element) Render(ctx context.Context, w io.Writer) error {
-	if err := e.open.Render(ctx, w); err != nil {
+func renderElement(ctx context.Context, w io.Writer, open, close text, value string, children htmlements.Children) error {
+	if err := open.Render(ctx, w); err != nil {
 		return err
 	}
-	for _, child := range e.children {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		if err := child.Render(ctx, w); err != nil {
+	if value != "" {
+		if err := text(html.EscapeString(value)).Render(ctx, w); err != nil {
 			return err
 		}
 	}
-	return e.close.Render(ctx, w)
+	if err := children.Render(ctx, w); err != nil {
+		return err
+	}
+	return close.Render(ctx, w)
 }

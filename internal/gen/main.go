@@ -47,6 +47,7 @@ package html
 import (
  "context"
  "io"
+ "slices"
 
  "github.com/sj14/htmlements"
 )
@@ -102,6 +103,10 @@ type {{.Name}} struct {
 	SSE SSE
 	{{range .Fields}}{{.Name}} {{.Type}}
 	{{end}}
+	{{if not (or .Void (eq .Name "Script"))}}
+	Text string
+	Children htmlements.Children
+	{{end}}
 }
 
 func (a *{{.Name}}) opening() (text, error) {
@@ -133,20 +138,18 @@ func (a *{{.Name}}) opening() (text, error) {
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<{{.Tag}}>")
 }
-{{if or .Void (eq .Name "Script")}}
+
 func (a {{.Name}}) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil { return err }
-	{{if eq .Name "Script"}}return (open + "</script>").Render(ctx,w){{else}}return open.Render(ctx,w){{end}}
+	{{if eq .Name "Script"}}return (open + "</script>").Render(ctx,w)
+	{{else if .Void}}return open.Render(ctx,w)
+	{{else}}return renderElement(ctx,w,open,"</{{.Tag}}>",a.Text,a.Children){{end}}
 }
-{{else}}
-func (a {{.Name}}) With(children ...htmlements.Component) htmlements.Component {
-	open, err := a.opening()
-	if err != nil { return renderError{err} }
-	return element{open, "</{{.Tag}}>", children}
-}
-
-func (a {{.Name}}) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+{{if not (or .Void (eq .Name "Script"))}}
+// With returns a copy with children appended after any existing children.
+func (a {{.Name}}) With(children ...htmlements.Component) {{.Name}} {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 {{end}}`

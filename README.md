@@ -11,21 +11,36 @@ import (
 
 func Profile(name, link string) htmlements.Component {
     return h.Div{Class: "profile"}.With(
-        h.H2{}.Text(name),
-        h.A{Href: link}.Text("Profile"),
+        h.H2{Text: name},
+        h.A{Href: link, Text: "Profile"},
     )
 }
 ```
 
-Use `.With(...)` for children and `.Text(...)` for escaped text. Void elements
-like `h.Input{}` are components themselves. Optional children stay inline:
+Every element is a component. Use `Text` for escaped text and `.With(...)`
+for nested components. Optional children stay inline:
 
 ```go
 return h.Div{}.With(
-    h.H2{}.Text(name),
-    htmlements.If(info != "", h.P{Class: "notice"}.Text(info)),
+    h.H2{Text: name},
+    htmlements.If(info != "", h.P{Class: "notice", Text: info}),
 )
 ```
+
+`With` returns the same concrete type with a new child slice, leaving the
+original slice intact. You can also set `Children` directly. `Text` comes
+first; use `h.Text` for text between or after children.
+
+```go
+base := h.P{
+    Text: "Hello ",
+    Children: htmlements.Children{h.Strong{Text: name}},
+}
+greeting := base.With(h.Text("!"))
+```
+
+Assign `Children` to replace the list or set it to `nil` to clear it.
+Void elements and external scripts have no content fields.
 
 `If` skips rendering, not construction. Use a Go `if` when a child is
 expensive to construct or depends on a pointer being non-nil.
@@ -36,7 +51,9 @@ return an error after earlier elements have been written.
 
 `htmlements.For` takes a slice and `htmlements.Each` takes an `iter.Seq`.
 `htmlements.EachErr` accepts `iter.Seq2[T, error]` and stops on a source error.
-All three build one child at a time. See [the example](examples/main.go) for a
+All three build one child at a time. When the callback always returns the
+same element type, return it directly (e.g. `func(name string) h.H2`) to
+avoid allocating an interface copy per item. See [the example](examples/main.go) for a
 form and 10,000 streamed profiles.
 
 ```sh
@@ -59,12 +76,13 @@ Use `m` for `github.com/sj14/htmlements`. `WithContext` runs at render time.
 func score(label func(context.Context) string, points int, active bool) m.Component {
     return m.WithContext(func(ctx context.Context) m.Component {
         return m.Fragment(
-            h.H2{}.Text(label(ctx)),
+            h.H2{Text: label(ctx)},
             h.Span{
                 ID:    "score",
                 Class: h.Classes("font-number", h.ClassIf(active, "animate-glow")),
                 HX:    h.HX{SwapOOB: "outerHTML"},
-            }.Text(strconv.Itoa(points)),
+                Text:  strconv.Itoa(points),
+            },
         )
     })
 }
@@ -82,7 +100,8 @@ return `h.ErrInvalidStyle` before the affected element is written.
 h.Span{
     Class: "text-fit",
     Style: &h.Style{Vars: map[string]string{"--fit-len": "3", "--fit-max": "14rem"}},
-}.Text("180")
+    Text:  "180",
+}
 ```
 
 ## Element coverage
@@ -98,7 +117,7 @@ h.Div{
     SSE:  h.SSE{Connect: "/games/1/events", Swap: "events"},
     Data: h.Data{"refresh": "#board"},
 }.With(
-    h.Button{HX: h.HX{Post: "/games/1/undo", Target: "#board"}}.Text("Undo"),
+    h.Button{HX: h.HX{Post: "/games/1/undo", Target: "#board"}, Text: "Undo"},
 )
 ```
 
@@ -111,7 +130,7 @@ inline scripts, inline event handlers and arbitrary CSS are outside this catalog
 ## Inline SVG and the live board
 
 The generator also provides `SVG`, `G`, `Path`, `Circle`, `Line`, `Rect`,
-`SVGText` and `Image` for inline SVG. Use `.With()` for an empty shape.
+`SVGText` and `Image` for inline SVG. Empty shapes render directly.
 `Fill` and `Stroke` accept hex colors and alphabetic paint keywords, not
 `url()` references. `h.Image{...}.PNG(img)` encodes an `image.Image` rather
 than accepting arbitrary data URLs.
@@ -121,7 +140,7 @@ h.SVG{ViewBox: "0 0 456 456", HX: h.HX{Target: "#board", Swap: "outerHTML"}}.Wit
     h.Circle{
         CX: "228", CY: "228", R: "7", Fill: "#d0313a",
         HX: h.HX{Post: "/throw", Vals: `{"number":"25","segment":"double"}`},
-    }.With(),
+    },
 )
 ```
 

@@ -14,8 +14,8 @@ import (
 
 func TestInlineSVG(t *testing.T) {
 	node := h.SVG{ViewBox: "0 0 24 24", PreserveAspectRatio: "none"}.With(
-		h.Path{D: "M0 0L1 1", Stroke: "currentColor", StrokeWidth: "2"}.With(),
-		h.SVGText{TextAnchor: "middle"}.Text("A & B"),
+		h.Path{D: "M0 0L1 1", Stroke: "currentColor", StrokeWidth: "2"},
+		h.SVGText{TextAnchor: "middle", Text: "A & B"},
 	)
 	var out strings.Builder
 	if err := node.Render(t.Context(), &out); err != nil {
@@ -49,7 +49,7 @@ func TestPNGOnlyFromPixels(t *testing.T) {
 		t.Fatal(got.At(0, 0))
 	}
 	raw := h.Image{Href: "data:image/png;base64," + data}
-	if err := raw.With().Render(t.Context(), io.Discard); err != h.ErrUnsafeURL {
+	if err := raw.Render(t.Context(), io.Discard); err != h.ErrUnsafeURL {
 		t.Fatal(err)
 	}
 }
@@ -60,7 +60,7 @@ func FuzzSVGPaint(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, value string) {
 		var out strings.Builder
-		err := h.Path{Fill: value}.With().Render(t.Context(), &out)
+		err := h.Path{Fill: value}.Render(t.Context(), &out)
 		if err == h.ErrInvalidStyle && out.Len() == 0 {
 			return
 		}

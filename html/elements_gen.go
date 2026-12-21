@@ -4,6 +4,7 @@ package html
 import (
 	"context"
 	"io"
+	"slices"
 
 	"github.com/sj14/htmlements"
 )
@@ -62,6 +63,9 @@ type HTML struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *HTML) opening() (text, error) {
@@ -86,16 +90,18 @@ func (a *HTML) opening() (text, error) {
 	return b.open("<html>")
 }
 
-func (a HTML) With(children ...htmlements.Component) htmlements.Component {
+func (a HTML) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</html>", children}
+	return renderElement(ctx, w, open, "</html>", a.Text, a.Children)
 }
 
-func (a HTML) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a HTML) With(children ...htmlements.Component) HTML {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Head represents the <head> element.
@@ -109,6 +115,9 @@ type Head struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Head) opening() (text, error) {
@@ -133,16 +142,18 @@ func (a *Head) opening() (text, error) {
 	return b.open("<head>")
 }
 
-func (a Head) With(children ...htmlements.Component) htmlements.Component {
+func (a Head) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</head>", children}
+	return renderElement(ctx, w, open, "</head>", a.Text, a.Children)
 }
 
-func (a Head) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Head) With(children ...htmlements.Component) Head {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Body represents the <body> element.
@@ -156,6 +167,9 @@ type Body struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Body) opening() (text, error) {
@@ -180,16 +194,18 @@ func (a *Body) opening() (text, error) {
 	return b.open("<body>")
 }
 
-func (a Body) With(children ...htmlements.Component) htmlements.Component {
+func (a Body) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</body>", children}
+	return renderElement(ctx, w, open, "</body>", a.Text, a.Children)
 }
 
-func (a Body) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Body) With(children ...htmlements.Component) Body {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Header represents the <header> element.
@@ -203,6 +219,9 @@ type Header struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Header) opening() (text, error) {
@@ -227,16 +246,18 @@ func (a *Header) opening() (text, error) {
 	return b.open("<header>")
 }
 
-func (a Header) With(children ...htmlements.Component) htmlements.Component {
+func (a Header) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</header>", children}
+	return renderElement(ctx, w, open, "</header>", a.Text, a.Children)
 }
 
-func (a Header) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Header) With(children ...htmlements.Component) Header {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Footer represents the <footer> element.
@@ -250,6 +271,9 @@ type Footer struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Footer) opening() (text, error) {
@@ -274,16 +298,18 @@ func (a *Footer) opening() (text, error) {
 	return b.open("<footer>")
 }
 
-func (a Footer) With(children ...htmlements.Component) htmlements.Component {
+func (a Footer) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</footer>", children}
+	return renderElement(ctx, w, open, "</footer>", a.Text, a.Children)
 }
 
-func (a Footer) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Footer) With(children ...htmlements.Component) Footer {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Main represents the <main> element.
@@ -297,6 +323,9 @@ type Main struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Main) opening() (text, error) {
@@ -321,16 +350,18 @@ func (a *Main) opening() (text, error) {
 	return b.open("<main>")
 }
 
-func (a Main) With(children ...htmlements.Component) htmlements.Component {
+func (a Main) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</main>", children}
+	return renderElement(ctx, w, open, "</main>", a.Text, a.Children)
 }
 
-func (a Main) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Main) With(children ...htmlements.Component) Main {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Nav represents the <nav> element.
@@ -344,6 +375,9 @@ type Nav struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Nav) opening() (text, error) {
@@ -368,16 +402,18 @@ func (a *Nav) opening() (text, error) {
 	return b.open("<nav>")
 }
 
-func (a Nav) With(children ...htmlements.Component) htmlements.Component {
+func (a Nav) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</nav>", children}
+	return renderElement(ctx, w, open, "</nav>", a.Text, a.Children)
 }
 
-func (a Nav) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Nav) With(children ...htmlements.Component) Nav {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Section represents the <section> element.
@@ -391,6 +427,9 @@ type Section struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Section) opening() (text, error) {
@@ -415,16 +454,18 @@ func (a *Section) opening() (text, error) {
 	return b.open("<section>")
 }
 
-func (a Section) With(children ...htmlements.Component) htmlements.Component {
+func (a Section) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</section>", children}
+	return renderElement(ctx, w, open, "</section>", a.Text, a.Children)
 }
 
-func (a Section) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Section) With(children ...htmlements.Component) Section {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Article represents the <article> element.
@@ -438,6 +479,9 @@ type Article struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Article) opening() (text, error) {
@@ -462,16 +506,18 @@ func (a *Article) opening() (text, error) {
 	return b.open("<article>")
 }
 
-func (a Article) With(children ...htmlements.Component) htmlements.Component {
+func (a Article) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</article>", children}
+	return renderElement(ctx, w, open, "</article>", a.Text, a.Children)
 }
 
-func (a Article) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Article) With(children ...htmlements.Component) Article {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Aside represents the <aside> element.
@@ -485,6 +531,9 @@ type Aside struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Aside) opening() (text, error) {
@@ -509,16 +558,18 @@ func (a *Aside) opening() (text, error) {
 	return b.open("<aside>")
 }
 
-func (a Aside) With(children ...htmlements.Component) htmlements.Component {
+func (a Aside) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</aside>", children}
+	return renderElement(ctx, w, open, "</aside>", a.Text, a.Children)
 }
 
-func (a Aside) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Aside) With(children ...htmlements.Component) Aside {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Address represents the <address> element.
@@ -532,6 +583,9 @@ type Address struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Address) opening() (text, error) {
@@ -556,16 +610,18 @@ func (a *Address) opening() (text, error) {
 	return b.open("<address>")
 }
 
-func (a Address) With(children ...htmlements.Component) htmlements.Component {
+func (a Address) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</address>", children}
+	return renderElement(ctx, w, open, "</address>", a.Text, a.Children)
 }
 
-func (a Address) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Address) With(children ...htmlements.Component) Address {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H1 represents the <h1> element.
@@ -579,6 +635,9 @@ type H1 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H1) opening() (text, error) {
@@ -603,16 +662,18 @@ func (a *H1) opening() (text, error) {
 	return b.open("<h1>")
 }
 
-func (a H1) With(children ...htmlements.Component) htmlements.Component {
+func (a H1) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h1>", children}
+	return renderElement(ctx, w, open, "</h1>", a.Text, a.Children)
 }
 
-func (a H1) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H1) With(children ...htmlements.Component) H1 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H2 represents the <h2> element.
@@ -626,6 +687,9 @@ type H2 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H2) opening() (text, error) {
@@ -650,16 +714,18 @@ func (a *H2) opening() (text, error) {
 	return b.open("<h2>")
 }
 
-func (a H2) With(children ...htmlements.Component) htmlements.Component {
+func (a H2) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h2>", children}
+	return renderElement(ctx, w, open, "</h2>", a.Text, a.Children)
 }
 
-func (a H2) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H2) With(children ...htmlements.Component) H2 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H3 represents the <h3> element.
@@ -673,6 +739,9 @@ type H3 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H3) opening() (text, error) {
@@ -697,16 +766,18 @@ func (a *H3) opening() (text, error) {
 	return b.open("<h3>")
 }
 
-func (a H3) With(children ...htmlements.Component) htmlements.Component {
+func (a H3) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h3>", children}
+	return renderElement(ctx, w, open, "</h3>", a.Text, a.Children)
 }
 
-func (a H3) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H3) With(children ...htmlements.Component) H3 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H4 represents the <h4> element.
@@ -720,6 +791,9 @@ type H4 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H4) opening() (text, error) {
@@ -744,16 +818,18 @@ func (a *H4) opening() (text, error) {
 	return b.open("<h4>")
 }
 
-func (a H4) With(children ...htmlements.Component) htmlements.Component {
+func (a H4) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h4>", children}
+	return renderElement(ctx, w, open, "</h4>", a.Text, a.Children)
 }
 
-func (a H4) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H4) With(children ...htmlements.Component) H4 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H5 represents the <h5> element.
@@ -767,6 +843,9 @@ type H5 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H5) opening() (text, error) {
@@ -791,16 +870,18 @@ func (a *H5) opening() (text, error) {
 	return b.open("<h5>")
 }
 
-func (a H5) With(children ...htmlements.Component) htmlements.Component {
+func (a H5) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h5>", children}
+	return renderElement(ctx, w, open, "</h5>", a.Text, a.Children)
 }
 
-func (a H5) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H5) With(children ...htmlements.Component) H5 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // H6 represents the <h6> element.
@@ -814,6 +895,9 @@ type H6 struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *H6) opening() (text, error) {
@@ -838,16 +922,18 @@ func (a *H6) opening() (text, error) {
 	return b.open("<h6>")
 }
 
-func (a H6) With(children ...htmlements.Component) htmlements.Component {
+func (a H6) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</h6>", children}
+	return renderElement(ctx, w, open, "</h6>", a.Text, a.Children)
 }
 
-func (a H6) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a H6) With(children ...htmlements.Component) H6 {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Div represents the <div> element.
@@ -861,6 +947,9 @@ type Div struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Div) opening() (text, error) {
@@ -885,16 +974,18 @@ func (a *Div) opening() (text, error) {
 	return b.open("<div>")
 }
 
-func (a Div) With(children ...htmlements.Component) htmlements.Component {
+func (a Div) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</div>", children}
+	return renderElement(ctx, w, open, "</div>", a.Text, a.Children)
 }
 
-func (a Div) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Div) With(children ...htmlements.Component) Div {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // P represents the <p> element.
@@ -908,6 +999,9 @@ type P struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *P) opening() (text, error) {
@@ -932,16 +1026,18 @@ func (a *P) opening() (text, error) {
 	return b.open("<p>")
 }
 
-func (a P) With(children ...htmlements.Component) htmlements.Component {
+func (a P) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</p>", children}
+	return renderElement(ctx, w, open, "</p>", a.Text, a.Children)
 }
 
-func (a P) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a P) With(children ...htmlements.Component) P {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Span represents the <span> element.
@@ -955,6 +1051,9 @@ type Span struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Span) opening() (text, error) {
@@ -979,16 +1078,18 @@ func (a *Span) opening() (text, error) {
 	return b.open("<span>")
 }
 
-func (a Span) With(children ...htmlements.Component) htmlements.Component {
+func (a Span) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</span>", children}
+	return renderElement(ctx, w, open, "</span>", a.Text, a.Children)
 }
 
-func (a Span) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Span) With(children ...htmlements.Component) Span {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Strong represents the <strong> element.
@@ -1002,6 +1103,9 @@ type Strong struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Strong) opening() (text, error) {
@@ -1026,16 +1130,18 @@ func (a *Strong) opening() (text, error) {
 	return b.open("<strong>")
 }
 
-func (a Strong) With(children ...htmlements.Component) htmlements.Component {
+func (a Strong) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</strong>", children}
+	return renderElement(ctx, w, open, "</strong>", a.Text, a.Children)
 }
 
-func (a Strong) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Strong) With(children ...htmlements.Component) Strong {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Em represents the <em> element.
@@ -1049,6 +1155,9 @@ type Em struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Em) opening() (text, error) {
@@ -1073,16 +1182,18 @@ func (a *Em) opening() (text, error) {
 	return b.open("<em>")
 }
 
-func (a Em) With(children ...htmlements.Component) htmlements.Component {
+func (a Em) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</em>", children}
+	return renderElement(ctx, w, open, "</em>", a.Text, a.Children)
 }
 
-func (a Em) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Em) With(children ...htmlements.Component) Em {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // B represents the <b> element.
@@ -1096,6 +1207,9 @@ type B struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *B) opening() (text, error) {
@@ -1120,16 +1234,18 @@ func (a *B) opening() (text, error) {
 	return b.open("<b>")
 }
 
-func (a B) With(children ...htmlements.Component) htmlements.Component {
+func (a B) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</b>", children}
+	return renderElement(ctx, w, open, "</b>", a.Text, a.Children)
 }
 
-func (a B) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a B) With(children ...htmlements.Component) B {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // I represents the <i> element.
@@ -1143,6 +1259,9 @@ type I struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *I) opening() (text, error) {
@@ -1167,16 +1286,18 @@ func (a *I) opening() (text, error) {
 	return b.open("<i>")
 }
 
-func (a I) With(children ...htmlements.Component) htmlements.Component {
+func (a I) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</i>", children}
+	return renderElement(ctx, w, open, "</i>", a.Text, a.Children)
 }
 
-func (a I) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a I) With(children ...htmlements.Component) I {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // U represents the <u> element.
@@ -1190,6 +1311,9 @@ type U struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *U) opening() (text, error) {
@@ -1214,16 +1338,18 @@ func (a *U) opening() (text, error) {
 	return b.open("<u>")
 }
 
-func (a U) With(children ...htmlements.Component) htmlements.Component {
+func (a U) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</u>", children}
+	return renderElement(ctx, w, open, "</u>", a.Text, a.Children)
 }
 
-func (a U) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a U) With(children ...htmlements.Component) U {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // S represents the <s> element.
@@ -1237,6 +1363,9 @@ type S struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *S) opening() (text, error) {
@@ -1261,16 +1390,18 @@ func (a *S) opening() (text, error) {
 	return b.open("<s>")
 }
 
-func (a S) With(children ...htmlements.Component) htmlements.Component {
+func (a S) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</s>", children}
+	return renderElement(ctx, w, open, "</s>", a.Text, a.Children)
 }
 
-func (a S) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a S) With(children ...htmlements.Component) S {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Small represents the <small> element.
@@ -1284,6 +1415,9 @@ type Small struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Small) opening() (text, error) {
@@ -1308,16 +1442,18 @@ func (a *Small) opening() (text, error) {
 	return b.open("<small>")
 }
 
-func (a Small) With(children ...htmlements.Component) htmlements.Component {
+func (a Small) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</small>", children}
+	return renderElement(ctx, w, open, "</small>", a.Text, a.Children)
 }
 
-func (a Small) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Small) With(children ...htmlements.Component) Small {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Sub represents the <sub> element.
@@ -1331,6 +1467,9 @@ type Sub struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Sub) opening() (text, error) {
@@ -1355,16 +1494,18 @@ func (a *Sub) opening() (text, error) {
 	return b.open("<sub>")
 }
 
-func (a Sub) With(children ...htmlements.Component) htmlements.Component {
+func (a Sub) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</sub>", children}
+	return renderElement(ctx, w, open, "</sub>", a.Text, a.Children)
 }
 
-func (a Sub) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Sub) With(children ...htmlements.Component) Sub {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Sup represents the <sup> element.
@@ -1378,6 +1519,9 @@ type Sup struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Sup) opening() (text, error) {
@@ -1402,16 +1546,18 @@ func (a *Sup) opening() (text, error) {
 	return b.open("<sup>")
 }
 
-func (a Sup) With(children ...htmlements.Component) htmlements.Component {
+func (a Sup) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</sup>", children}
+	return renderElement(ctx, w, open, "</sup>", a.Text, a.Children)
 }
 
-func (a Sup) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Sup) With(children ...htmlements.Component) Sup {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Mark represents the <mark> element.
@@ -1425,6 +1571,9 @@ type Mark struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Mark) opening() (text, error) {
@@ -1449,16 +1598,18 @@ func (a *Mark) opening() (text, error) {
 	return b.open("<mark>")
 }
 
-func (a Mark) With(children ...htmlements.Component) htmlements.Component {
+func (a Mark) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</mark>", children}
+	return renderElement(ctx, w, open, "</mark>", a.Text, a.Children)
 }
 
-func (a Mark) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Mark) With(children ...htmlements.Component) Mark {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Code represents the <code> element.
@@ -1472,6 +1623,9 @@ type Code struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Code) opening() (text, error) {
@@ -1496,16 +1650,18 @@ func (a *Code) opening() (text, error) {
 	return b.open("<code>")
 }
 
-func (a Code) With(children ...htmlements.Component) htmlements.Component {
+func (a Code) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</code>", children}
+	return renderElement(ctx, w, open, "</code>", a.Text, a.Children)
 }
 
-func (a Code) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Code) With(children ...htmlements.Component) Code {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Pre represents the <pre> element.
@@ -1519,6 +1675,9 @@ type Pre struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Pre) opening() (text, error) {
@@ -1543,16 +1702,18 @@ func (a *Pre) opening() (text, error) {
 	return b.open("<pre>")
 }
 
-func (a Pre) With(children ...htmlements.Component) htmlements.Component {
+func (a Pre) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</pre>", children}
+	return renderElement(ctx, w, open, "</pre>", a.Text, a.Children)
 }
 
-func (a Pre) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Pre) With(children ...htmlements.Component) Pre {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Kbd represents the <kbd> element.
@@ -1566,6 +1727,9 @@ type Kbd struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Kbd) opening() (text, error) {
@@ -1590,16 +1754,18 @@ func (a *Kbd) opening() (text, error) {
 	return b.open("<kbd>")
 }
 
-func (a Kbd) With(children ...htmlements.Component) htmlements.Component {
+func (a Kbd) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</kbd>", children}
+	return renderElement(ctx, w, open, "</kbd>", a.Text, a.Children)
 }
 
-func (a Kbd) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Kbd) With(children ...htmlements.Component) Kbd {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Samp represents the <samp> element.
@@ -1613,6 +1779,9 @@ type Samp struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Samp) opening() (text, error) {
@@ -1637,16 +1806,18 @@ func (a *Samp) opening() (text, error) {
 	return b.open("<samp>")
 }
 
-func (a Samp) With(children ...htmlements.Component) htmlements.Component {
+func (a Samp) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</samp>", children}
+	return renderElement(ctx, w, open, "</samp>", a.Text, a.Children)
 }
 
-func (a Samp) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Samp) With(children ...htmlements.Component) Samp {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Var represents the <var> element.
@@ -1660,6 +1831,9 @@ type Var struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Var) opening() (text, error) {
@@ -1684,16 +1858,18 @@ func (a *Var) opening() (text, error) {
 	return b.open("<var>")
 }
 
-func (a Var) With(children ...htmlements.Component) htmlements.Component {
+func (a Var) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</var>", children}
+	return renderElement(ctx, w, open, "</var>", a.Text, a.Children)
 }
 
-func (a Var) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Var) With(children ...htmlements.Component) Var {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Abbr represents the <abbr> element.
@@ -1707,6 +1883,9 @@ type Abbr struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Abbr) opening() (text, error) {
@@ -1731,16 +1910,18 @@ func (a *Abbr) opening() (text, error) {
 	return b.open("<abbr>")
 }
 
-func (a Abbr) With(children ...htmlements.Component) htmlements.Component {
+func (a Abbr) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</abbr>", children}
+	return renderElement(ctx, w, open, "</abbr>", a.Text, a.Children)
 }
 
-func (a Abbr) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Abbr) With(children ...htmlements.Component) Abbr {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Cite represents the <cite> element.
@@ -1754,6 +1935,9 @@ type Cite struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Cite) opening() (text, error) {
@@ -1778,16 +1962,18 @@ func (a *Cite) opening() (text, error) {
 	return b.open("<cite>")
 }
 
-func (a Cite) With(children ...htmlements.Component) htmlements.Component {
+func (a Cite) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</cite>", children}
+	return renderElement(ctx, w, open, "</cite>", a.Text, a.Children)
 }
 
-func (a Cite) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Cite) With(children ...htmlements.Component) Cite {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Bdi represents the <bdi> element.
@@ -1801,6 +1987,9 @@ type Bdi struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Bdi) opening() (text, error) {
@@ -1825,16 +2014,18 @@ func (a *Bdi) opening() (text, error) {
 	return b.open("<bdi>")
 }
 
-func (a Bdi) With(children ...htmlements.Component) htmlements.Component {
+func (a Bdi) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</bdi>", children}
+	return renderElement(ctx, w, open, "</bdi>", a.Text, a.Children)
 }
 
-func (a Bdi) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Bdi) With(children ...htmlements.Component) Bdi {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Bdo represents the <bdo> element.
@@ -1848,6 +2039,9 @@ type Bdo struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Bdo) opening() (text, error) {
@@ -1872,16 +2066,18 @@ func (a *Bdo) opening() (text, error) {
 	return b.open("<bdo>")
 }
 
-func (a Bdo) With(children ...htmlements.Component) htmlements.Component {
+func (a Bdo) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</bdo>", children}
+	return renderElement(ctx, w, open, "</bdo>", a.Text, a.Children)
 }
 
-func (a Bdo) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Bdo) With(children ...htmlements.Component) Bdo {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Ruby represents the <ruby> element.
@@ -1895,6 +2091,9 @@ type Ruby struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Ruby) opening() (text, error) {
@@ -1919,16 +2118,18 @@ func (a *Ruby) opening() (text, error) {
 	return b.open("<ruby>")
 }
 
-func (a Ruby) With(children ...htmlements.Component) htmlements.Component {
+func (a Ruby) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</ruby>", children}
+	return renderElement(ctx, w, open, "</ruby>", a.Text, a.Children)
 }
 
-func (a Ruby) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Ruby) With(children ...htmlements.Component) Ruby {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Rt represents the <rt> element.
@@ -1942,6 +2143,9 @@ type Rt struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Rt) opening() (text, error) {
@@ -1966,16 +2170,18 @@ func (a *Rt) opening() (text, error) {
 	return b.open("<rt>")
 }
 
-func (a Rt) With(children ...htmlements.Component) htmlements.Component {
+func (a Rt) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</rt>", children}
+	return renderElement(ctx, w, open, "</rt>", a.Text, a.Children)
 }
 
-func (a Rt) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Rt) With(children ...htmlements.Component) Rt {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Rp represents the <rp> element.
@@ -1989,6 +2195,9 @@ type Rp struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Rp) opening() (text, error) {
@@ -2013,16 +2222,18 @@ func (a *Rp) opening() (text, error) {
 	return b.open("<rp>")
 }
 
-func (a Rp) With(children ...htmlements.Component) htmlements.Component {
+func (a Rp) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</rp>", children}
+	return renderElement(ctx, w, open, "</rp>", a.Text, a.Children)
 }
 
-func (a Rp) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Rp) With(children ...htmlements.Component) Rp {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Wbr represents the <wbr> element.
@@ -2066,6 +2277,7 @@ func (a Wbr) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Br represents the <br> element.
@@ -2109,6 +2321,7 @@ func (a Br) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Hr represents the <hr> element.
@@ -2152,6 +2365,7 @@ func (a Hr) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Ul represents the <ul> element.
@@ -2165,6 +2379,9 @@ type Ul struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Ul) opening() (text, error) {
@@ -2189,16 +2406,18 @@ func (a *Ul) opening() (text, error) {
 	return b.open("<ul>")
 }
 
-func (a Ul) With(children ...htmlements.Component) htmlements.Component {
+func (a Ul) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</ul>", children}
+	return renderElement(ctx, w, open, "</ul>", a.Text, a.Children)
 }
 
-func (a Ul) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Ul) With(children ...htmlements.Component) Ul {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Dl represents the <dl> element.
@@ -2212,6 +2431,9 @@ type Dl struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Dl) opening() (text, error) {
@@ -2236,16 +2458,18 @@ func (a *Dl) opening() (text, error) {
 	return b.open("<dl>")
 }
 
-func (a Dl) With(children ...htmlements.Component) htmlements.Component {
+func (a Dl) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</dl>", children}
+	return renderElement(ctx, w, open, "</dl>", a.Text, a.Children)
 }
 
-func (a Dl) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Dl) With(children ...htmlements.Component) Dl {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Dt represents the <dt> element.
@@ -2259,6 +2483,9 @@ type Dt struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Dt) opening() (text, error) {
@@ -2283,16 +2510,18 @@ func (a *Dt) opening() (text, error) {
 	return b.open("<dt>")
 }
 
-func (a Dt) With(children ...htmlements.Component) htmlements.Component {
+func (a Dt) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</dt>", children}
+	return renderElement(ctx, w, open, "</dt>", a.Text, a.Children)
 }
 
-func (a Dt) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Dt) With(children ...htmlements.Component) Dt {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Dd represents the <dd> element.
@@ -2306,6 +2535,9 @@ type Dd struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Dd) opening() (text, error) {
@@ -2330,16 +2562,18 @@ func (a *Dd) opening() (text, error) {
 	return b.open("<dd>")
 }
 
-func (a Dd) With(children ...htmlements.Component) htmlements.Component {
+func (a Dd) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</dd>", children}
+	return renderElement(ctx, w, open, "</dd>", a.Text, a.Children)
 }
 
-func (a Dd) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Dd) With(children ...htmlements.Component) Dd {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Figure represents the <figure> element.
@@ -2353,6 +2587,9 @@ type Figure struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Figure) opening() (text, error) {
@@ -2377,16 +2614,18 @@ func (a *Figure) opening() (text, error) {
 	return b.open("<figure>")
 }
 
-func (a Figure) With(children ...htmlements.Component) htmlements.Component {
+func (a Figure) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</figure>", children}
+	return renderElement(ctx, w, open, "</figure>", a.Text, a.Children)
 }
 
-func (a Figure) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Figure) With(children ...htmlements.Component) Figure {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Figcaption represents the <figcaption> element.
@@ -2400,6 +2639,9 @@ type Figcaption struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Figcaption) opening() (text, error) {
@@ -2424,16 +2666,18 @@ func (a *Figcaption) opening() (text, error) {
 	return b.open("<figcaption>")
 }
 
-func (a Figcaption) With(children ...htmlements.Component) htmlements.Component {
+func (a Figcaption) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</figcaption>", children}
+	return renderElement(ctx, w, open, "</figcaption>", a.Text, a.Children)
 }
 
-func (a Figcaption) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Figcaption) With(children ...htmlements.Component) Figcaption {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Summary represents the <summary> element.
@@ -2447,6 +2691,9 @@ type Summary struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Summary) opening() (text, error) {
@@ -2471,16 +2718,18 @@ func (a *Summary) opening() (text, error) {
 	return b.open("<summary>")
 }
 
-func (a Summary) With(children ...htmlements.Component) htmlements.Component {
+func (a Summary) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</summary>", children}
+	return renderElement(ctx, w, open, "</summary>", a.Text, a.Children)
 }
 
-func (a Summary) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Summary) With(children ...htmlements.Component) Summary {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Legend represents the <legend> element.
@@ -2494,6 +2743,9 @@ type Legend struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Legend) opening() (text, error) {
@@ -2518,16 +2770,18 @@ func (a *Legend) opening() (text, error) {
 	return b.open("<legend>")
 }
 
-func (a Legend) With(children ...htmlements.Component) htmlements.Component {
+func (a Legend) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</legend>", children}
+	return renderElement(ctx, w, open, "</legend>", a.Text, a.Children)
 }
 
-func (a Legend) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Legend) With(children ...htmlements.Component) Legend {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Picture represents the <picture> element.
@@ -2541,6 +2795,9 @@ type Picture struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Picture) opening() (text, error) {
@@ -2565,16 +2822,18 @@ func (a *Picture) opening() (text, error) {
 	return b.open("<picture>")
 }
 
-func (a Picture) With(children ...htmlements.Component) htmlements.Component {
+func (a Picture) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</picture>", children}
+	return renderElement(ctx, w, open, "</picture>", a.Text, a.Children)
 }
 
-func (a Picture) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Picture) With(children ...htmlements.Component) Picture {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Datalist represents the <datalist> element.
@@ -2588,6 +2847,9 @@ type Datalist struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Datalist) opening() (text, error) {
@@ -2612,16 +2874,18 @@ func (a *Datalist) opening() (text, error) {
 	return b.open("<datalist>")
 }
 
-func (a Datalist) With(children ...htmlements.Component) htmlements.Component {
+func (a Datalist) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</datalist>", children}
+	return renderElement(ctx, w, open, "</datalist>", a.Text, a.Children)
 }
 
-func (a Datalist) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Datalist) With(children ...htmlements.Component) Datalist {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Noscript represents the <noscript> element.
@@ -2635,6 +2899,9 @@ type Noscript struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Noscript) opening() (text, error) {
@@ -2659,16 +2926,18 @@ func (a *Noscript) opening() (text, error) {
 	return b.open("<noscript>")
 }
 
-func (a Noscript) With(children ...htmlements.Component) htmlements.Component {
+func (a Noscript) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</noscript>", children}
+	return renderElement(ctx, w, open, "</noscript>", a.Text, a.Children)
 }
 
-func (a Noscript) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Noscript) With(children ...htmlements.Component) Noscript {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Li represents the <li> element.
@@ -2683,6 +2952,9 @@ type Li struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	Value                                                     *int
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Li) opening() (text, error) {
@@ -2709,16 +2981,18 @@ func (a *Li) opening() (text, error) {
 	return b.open("<li>")
 }
 
-func (a Li) With(children ...htmlements.Component) htmlements.Component {
+func (a Li) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</li>", children}
+	return renderElement(ctx, w, open, "</li>", a.Text, a.Children)
 }
 
-func (a Li) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Li) With(children ...htmlements.Component) Li {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Title represents the <title> element.
@@ -2732,6 +3006,9 @@ type Title struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Title) opening() (text, error) {
@@ -2756,16 +3033,18 @@ func (a *Title) opening() (text, error) {
 	return b.open("<title>")
 }
 
-func (a Title) With(children ...htmlements.Component) htmlements.Component {
+func (a Title) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</title>", children}
+	return renderElement(ctx, w, open, "</title>", a.Text, a.Children)
 }
 
-func (a Title) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Title) With(children ...htmlements.Component) Title {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Details represents the <details> element.
@@ -2780,6 +3059,9 @@ type Details struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	Open                                                      bool
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Details) opening() (text, error) {
@@ -2806,16 +3088,18 @@ func (a *Details) opening() (text, error) {
 	return b.open("<details>")
 }
 
-func (a Details) With(children ...htmlements.Component) htmlements.Component {
+func (a Details) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</details>", children}
+	return renderElement(ctx, w, open, "</details>", a.Text, a.Children)
 }
 
-func (a Details) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Details) With(children ...htmlements.Component) Details {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Ol represents the <ol> element.
@@ -2832,6 +3116,9 @@ type Ol struct {
 	Start                                                     *int
 	Reversed                                                  bool
 	Type                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Ol) opening() (text, error) {
@@ -2862,16 +3149,18 @@ func (a *Ol) opening() (text, error) {
 	return b.open("<ol>")
 }
 
-func (a Ol) With(children ...htmlements.Component) htmlements.Component {
+func (a Ol) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</ol>", children}
+	return renderElement(ctx, w, open, "</ol>", a.Text, a.Children)
 }
 
-func (a Ol) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Ol) With(children ...htmlements.Component) Ol {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Blockquote represents the <blockquote> element.
@@ -2886,6 +3175,9 @@ type Blockquote struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	Cite                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Blockquote) opening() (text, error) {
@@ -2912,16 +3204,18 @@ func (a *Blockquote) opening() (text, error) {
 	return b.open("<blockquote>")
 }
 
-func (a Blockquote) With(children ...htmlements.Component) htmlements.Component {
+func (a Blockquote) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</blockquote>", children}
+	return renderElement(ctx, w, open, "</blockquote>", a.Text, a.Children)
 }
 
-func (a Blockquote) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Blockquote) With(children ...htmlements.Component) Blockquote {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Q represents the <q> element.
@@ -2936,6 +3230,9 @@ type Q struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	Cite                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Q) opening() (text, error) {
@@ -2962,16 +3259,18 @@ func (a *Q) opening() (text, error) {
 	return b.open("<q>")
 }
 
-func (a Q) With(children ...htmlements.Component) htmlements.Component {
+func (a Q) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</q>", children}
+	return renderElement(ctx, w, open, "</q>", a.Text, a.Children)
 }
 
-func (a Q) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Q) With(children ...htmlements.Component) Q {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Time represents the <time> element.
@@ -2986,6 +3285,9 @@ type Time struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	DateTime                                                  string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Time) opening() (text, error) {
@@ -3012,16 +3314,18 @@ func (a *Time) opening() (text, error) {
 	return b.open("<time>")
 }
 
-func (a Time) With(children ...htmlements.Component) htmlements.Component {
+func (a Time) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</time>", children}
+	return renderElement(ctx, w, open, "</time>", a.Text, a.Children)
 }
 
-func (a Time) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Time) With(children ...htmlements.Component) Time {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // A represents the <a> element.
@@ -3041,6 +3345,9 @@ type A struct {
 	Download                                                  string
 	Hreflang                                                  string
 	Type                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *A) opening() (text, error) {
@@ -3077,16 +3384,18 @@ func (a *A) opening() (text, error) {
 	return b.open("<a>")
 }
 
-func (a A) With(children ...htmlements.Component) htmlements.Component {
+func (a A) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</a>", children}
+	return renderElement(ctx, w, open, "</a>", a.Text, a.Children)
 }
 
-func (a A) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a A) With(children ...htmlements.Component) A {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Area represents the <area> element.
@@ -3148,6 +3457,7 @@ func (a Area) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Link represents the <link> element.
@@ -3209,6 +3519,7 @@ func (a Link) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Meta represents the <meta> element.
@@ -3261,6 +3572,7 @@ func (a Meta) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Script represents the <script> element.
@@ -3322,6 +3634,7 @@ func (a Script) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return (open + "</script>").Render(ctx, w)
+
 }
 
 // Img represents the <img> element.
@@ -3386,6 +3699,7 @@ func (a Img) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Form represents the <form> element.
@@ -3406,6 +3720,9 @@ type Form struct {
 	Autocomplete                                              string
 	NoValidate                                                bool
 	Target                                                    string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Form) opening() (text, error) {
@@ -3444,16 +3761,18 @@ func (a *Form) opening() (text, error) {
 	return b.open("<form>")
 }
 
-func (a Form) With(children ...htmlements.Component) htmlements.Component {
+func (a Form) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</form>", children}
+	return renderElement(ctx, w, open, "</form>", a.Text, a.Children)
 }
 
-func (a Form) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Form) With(children ...htmlements.Component) Form {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Button represents the <button> element.
@@ -3475,6 +3794,9 @@ type Button struct {
 	FormAction                                                string
 	FormMethod                                                FormMethod
 	FormNoValidate                                            bool
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Button) opening() (text, error) {
@@ -3515,16 +3837,18 @@ func (a *Button) opening() (text, error) {
 	return b.open("<button>")
 }
 
-func (a Button) With(children ...htmlements.Component) htmlements.Component {
+func (a Button) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</button>", children}
+	return renderElement(ctx, w, open, "</button>", a.Text, a.Children)
 }
 
-func (a Button) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Button) With(children ...htmlements.Component) Button {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Input represents the <input> element.
@@ -3640,6 +3964,7 @@ func (a Input) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Select represents the <select> element.
@@ -3660,6 +3985,9 @@ type Select struct {
 	Size                                                      *uint
 	Form                                                      string
 	Autocomplete                                              string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Select) opening() (text, error) {
@@ -3698,16 +4026,18 @@ func (a *Select) opening() (text, error) {
 	return b.open("<select>")
 }
 
-func (a Select) With(children ...htmlements.Component) htmlements.Component {
+func (a Select) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</select>", children}
+	return renderElement(ctx, w, open, "</select>", a.Text, a.Children)
 }
 
-func (a Select) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Select) With(children ...htmlements.Component) Select {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Optgroup represents the <optgroup> element.
@@ -3723,6 +4053,9 @@ type Optgroup struct {
 	SSE                                                       SSE
 	Label                                                     string
 	Disabled                                                  bool
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Optgroup) opening() (text, error) {
@@ -3751,16 +4084,18 @@ func (a *Optgroup) opening() (text, error) {
 	return b.open("<optgroup>")
 }
 
-func (a Optgroup) With(children ...htmlements.Component) htmlements.Component {
+func (a Optgroup) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</optgroup>", children}
+	return renderElement(ctx, w, open, "</optgroup>", a.Text, a.Children)
 }
 
-func (a Optgroup) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Optgroup) With(children ...htmlements.Component) Optgroup {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Option represents the <option> element.
@@ -3778,6 +4113,9 @@ type Option struct {
 	Label                                                     string
 	Selected                                                  bool
 	Disabled                                                  bool
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Option) opening() (text, error) {
@@ -3810,16 +4148,18 @@ func (a *Option) opening() (text, error) {
 	return b.open("<option>")
 }
 
-func (a Option) With(children ...htmlements.Component) htmlements.Component {
+func (a Option) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</option>", children}
+	return renderElement(ctx, w, open, "</option>", a.Text, a.Children)
 }
 
-func (a Option) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Option) With(children ...htmlements.Component) Option {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Textarea represents the <textarea> element.
@@ -3844,6 +4184,9 @@ type Textarea struct {
 	Disabled                                                  bool
 	Autocomplete                                              string
 	Form                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Textarea) opening() (text, error) {
@@ -3890,16 +4233,18 @@ func (a *Textarea) opening() (text, error) {
 	return b.open("<textarea>")
 }
 
-func (a Textarea) With(children ...htmlements.Component) htmlements.Component {
+func (a Textarea) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</textarea>", children}
+	return renderElement(ctx, w, open, "</textarea>", a.Text, a.Children)
 }
 
-func (a Textarea) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Textarea) With(children ...htmlements.Component) Textarea {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Output represents the <output> element.
@@ -3916,6 +4261,9 @@ type Output struct {
 	For                                                       string
 	Form                                                      string
 	Name                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Output) opening() (text, error) {
@@ -3946,16 +4294,18 @@ func (a *Output) opening() (text, error) {
 	return b.open("<output>")
 }
 
-func (a Output) With(children ...htmlements.Component) htmlements.Component {
+func (a Output) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</output>", children}
+	return renderElement(ctx, w, open, "</output>", a.Text, a.Children)
 }
 
-func (a Output) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Output) With(children ...htmlements.Component) Output {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Label represents the <label> element.
@@ -3971,6 +4321,9 @@ type Label struct {
 	SSE                                                       SSE
 	For                                                       string
 	Form                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Label) opening() (text, error) {
@@ -3999,16 +4352,18 @@ func (a *Label) opening() (text, error) {
 	return b.open("<label>")
 }
 
-func (a Label) With(children ...htmlements.Component) htmlements.Component {
+func (a Label) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</label>", children}
+	return renderElement(ctx, w, open, "</label>", a.Text, a.Children)
 }
 
-func (a Label) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Label) With(children ...htmlements.Component) Label {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Fieldset represents the <fieldset> element.
@@ -4025,6 +4380,9 @@ type Fieldset struct {
 	Name                                                      string
 	Disabled                                                  bool
 	Form                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Fieldset) opening() (text, error) {
@@ -4055,16 +4413,18 @@ func (a *Fieldset) opening() (text, error) {
 	return b.open("<fieldset>")
 }
 
-func (a Fieldset) With(children ...htmlements.Component) htmlements.Component {
+func (a Fieldset) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</fieldset>", children}
+	return renderElement(ctx, w, open, "</fieldset>", a.Text, a.Children)
 }
 
-func (a Fieldset) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Fieldset) With(children ...htmlements.Component) Fieldset {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Table represents the <table> element.
@@ -4078,6 +4438,9 @@ type Table struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Table) opening() (text, error) {
@@ -4102,16 +4465,18 @@ func (a *Table) opening() (text, error) {
 	return b.open("<table>")
 }
 
-func (a Table) With(children ...htmlements.Component) htmlements.Component {
+func (a Table) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</table>", children}
+	return renderElement(ctx, w, open, "</table>", a.Text, a.Children)
 }
 
-func (a Table) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Table) With(children ...htmlements.Component) Table {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Thead represents the <thead> element.
@@ -4125,6 +4490,9 @@ type Thead struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Thead) opening() (text, error) {
@@ -4149,16 +4517,18 @@ func (a *Thead) opening() (text, error) {
 	return b.open("<thead>")
 }
 
-func (a Thead) With(children ...htmlements.Component) htmlements.Component {
+func (a Thead) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</thead>", children}
+	return renderElement(ctx, w, open, "</thead>", a.Text, a.Children)
 }
 
-func (a Thead) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Thead) With(children ...htmlements.Component) Thead {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Tbody represents the <tbody> element.
@@ -4172,6 +4542,9 @@ type Tbody struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Tbody) opening() (text, error) {
@@ -4196,16 +4569,18 @@ func (a *Tbody) opening() (text, error) {
 	return b.open("<tbody>")
 }
 
-func (a Tbody) With(children ...htmlements.Component) htmlements.Component {
+func (a Tbody) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</tbody>", children}
+	return renderElement(ctx, w, open, "</tbody>", a.Text, a.Children)
 }
 
-func (a Tbody) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Tbody) With(children ...htmlements.Component) Tbody {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Tfoot represents the <tfoot> element.
@@ -4219,6 +4594,9 @@ type Tfoot struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Tfoot) opening() (text, error) {
@@ -4243,16 +4621,18 @@ func (a *Tfoot) opening() (text, error) {
 	return b.open("<tfoot>")
 }
 
-func (a Tfoot) With(children ...htmlements.Component) htmlements.Component {
+func (a Tfoot) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</tfoot>", children}
+	return renderElement(ctx, w, open, "</tfoot>", a.Text, a.Children)
 }
 
-func (a Tfoot) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Tfoot) With(children ...htmlements.Component) Tfoot {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Tr represents the <tr> element.
@@ -4266,6 +4646,9 @@ type Tr struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Tr) opening() (text, error) {
@@ -4290,16 +4673,18 @@ func (a *Tr) opening() (text, error) {
 	return b.open("<tr>")
 }
 
-func (a Tr) With(children ...htmlements.Component) htmlements.Component {
+func (a Tr) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</tr>", children}
+	return renderElement(ctx, w, open, "</tr>", a.Text, a.Children)
 }
 
-func (a Tr) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Tr) With(children ...htmlements.Component) Tr {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Caption represents the <caption> element.
@@ -4313,6 +4698,9 @@ type Caption struct {
 	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Caption) opening() (text, error) {
@@ -4337,16 +4725,18 @@ func (a *Caption) opening() (text, error) {
 	return b.open("<caption>")
 }
 
-func (a Caption) With(children ...htmlements.Component) htmlements.Component {
+func (a Caption) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</caption>", children}
+	return renderElement(ctx, w, open, "</caption>", a.Text, a.Children)
 }
 
-func (a Caption) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Caption) With(children ...htmlements.Component) Caption {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Td represents the <td> element.
@@ -4363,6 +4753,9 @@ type Td struct {
 	ColSpan                                                   *uint
 	RowSpan                                                   *uint
 	Headers                                                   string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Td) opening() (text, error) {
@@ -4393,16 +4786,18 @@ func (a *Td) opening() (text, error) {
 	return b.open("<td>")
 }
 
-func (a Td) With(children ...htmlements.Component) htmlements.Component {
+func (a Td) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</td>", children}
+	return renderElement(ctx, w, open, "</td>", a.Text, a.Children)
 }
 
-func (a Td) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Td) With(children ...htmlements.Component) Td {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Th represents the <th> element.
@@ -4421,6 +4816,9 @@ type Th struct {
 	Headers                                                   string
 	Scope                                                     string
 	Abbr                                                      string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Th) opening() (text, error) {
@@ -4455,16 +4853,18 @@ func (a *Th) opening() (text, error) {
 	return b.open("<th>")
 }
 
-func (a Th) With(children ...htmlements.Component) htmlements.Component {
+func (a Th) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</th>", children}
+	return renderElement(ctx, w, open, "</th>", a.Text, a.Children)
 }
 
-func (a Th) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Th) With(children ...htmlements.Component) Th {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Col represents the <col> element.
@@ -4511,6 +4911,7 @@ func (a Col) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // Colgroup represents the <colgroup> element.
@@ -4525,6 +4926,9 @@ type Colgroup struct {
 	HX                                                        HX
 	SSE                                                       SSE
 	Span                                                      *uint
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Colgroup) opening() (text, error) {
@@ -4551,16 +4955,18 @@ func (a *Colgroup) opening() (text, error) {
 	return b.open("<colgroup>")
 }
 
-func (a Colgroup) With(children ...htmlements.Component) htmlements.Component {
+func (a Colgroup) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</colgroup>", children}
+	return renderElement(ctx, w, open, "</colgroup>", a.Text, a.Children)
 }
 
-func (a Colgroup) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Colgroup) With(children ...htmlements.Component) Colgroup {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Progress represents the <progress> element.
@@ -4576,6 +4982,9 @@ type Progress struct {
 	SSE                                                       SSE
 	Value                                                     string
 	Max                                                       string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Progress) opening() (text, error) {
@@ -4604,16 +5013,18 @@ func (a *Progress) opening() (text, error) {
 	return b.open("<progress>")
 }
 
-func (a Progress) With(children ...htmlements.Component) htmlements.Component {
+func (a Progress) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</progress>", children}
+	return renderElement(ctx, w, open, "</progress>", a.Text, a.Children)
 }
 
-func (a Progress) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Progress) With(children ...htmlements.Component) Progress {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Canvas represents the <canvas> element.
@@ -4629,6 +5040,9 @@ type Canvas struct {
 	SSE                                                       SSE
 	Width                                                     *uint
 	Height                                                    *uint
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Canvas) opening() (text, error) {
@@ -4657,16 +5071,18 @@ func (a *Canvas) opening() (text, error) {
 	return b.open("<canvas>")
 }
 
-func (a Canvas) With(children ...htmlements.Component) htmlements.Component {
+func (a Canvas) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</canvas>", children}
+	return renderElement(ctx, w, open, "</canvas>", a.Text, a.Children)
 }
 
-func (a Canvas) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Canvas) With(children ...htmlements.Component) Canvas {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Video represents the <video> element.
@@ -4688,6 +5104,9 @@ type Video struct {
 	Muted                                                     bool
 	Width                                                     *uint
 	Height                                                    *uint
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Video) opening() (text, error) {
@@ -4728,16 +5147,18 @@ func (a *Video) opening() (text, error) {
 	return b.open("<video>")
 }
 
-func (a Video) With(children ...htmlements.Component) htmlements.Component {
+func (a Video) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</video>", children}
+	return renderElement(ctx, w, open, "</video>", a.Text, a.Children)
 }
 
-func (a Video) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Video) With(children ...htmlements.Component) Video {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Audio represents the <audio> element.
@@ -4756,6 +5177,9 @@ type Audio struct {
 	Autoplay                                                  bool
 	Loop                                                      bool
 	Muted                                                     bool
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Audio) opening() (text, error) {
@@ -4790,16 +5214,18 @@ func (a *Audio) opening() (text, error) {
 	return b.open("<audio>")
 }
 
-func (a Audio) With(children ...htmlements.Component) htmlements.Component {
+func (a Audio) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</audio>", children}
+	return renderElement(ctx, w, open, "</audio>", a.Text, a.Children)
 }
 
-func (a Audio) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Audio) With(children ...htmlements.Component) Audio {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Source represents the <source> element.
@@ -4852,6 +5278,7 @@ func (a Source) Render(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	return open.Render(ctx, w)
+
 }
 
 // SVG represents the <svg> element.
@@ -4882,6 +5309,9 @@ type SVG struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *SVG) opening() (text, error) {
@@ -4940,16 +5370,18 @@ func (a *SVG) opening() (text, error) {
 	return b.open("<svg>")
 }
 
-func (a SVG) With(children ...htmlements.Component) htmlements.Component {
+func (a SVG) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</svg>", children}
+	return renderElement(ctx, w, open, "</svg>", a.Text, a.Children)
 }
 
-func (a SVG) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a SVG) With(children ...htmlements.Component) SVG {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // G represents the <g> element.
@@ -4975,6 +5407,9 @@ type G struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *G) opening() (text, error) {
@@ -5023,16 +5458,18 @@ func (a *G) opening() (text, error) {
 	return b.open("<g>")
 }
 
-func (a G) With(children ...htmlements.Component) htmlements.Component {
+func (a G) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</g>", children}
+	return renderElement(ctx, w, open, "</g>", a.Text, a.Children)
 }
 
-func (a G) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a G) With(children ...htmlements.Component) G {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Path represents the <path> element.
@@ -5059,6 +5496,9 @@ type Path struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Path) opening() (text, error) {
@@ -5109,16 +5549,18 @@ func (a *Path) opening() (text, error) {
 	return b.open("<path>")
 }
 
-func (a Path) With(children ...htmlements.Component) htmlements.Component {
+func (a Path) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</path>", children}
+	return renderElement(ctx, w, open, "</path>", a.Text, a.Children)
 }
 
-func (a Path) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Path) With(children ...htmlements.Component) Path {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Circle represents the <circle> element.
@@ -5147,6 +5589,9 @@ type Circle struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Circle) opening() (text, error) {
@@ -5201,16 +5646,18 @@ func (a *Circle) opening() (text, error) {
 	return b.open("<circle>")
 }
 
-func (a Circle) With(children ...htmlements.Component) htmlements.Component {
+func (a Circle) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</circle>", children}
+	return renderElement(ctx, w, open, "</circle>", a.Text, a.Children)
 }
 
-func (a Circle) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Circle) With(children ...htmlements.Component) Circle {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Line represents the <line> element.
@@ -5240,6 +5687,9 @@ type Line struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Line) opening() (text, error) {
@@ -5296,16 +5746,18 @@ func (a *Line) opening() (text, error) {
 	return b.open("<line>")
 }
 
-func (a Line) With(children ...htmlements.Component) htmlements.Component {
+func (a Line) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</line>", children}
+	return renderElement(ctx, w, open, "</line>", a.Text, a.Children)
 }
 
-func (a Line) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Line) With(children ...htmlements.Component) Line {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Rect represents the <rect> element.
@@ -5337,6 +5789,9 @@ type Rect struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Rect) opening() (text, error) {
@@ -5397,16 +5852,18 @@ func (a *Rect) opening() (text, error) {
 	return b.open("<rect>")
 }
 
-func (a Rect) With(children ...htmlements.Component) htmlements.Component {
+func (a Rect) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</rect>", children}
+	return renderElement(ctx, w, open, "</rect>", a.Text, a.Children)
 }
 
-func (a Rect) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Rect) With(children ...htmlements.Component) Rect {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // SVGText represents the <text> element.
@@ -5439,6 +5896,9 @@ type SVGText struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *SVGText) opening() (text, error) {
@@ -5501,16 +5961,18 @@ func (a *SVGText) opening() (text, error) {
 	return b.open("<text>")
 }
 
-func (a SVGText) With(children ...htmlements.Component) htmlements.Component {
+func (a SVGText) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</text>", children}
+	return renderElement(ctx, w, open, "</text>", a.Text, a.Children)
 }
 
-func (a SVGText) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a SVGText) With(children ...htmlements.Component) SVGText {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }
 
 // Image represents the <image> element.
@@ -5542,6 +6004,9 @@ type Image struct {
 	Opacity                                                   string
 	PointerEvents                                             string
 	Transform                                                 string
+
+	Text     string
+	Children htmlements.Children
 }
 
 func (a *Image) opening() (text, error) {
@@ -5602,14 +6067,16 @@ func (a *Image) opening() (text, error) {
 	return b.open("<image>")
 }
 
-func (a Image) With(children ...htmlements.Component) htmlements.Component {
+func (a Image) Render(ctx context.Context, w io.Writer) error {
 	open, err := a.opening()
 	if err != nil {
-		return renderError{err}
+		return err
 	}
-	return element{open, "</image>", children}
+	return renderElement(ctx, w, open, "</image>", a.Text, a.Children)
 }
 
-func (a Image) Text(value string) htmlements.Component {
-	return a.With(Text(value))
+// With returns a copy with children appended after any existing children.
+func (a Image) With(children ...htmlements.Component) Image {
+	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	return a
 }

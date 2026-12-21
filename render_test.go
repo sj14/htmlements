@@ -15,8 +15,8 @@ func TestFragmentUsesRequestContext(t *testing.T) {
 	type labelKey struct{}
 	view := m.WithContext(func(ctx context.Context) m.Component {
 		return m.Fragment(
-			h.H2{}.Text(ctx.Value(labelKey{}).(string)),
-			h.Div{ID: "board", HX: h.HX{SwapOOB: "innerHTML"}}.Text("180"),
+			h.H2{Text: ctx.Value(labelKey{}).(string)},
+			h.Div{ID: "board", HX: h.HX{SwapOOB: "innerHTML"}, Text: "180"},
 		)
 	})
 	for _, label := range []string{"Spiel", "Game"} {
