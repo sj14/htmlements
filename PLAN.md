@@ -60,7 +60,7 @@ func Users(users iter.Seq[User]) htmlements.Component {
 ```
 
 `For` und `Each` rufen die Renderfunktion pro Eintrag erst während `Render`
-auf. `Each` setzt Go 1.23 oder neuer voraus. Für komplexe Verzweigungen genügt
+auf. Bibliothek und Benchmarks setzen Go 1.27 voraus. Für komplexe Verzweigungen genügt
 gewöhnliches Go. Bei einem `If`-Helfer beachten, dass Go Argumente sofort auswertet.
 
 ### Festgelegtes Typsystem: Stufen 1 und 2

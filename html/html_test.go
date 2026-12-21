@@ -1,0 +1,44 @@
+package html_test
+
+import (
+	"strings"
+	"testing"
+
+	h "github.com/sj14/htmlements/html"
+)
+
+func TestEscaping(t *testing.T) {
+	card := h.DivAttrs{Class: `a"b`}.With(
+		h.H2(h.Text("<script>")),
+		h.AAttrs{Href: "/?a=1&b=2"}.With(h.Text("A&B")),
+	)
+	var out strings.Builder
+	if err := card.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := `<div class="a&#34;b"><h2>&lt;script&gt;</h2><a href="/?a=1&amp;b=2">A&amp;B</a></div>`
+	if out.String() != want {
+		t.Fatal(out.String())
+	}
+}
+
+func TestUnsafeLinks(t *testing.T) {
+	for _, href := range []string{"JaVaScript:alert(1)", " data:text/html,hi", "java\nscript:x", "data:text/html,x"} {
+		var out strings.Builder
+		err := h.AAttrs{Href: href}.With().Render(t.Context(), &out)
+		if err != h.ErrUnsafeURL || out.Len() != 0 {
+			t.Errorf("%q: output %q, error %v", href, out.String(), err)
+		}
+	}
+}
+
+func TestInputZeroValues(t *testing.T) {
+	form := h.Form(h.Input{}, h.Input{Type: h.InputEmail, Required: true, MinLength: new(uint(0))})
+	var out strings.Builder
+	if err := form.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	if out.String() != `<form><input><input type="email" required minlength="0"></form>` {
+		t.Fatal(out.String())
+	}
+}
