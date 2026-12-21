@@ -49,6 +49,32 @@ presence badges and htmx polling. Run `go run ./examples/friends` to inspect
 the HTML. The example uses fixture data and English labels; the application
 layout, Tailwind build, htmx runtime and server routes belong to darts-o-mat.
 
+## Element coverage
+
+The [element catalog](internal/gen/spec.go) currently covers 94 HTML tags.
+The catalog is a subset of HTML, not a validator. Common fields include
+`Class`, `AriaLabel`, `Data`, `HX` and `SSE`. Use `new(false)`, `new(0)` or
+`new("")` on pointer fields to distinguish an explicit value from omission.
+
+```go
+h.Div{
+    HX:   h.HX{Ext: "sse"},
+    SSE:  h.SSE{Connect: "/games/1/events", Swap: "events"},
+    Data: h.Data{"refresh": "#board"},
+}.With(
+    h.Button{HX: h.HX{Post: "/games/1/undo", Target: "#board"}}.Text("Undo"),
+)
+```
+
+`Data` keys are lowercase suffixes containing letters, digits and hyphens.
+`hx-` and `sse-` are reserved. Keep htmx expressions, script sources and
+other executable configuration under application control. URL checks restrict
+schemes, not origins. `Script` renders an external script with a closing tag;
+inline scripts, event handlers, styles and SVG are outside this catalog.
+
+For library contributors: edit `internal/gen/spec.go`, run `go generate ./html`
+and commit `html/elements_gen.go` with the change. CI checks the generated file.
+
 ## Comparison benchmark
 
 The separate benchmark module builds and renders 10,000 headings to

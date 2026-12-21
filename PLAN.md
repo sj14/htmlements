@@ -99,8 +99,7 @@ htmlements/
 ├── html/                 # Text, Elemente, Attributtypen, Konstanten
 ├── internal/
 │   ├── escape/           # kontextabhängige Ausgabe
-│   └── gen/              # Generator für Bibliotheksentwickler
-├── spec/                 # normalisierte HTML-Metadaten
+│   └── gen/              # Generator und versionierter Katalog (spec.go)
 ├── benchmarks/
 └── examples/
 ```
@@ -118,7 +117,42 @@ Als Quellen [WHATWG HTML](https://html.spec.whatwg.org/),
 [MDN Browser Compatibility Data](https://github.com/mdn/browser-compat-data)
 und [VS Code Custom Data](https://github.com/microsoft/vscode-custom-data)
 auf Lizenz, Abdeckung und Typinformationen prüfen. Manuelle Ergänzungen
-nachvollziehbar in `spec/` pflegen.
+nachvollziehbar in `internal/gen/spec.go` pflegen.
+
+## Stand v0.2 und Praxistest mit darts-o-mat
+
+Der interne Generator erzeugt 94 Element-Structs aus einem von Hand gepflegten
+Katalog. Abgedeckt sind die 45 HTML-Elementtypen aus den untersuchten Views,
+nicht sämtliche Attribute oder SVG. Der Anwendungscode braucht keinen Generator.
+
+Bestandsaufnahme: 13 `.templ`-Dateien mit 171 Komponenten, rund 3.850 Zeilen
+Server-Views und 900 Zeilen Kamera-UI. `game.templ` allein hat 1.348 Zeilen.
+Tailwind berücksichtigt in beiden Verzeichnissen bereits Go-Dateien.
+
+Ein temporärer Go-Overlay-Test hat die Freundeseite mit htmlements und dem
+vorhandenen templ-Layout, den Übersetzungen und gemeinsamen UI-Komponenten
+gerendert. Bei leerer und gefüllter Liste stimmten die geparsten HTML-Bäume
+nach Sortierung der Attribute und Entfernung reiner Leerraumknoten überein.
+Leerzeichen zwischen Inline-Elementen beim Browservergleich ausdrücklich prüfen.
+
+### Empfohlene Migration (Schätzung in Personentagen ab v0.2)
+
+| Schritt | Aufwand |
+|---|---:|
+| Freundeseite einschließlich Home-Nutzung von `friendItem`, Integrationstests und Browservergleich | 1–2 |
+| Gemeinsame UI, Layout, dynamische Klassen, Formulare und übrige Server-Views außer Spiel | 5–8 |
+| Bibliothek: SVG, typisierte CSS-Werte, PNG-Heatmap und sichere Alternativen für Inline-Events | 3–6 |
+| Spielansicht: Board, HTMX, SSE, Teilupdates und Timing | 4–7 |
+| Kamera-UI einschließlich Kalibrierung und Klickkoordinaten | 2–4 |
+| Browser-Regression, Build und Entfernen von templ | 2–3 |
+| **Gesamt** | **17–30** |
+
+Die `Render`-Signaturen sind identisch. Für die Übergangszeit können beide
+Bibliotheken Komponenten der jeweils anderen rendern. Für templ-Slots ist
+`templ.WithChildren` nötig; Übersetzungen über `T(ctx)` beim Rendern auflösen.
+Vor der Portierung von `game.templ` einen repräsentativen Spielzug inklusive
+SVG-Trefferfläche, `hx-vals` und SSE-Update im Browser nachweisen. Den Aufwand
+nach dieser Probe und der ersten echten Seite neu schätzen.
 
 ## Sicherheit und Tests
 
