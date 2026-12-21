@@ -9,7 +9,7 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**Server vollständig auf htmlements migriert. Nur die Kamera-UI nutzt noch templ.** Die Nummern
+**Server und Kamera-UI vollständig auf htmlements migriert.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -105,8 +105,8 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
   ausgelassene leere `class`- und `title`-Attribute. `BenchmarkTargetGames`
   (Rendern, 1 CPU, 100 ms): 2 Runden ca. 0,7–0,8 statt 0,2 ms, 100 Runden
   ca. 9,6–11,6 statt 3 ms. Vor Optimierungen mit längeren Läufen profilieren.
-  Offen: Kamera-UI mit Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
-  templ aus Build, Modulen und Dokumentation entfernen.
+  Kamera-UI als `20b6899` migriert, templ aus Build und Modulen entfernt.
+  24 Kamera-HTML-Ausgaben nach Normalisierung verglichen.
 - **v1.0:** API stabilisieren, Sicherheitsprüfung, Dokumentation und Release.
 
 ### Prüfungen in htmlements
@@ -269,8 +269,8 @@ Ende der HTMX-Settling-Phase abwarten. Die Heatmap zeigt Feldpositionen.
 `On` akzeptiert in HTML und SVG statische Handler über `Events`. In darts-o-mat
 bleiben die wiederkehrenden Handler in `forms.js`: `data-confirm` für native
 POST-Formulare und `data-submit-on-change` für Sprache, Farbe und Sichtbarkeit.
-`hx-confirm` greift nur bei HTMX. Vor der Migration der Kamera-UI
-Klickkoordinaten mit externen Event-Listenern testen.
+`hx-confirm` greift nur bei HTMX. `calibration.js` rechnet Klickkoordinaten
+auf die Originalgröße um. In Chromium mit halbiertem Bild geprüft.
 
 ### Empfohlene Migration (Schätzung in Personentagen ab v0.2)
 
