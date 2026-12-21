@@ -262,9 +262,11 @@ geprüft: Triple 20, Bullseye, Austausch des Boards, Live-Score 60 → 110,
 beide Treffer in der PNG-Heatmap und Reset. Für nachfolgende Klicks das
 Ende der HTMX-Settling-Phase abwarten. Die Heatmap zeigt Feldpositionen.
 
-Vor der Migration von Einstellungen und Kamera-UI native
-Formularbestätigungen, automatische Übermittlung und Klickkoordinaten als
-externe Event-Listener mit `data-*` testen. `hx-confirm` greift nur bei HTMX.
+`On` akzeptiert in HTML und SVG statische Handler über `Events`. In darts-o-mat
+bleiben die wiederkehrenden Handler in `forms.js`: `data-confirm` für native
+POST-Formulare und `data-submit-on-change` für Sprache, Farbe und Sichtbarkeit.
+`hx-confirm` greift nur bei HTMX. Vor der Migration der Kamera-UI
+Klickkoordinaten mit externen Event-Listenern testen.
 
 ### Empfohlene Migration (Schätzung in Personentagen ab v0.2)
 

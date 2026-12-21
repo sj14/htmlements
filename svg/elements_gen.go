@@ -18,6 +18,7 @@ type SVG struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Xmlns                        string
 	ViewBox                      string
@@ -90,6 +91,7 @@ func (a *SVG) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -116,6 +118,7 @@ type G struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Fill                         string
 	Stroke                       string
@@ -173,6 +176,7 @@ func (a *G) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -199,6 +203,7 @@ type Path struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	D                            string
 	Fill                         string
@@ -259,6 +264,7 @@ func (a *Path) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -285,6 +291,7 @@ type Circle struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	CX                           string
 	CY                           string
@@ -351,6 +358,7 @@ func (a *Circle) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -377,6 +385,7 @@ type Line struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	X1                           string
 	Y1                           string
@@ -446,6 +455,7 @@ func (a *Line) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -472,6 +482,7 @@ type Rect struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	X                            string
 	Y                            string
@@ -547,6 +558,7 @@ func (a *Rect) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -573,6 +585,7 @@ type Text struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	X                            string
 	Y                            string
@@ -651,6 +664,7 @@ func (a *Text) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -677,6 +691,7 @@ type Image struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Href                         string
 	X                            string
@@ -752,6 +767,7 @@ func (a *Image) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 

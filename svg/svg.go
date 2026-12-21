@@ -9,6 +9,7 @@ import (
 )
 
 type Aria = markup.Aria
+type Events = markup.Events
 type Data = markup.Data
 type Style = markup.Style
 

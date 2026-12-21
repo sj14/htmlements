@@ -164,6 +164,27 @@ literal, `&value` for a variable, or `nil` to omit the attribute.
 `Pre` and `Textarea` account for the initial newline discarded by HTML
 parsers. Pass the original text, including any leading line breaks.
 
+## Inline event handlers
+
+HTML and SVG elements accept an optional `On` field. Supply trusted JavaScript
+as a literal or an untyped string constant. Keep dynamic text in `Data`:
+
+```go
+h.Form{
+    Method: h.MethodPost,
+    Action: "/delete",
+    Data:   h.Data{"confirm": message},
+    On:     &h.Events{Submit: "return window.confirm(this.dataset.confirm)"},
+}
+```
+
+`h.Events` and `svg.Events` share the same type. Empty handlers are omitted.
+An ordinary `string` variable cannot be assigned directly to a handler.
+This is a guard against mistakes, not a sandbox: never decode untrusted
+input into components or handlers. HTML escaping preserves the attribute
+boundary; the browser still executes the code. Use external listeners if
+your Content Security Policy disallows inline handlers.
+
 ## Additional HTML attributes
 
 Prefer typed fields when available. For a missing text or boolean attribute,
@@ -229,7 +250,7 @@ writing the opening tag. An extension can return its own error as well.
 `hx-` and `sse-` are reserved. Keep htmx expressions, script sources and
 other executable configuration under application control. URL checks restrict
 schemes, not origins. `Script` renders an external script with a closing tag;
-inline scripts, inline event handlers and arbitrary CSS are outside this catalog.
+inline script bodies and arbitrary CSS are outside this catalog.
 
 ## Inline SVG and the live board
 

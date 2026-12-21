@@ -26,6 +26,11 @@ func TestBrowserParsing(t *testing.T) {
 	page.WriteString("<body>")
 	body, _ := renderChecked(t, h.Div{}.With(h.Textarea{Text: text}, h.Noscript{Text: text}), nil)
 	page.WriteString(body)
+	form, _ := renderChecked(t, h.Form{
+		Data: h.Data{"message": `A & "B"`},
+		On:   &h.Events{Submit: `return this.dataset.message !== 'A & "B"'`},
+	}, nil)
+	page.WriteString(form)
 	for _, href := range []string{"/a?x=1&y=2", "#top", "../relative", "//example.net", "HTTP://example.org", "https://example.org/a b"} {
 		link, _ := renderChecked(t, h.A{Href: href}, nil)
 		page.WriteString(link)
@@ -40,6 +45,7 @@ func TestBrowserParsing(t *testing.T) {
 	const fallback = new DOMParser().parseFromString(document.querySelector("div").outerHTML, "text/html");
 	const links = [...document.links];
 	const checks = {
+		canceled: !document.forms[0].dispatchEvent(new Event("submit", {cancelable: true})),
 		title: document.querySelector("title").textContent === expected,
 		textarea: document.querySelector("textarea").value === expected,
 		noscript: document.querySelector("noscript").textContent.includes("&lt;b&gt;"),

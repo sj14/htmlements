@@ -11,6 +11,27 @@ import (
 	"github.com/sj14/htmlements/svg"
 )
 
+func TestInlineEvents(t *testing.T) {
+	const submit = `return confirm(this.dataset.confirm)`
+	view := m.Fragment(
+		h.Form{Data: h.Data{"confirm": `A & "B"`}, On: &h.Events{Submit: submit}}.With(
+			h.Select{On: &h.Events{Change: "this.form.submit()"}},
+		),
+		svg.SVG{On: &svg.Events{Click: `if (event.x < 10 && this.id == "a") mark()`}},
+		h.Div{On: &h.Events{}},
+	)
+	var out strings.Builder
+	if err := view.Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	want := `<form data-confirm="A &amp; &#34;B&#34;" onsubmit="return confirm(this.dataset.confirm)">` +
+		`<select onchange="this.form.submit()"></select></form>` +
+		`<svg onclick="if (event.x &lt; 10 &amp;&amp; this.id == &#34;a&#34;) mark()"></svg><div></div>`
+	if out.String() != want {
+		t.Fatalf("got %q, want %q", out.String(), want)
+	}
+}
+
 // An independent extension needs only the public writer.
 type widget struct {
 	label    string

@@ -61,6 +61,7 @@ type HTML struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -82,6 +83,7 @@ func (a *HTML) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -108,6 +110,7 @@ type Head struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -129,6 +132,7 @@ func (a *Head) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -155,6 +159,7 @@ type Body struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -176,6 +181,7 @@ func (a *Body) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -202,6 +208,7 @@ type Header struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -223,6 +230,7 @@ func (a *Header) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -249,6 +257,7 @@ type Footer struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -270,6 +279,7 @@ func (a *Footer) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -296,6 +306,7 @@ type Main struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -317,6 +328,7 @@ func (a *Main) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -343,6 +355,7 @@ type Nav struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -364,6 +377,7 @@ func (a *Nav) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -390,6 +404,7 @@ type Section struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -411,6 +426,7 @@ func (a *Section) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -437,6 +453,7 @@ type Article struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -458,6 +475,7 @@ func (a *Article) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -484,6 +502,7 @@ type Aside struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -505,6 +524,7 @@ func (a *Aside) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -531,6 +551,7 @@ type Address struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -552,6 +573,7 @@ func (a *Address) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -578,6 +600,7 @@ type Search struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -599,6 +622,7 @@ func (a *Search) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -625,6 +649,7 @@ type Hgroup struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -646,6 +671,7 @@ func (a *Hgroup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -672,6 +698,7 @@ type H1 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -693,6 +720,7 @@ func (a *H1) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -719,6 +747,7 @@ type H2 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -740,6 +769,7 @@ func (a *H2) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -766,6 +796,7 @@ type H3 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -787,6 +818,7 @@ func (a *H3) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -813,6 +845,7 @@ type H4 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -834,6 +867,7 @@ func (a *H4) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -860,6 +894,7 @@ type H5 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -881,6 +916,7 @@ func (a *H5) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -907,6 +943,7 @@ type H6 struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -928,6 +965,7 @@ func (a *H6) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -954,6 +992,7 @@ type Div struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -975,6 +1014,7 @@ func (a *Div) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1001,6 +1041,7 @@ type P struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1022,6 +1063,7 @@ func (a *P) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1048,6 +1090,7 @@ type Span struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1069,6 +1112,7 @@ func (a *Span) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1095,6 +1139,7 @@ type Strong struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1116,6 +1161,7 @@ func (a *Strong) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1142,6 +1188,7 @@ type Em struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1163,6 +1210,7 @@ func (a *Em) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1189,6 +1237,7 @@ type B struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1210,6 +1259,7 @@ func (a *B) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1236,6 +1286,7 @@ type I struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1257,6 +1308,7 @@ func (a *I) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1283,6 +1335,7 @@ type U struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1304,6 +1357,7 @@ func (a *U) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1330,6 +1384,7 @@ type S struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1351,6 +1406,7 @@ func (a *S) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1377,6 +1433,7 @@ type Small struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1398,6 +1455,7 @@ func (a *Small) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1424,6 +1482,7 @@ type Sub struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1445,6 +1504,7 @@ func (a *Sub) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1471,6 +1531,7 @@ type Sup struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1492,6 +1553,7 @@ func (a *Sup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1518,6 +1580,7 @@ type Mark struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1539,6 +1602,7 @@ func (a *Mark) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1565,6 +1629,7 @@ type Code struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1586,6 +1651,7 @@ func (a *Code) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1612,6 +1678,7 @@ type Pre struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1633,6 +1700,7 @@ func (a *Pre) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1660,6 +1728,7 @@ type Kbd struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1681,6 +1750,7 @@ func (a *Kbd) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1707,6 +1777,7 @@ type Samp struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1728,6 +1799,7 @@ func (a *Samp) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1754,6 +1826,7 @@ type Var struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1775,6 +1848,7 @@ func (a *Var) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1801,6 +1875,7 @@ type Abbr struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1822,6 +1897,7 @@ func (a *Abbr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1848,6 +1924,7 @@ type Cite struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1869,6 +1946,7 @@ func (a *Cite) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1895,6 +1973,7 @@ type Bdi struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1916,6 +1995,7 @@ func (a *Bdi) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1942,6 +2022,7 @@ type Bdo struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -1963,6 +2044,7 @@ func (a *Bdo) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -1989,6 +2071,7 @@ type Ruby struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2010,6 +2093,7 @@ func (a *Ruby) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2036,6 +2120,7 @@ type Rt struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2057,6 +2142,7 @@ func (a *Rt) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2083,6 +2169,7 @@ type Rp struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2104,6 +2191,7 @@ func (a *Rp) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2130,6 +2218,7 @@ type Wbr struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 }
 
@@ -2148,6 +2237,7 @@ func (a *Wbr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2169,6 +2259,7 @@ type Br struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 }
 
@@ -2187,6 +2278,7 @@ func (a *Br) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2208,6 +2300,7 @@ type Hr struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 }
 
@@ -2226,6 +2319,7 @@ func (a *Hr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2247,6 +2341,7 @@ type Ul struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2268,6 +2363,7 @@ func (a *Ul) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2294,6 +2390,7 @@ type Dl struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2315,6 +2412,7 @@ func (a *Dl) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2341,6 +2439,7 @@ type Dt struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2362,6 +2461,7 @@ func (a *Dt) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2388,6 +2488,7 @@ type Dd struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2409,6 +2510,7 @@ func (a *Dd) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2435,6 +2537,7 @@ type Figure struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2456,6 +2559,7 @@ func (a *Figure) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2482,6 +2586,7 @@ type Figcaption struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2503,6 +2608,7 @@ func (a *Figcaption) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2529,6 +2635,7 @@ type Summary struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2550,6 +2657,7 @@ func (a *Summary) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2576,6 +2684,7 @@ type Legend struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2597,6 +2706,7 @@ func (a *Legend) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2623,6 +2733,7 @@ type Picture struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2644,6 +2755,7 @@ func (a *Picture) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2670,6 +2782,7 @@ type Datalist struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2691,6 +2804,7 @@ func (a *Datalist) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2717,6 +2831,7 @@ type Noscript struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2738,6 +2853,7 @@ func (a *Noscript) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2764,6 +2880,7 @@ type Dfn struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2785,6 +2902,7 @@ func (a *Dfn) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2811,6 +2929,7 @@ type Menu struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2832,6 +2951,7 @@ func (a *Menu) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2858,6 +2978,7 @@ type Template struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2879,6 +3000,7 @@ func (a *Template) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2905,6 +3027,7 @@ type SelectedContent struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -2926,6 +3049,7 @@ func (a *SelectedContent) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -2952,6 +3076,7 @@ type Li struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Value                        *int
 
@@ -2976,6 +3101,7 @@ func (a *Li) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3002,6 +3128,7 @@ type Title struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -3023,6 +3150,7 @@ func (a *Title) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3049,6 +3177,7 @@ type Details struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Open                         bool
 	Name                         string
@@ -3076,6 +3205,7 @@ func (a *Details) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3102,6 +3232,7 @@ type Dialog struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Open                         bool
 
@@ -3126,6 +3257,7 @@ func (a *Dialog) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3152,6 +3284,7 @@ type Map struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Name                         string
 
@@ -3176,6 +3309,7 @@ func (a *Map) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3202,6 +3336,7 @@ type Slot struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Name                         string
 
@@ -3226,6 +3361,7 @@ func (a *Slot) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3252,6 +3388,7 @@ type Ins struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Cite                         string
 	DateTime                     string
@@ -3279,6 +3416,7 @@ func (a *Ins) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3305,6 +3443,7 @@ type Del struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Cite                         string
 	DateTime                     string
@@ -3332,6 +3471,7 @@ func (a *Del) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3358,6 +3498,7 @@ type Ol struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Start                        *int
 	Reversed                     bool
@@ -3388,6 +3529,7 @@ func (a *Ol) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3414,6 +3556,7 @@ type Blockquote struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Cite                         string
 
@@ -3438,6 +3581,7 @@ func (a *Blockquote) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3464,6 +3608,7 @@ type Q struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Cite                         string
 
@@ -3488,6 +3633,7 @@ func (a *Q) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3514,6 +3660,7 @@ type Time struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	DateTime                     string
 
@@ -3538,6 +3685,7 @@ func (a *Time) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3564,6 +3712,7 @@ type A struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Href                         string
 	Target                       string
@@ -3606,6 +3755,7 @@ func (a *A) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3632,6 +3782,7 @@ type Area struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Href                         string
 	Target                       string
@@ -3674,6 +3825,7 @@ func (a *Area) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3695,6 +3847,7 @@ type Link struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Rel                          string
 	Href                         string
@@ -3749,6 +3902,7 @@ func (a *Link) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3770,6 +3924,7 @@ type Meta struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Charset                      string
 	Name                         string
@@ -3800,6 +3955,7 @@ func (a *Meta) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3821,6 +3977,7 @@ type Script struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	Type                         string
@@ -3866,6 +4023,7 @@ func (a *Script) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3887,6 +4045,7 @@ type Img struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	Alt                          string
@@ -3935,6 +4094,7 @@ func (a *Img) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -3956,6 +4116,7 @@ type Form struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Method                       FormMethod
 	Action                       string
@@ -4001,6 +4162,7 @@ func (a *Form) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4027,6 +4189,7 @@ type Button struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Type                         ButtonType
 	Name                         string
@@ -4078,6 +4241,7 @@ func (a *Button) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4104,6 +4268,7 @@ type Input struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Type                         InputType
 	Name                         string
@@ -4218,6 +4383,7 @@ func (a *Input) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4239,6 +4405,7 @@ type Select struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Name                         string
 	Required                     bool
@@ -4281,6 +4448,7 @@ func (a *Select) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4307,6 +4475,7 @@ type Optgroup struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Label                        string
 	Disabled                     bool
@@ -4334,6 +4503,7 @@ func (a *Optgroup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4360,6 +4530,7 @@ type Option struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Value                        *string
 	Label                        string
@@ -4393,6 +4564,7 @@ func (a *Option) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4419,6 +4591,7 @@ type Textarea struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Name                         string
 	Placeholder                  string
@@ -4479,6 +4652,7 @@ func (a *Textarea) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4506,6 +4680,7 @@ type Output struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	For                          string
 	Form                         string
@@ -4536,6 +4711,7 @@ func (a *Output) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4562,6 +4738,7 @@ type Label struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	For                          string
 
@@ -4586,6 +4763,7 @@ func (a *Label) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4612,6 +4790,7 @@ type Fieldset struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Name                         string
 	Disabled                     bool
@@ -4642,6 +4821,7 @@ func (a *Fieldset) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4668,6 +4848,7 @@ type Table struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4689,6 +4870,7 @@ func (a *Table) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4715,6 +4897,7 @@ type Thead struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4736,6 +4919,7 @@ func (a *Thead) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4762,6 +4946,7 @@ type Tbody struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4783,6 +4968,7 @@ func (a *Tbody) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4809,6 +4995,7 @@ type Tfoot struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4830,6 +5017,7 @@ func (a *Tfoot) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4856,6 +5044,7 @@ type Tr struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4877,6 +5066,7 @@ func (a *Tr) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4903,6 +5093,7 @@ type Caption struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 
 	Text     string
@@ -4924,6 +5115,7 @@ func (a *Caption) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -4950,6 +5142,7 @@ type Td struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	ColSpan                      *uint
 	RowSpan                      *uint
@@ -4980,6 +5173,7 @@ func (a *Td) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5006,6 +5200,7 @@ type Th struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	ColSpan                      *uint
 	RowSpan                      *uint
@@ -5042,6 +5237,7 @@ func (a *Th) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5068,6 +5264,7 @@ type Col struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Span                         *uint
 }
@@ -5089,6 +5286,7 @@ func (a *Col) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5110,6 +5308,7 @@ type Colgroup struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Span                         *uint
 
@@ -5134,6 +5333,7 @@ func (a *Colgroup) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5160,6 +5360,7 @@ type Progress struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Value                        string
 	Max                          string
@@ -5187,6 +5388,7 @@ func (a *Progress) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5213,6 +5415,7 @@ type Meter struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Value                        string
 	Min                          string
@@ -5252,6 +5455,7 @@ func (a *Meter) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5278,6 +5482,7 @@ type Canvas struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Width                        *uint
 	Height                       *uint
@@ -5305,6 +5510,7 @@ func (a *Canvas) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5331,6 +5537,7 @@ type Video struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	Poster                       string
@@ -5388,6 +5595,7 @@ func (a *Video) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5414,6 +5622,7 @@ type Audio struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	CrossOrigin                  *string
@@ -5459,6 +5668,7 @@ func (a *Audio) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5485,6 +5695,7 @@ type Source struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	Type                         string
@@ -5518,6 +5729,7 @@ func (a *Source) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
@@ -5539,6 +5751,7 @@ type Track struct {
 	Spellcheck                   *bool
 	Data                         Data
 	Style                        *Style
+	On                           *Events
 	Ext                          htmlements.Attributes
 	Src                          string
 	Kind                         string
@@ -5572,6 +5785,7 @@ func (a *Track) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 

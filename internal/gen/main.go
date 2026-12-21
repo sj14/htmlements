@@ -128,6 +128,7 @@ type {{.Name}} struct {
 	Spellcheck *bool
 	Data Data
 	Style *Style
+	On *Events
 	Ext htmlements.Attributes
 	{{range .Fields}}{{.Name}} {{.Type}}
 	{{end}}
@@ -161,6 +162,7 @@ func (a *{{.Name}}) opening() (markup.Text, error) {
 	markup.Optional(&b, "spellcheck", a.Spellcheck)
 	b.Style(a.Style)
 	b.Data(a.Data)
+	b.Events(a.On)
 	return b.Open(a.Ext)
 }
 
