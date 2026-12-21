@@ -9,8 +9,7 @@ Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
 ## Übergabe – 21. Dezember 2026
 
-**v0.5b als `4a61487`, erster Teil von v0.5c als `314a21c` committed.
-Admin- und Informationsseiten lokal migriert. Als Nächstes: offene Spiele.** Die Nummern
+**Server vollständig auf htmlements migriert. Nur die Kamera-UI nutzt noch templ.** Die Nummern
 bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
 - `htmlements`: `main`. Eigene abgeschlossene
@@ -91,9 +90,7 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
 ### Danach
 
 - **v0.5b:** `layout.go` und `ui.go` verwenden htmlements.
-  `Friends` braucht kein `withChildren` mehr. `templ_slots.go` übergibt Kinder
-  der verbleibenden templ-Seiten an Layout, Panels und Checkboxen. Jeden
-  Adapter mit seinem letzten Aufrufer entfernen. `forms.js` übernimmt
+  Die Übergangsadapter in `templ_slots.go` sind entfernt. `forms.js` übernimmt
   Sprachwechsel und Bestätigungen auch nach HTMX-Swaps.
 - **v0.5c:** Authentifizierung, Einstellungen, Startseite mit Spielstart und
   Trainingsvorschau sowie Boardverwaltung als `314a21c` migriert. Der Checkbox-Adapter
@@ -101,15 +98,14 @@ Komponente zurückkehren. Nur der gewählte Zweig wird aufgebaut. Kein `IfElse`,
   Texte bis auf Leerraum überein. `admin.go` und `pages.go` ersetzen `pages.templ`;
   `statTile` und `statRow` liegen in `ui.go`. 14 weitere HTML-Vergleiche
   für Admin, Impressum und Datenschutz (Deutsch und Englisch) stimmten
-  nach Normalisierung überein. Weiter mit `lobbies.templ`,
-  `stats.templ`, `seats.templ` und `tournament.templ`. Vor jedem Schritt die Projektregeln
-  in `AGENTS.md` und `internal/server/AGENTS.md` lesen, Branch, Arbeitsbaum,
-  Frontend-Tests und HTML-Ausgabe prüfen. Danach `make generate`,
-  `go test ./internal/server/frontend/...` und HTML vergleichen. Attributreihenfolge
-  ignorieren, Leerraum bei Inline-Text beachten. Browser gezielt für Interaktionen
-  oder unklare visuelle Unterschiede einsetzen.
-- **v0.6:** Spielansicht und Kamera-UI, einschließlich SVG, HTMX/SSE, Heatmap,
-  Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
+  nach Normalisierung überein (`e530ff6`). Offene Spiele, Statistik, Sitzplätze
+  und Turniere sind ebenfalls migriert.
+- **v0.6:** Spielansicht einschließlich SVG, HTMX/SSE und Heatmap migriert.
+  48 HTML-Vergleiche der letzten fünf Views (DE/EN): nach Normalisierung nur
+  ausgelassene leere `class`- und `title`-Attribute. `BenchmarkTargetGames`
+  (Rendern, 1 CPU, 100 ms): 2 Runden ca. 0,7–0,8 statt 0,2 ms, 100 Runden
+  ca. 9,6–11,6 statt 3 ms. Vor Optimierungen mit längeren Läufen profilieren.
+  Offen: Kamera-UI mit Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
   templ aus Build, Modulen und Dokumentation entfernen.
 - **v1.0:** API stabilisieren, Sicherheitsprüfung, Dokumentation und Release.
 
