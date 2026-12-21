@@ -2,29 +2,82 @@
 
 > Type-safe HTML in pure Go. No template language. No build step.
 
-`htmlements` ist als eigenständige Go-Bibliothek geplant. Anwendungen schreiben
+`htmlements` ist eine eigenständige Go-Bibliothek. Anwendungen schreiben
 HTML in gewöhnlichem Go und bauen es mit `go build`. Gegenüber gomponents liegt
 der Schwerpunkt auf elementspezifischen Attributen, sicherem Umgang mit dynamischen
 Werten und dem Rendern großer Listen direkt aus Iteratoren.
 
-## Erster Meilenstein: Prototyp in 3–5 Personentagen
+## Übergabe – 21. Dezember 2026
 
-1. `Component`, `ComponentFunc` und das Schreiben in einen `io.Writer` implementieren.
-   Fehler an den Aufrufer weitergeben und bei abgebrochenem Context aufhören.
-2. `Div`, `H2`, `A`, `Input`, `Text` und die zugehörigen Attributtypen zunächst
-   von Hand schreiben. Text und Attribute escapen, Linkziele prüfen.
-3. Eine Profilkarte, ein Formular und eine lange Benutzerliste als Beispiele
-   bauen. `For` für Slices und `Each` für `iter.Seq` ausprobieren.
-4. Die Beispiele mit `gopls` bearbeiten und gegen gleichwertige Implementierungen
-   in gomponents und templ messen.
-5. Vor dem Bau des Generators entscheiden, welche API sich im Alltag bewährt.
+**v0.4 und die anschließende API-Überarbeitung sind umgesetzt. Nächster
+Meilenstein: v0.5, die erste echte Migration in darts-o-mat.** Die Nummern
+bezeichnen Arbeitsstände, keine vorausgesetzten veröffentlichten Go-Tags.
 
-Der Prototyp soll zeigen, dass ungültige Attribute beim Kompilieren auffallen,
-Komponenten gut kombinierbar bleiben und die erste Listenzeile ausgegeben wird,
-bevor der Iterator die nächste liefert. Bei einem Schreibfehler soll die
-Iteration sofort enden.
+- `/home/simon/repos/personal/htmlements`: `main`, letzter Code-Commit
+  `1d2fd2f`. Eigene abgeschlossene Änderungen hier selbständig committen.
+- `/home/simon/repos/personal/darts-o-mat`: `migration/htmlements`, bei
+  Übergabe auf `670748f` wie `main`. **Hier nichts committen**, bis der Nutzer
+  es ausdrücklich erlaubt. In keinem Repository ohne Auftrag pushen.
+- Beide Arbeitsbäume waren vor dieser Dokumentationsänderung sauber.
+  Noch keine Anwendung migriert. Der frühere Overlay-Test war temporär und
+  verwendete eine ältere API. [README.md](README.md) und die Beispiele sind
+  für die heutige API maßgeblich.
 
-## API-Entwurf
+**Leitplanken:** Lesbarkeit und idiomatisches Go haben Vorrang vor bequemer
+Migration. darts-o-mat ist der Praxistest, nicht die Spezifikation der Bibliothek.
+Übergangsadapter gehören in die Anwendung. Die visuelle Struktur der Seite
+zusammenhalten und primär wiederverwendbare Bestandteile auslagern. Keine
+Dot-Imports. Konvention: `m` für `htmlements`, `h` für `html`, `svg` und `htmx`
+unter ihrem Paketnamen. Vor v1.0 sind begründete API-Änderungen möglich.
+
+### v0.5 – zuerst die Freundeseite
+
+1. In darts-o-mat `AGENTS.md` und `internal/server/AGENTS.md` lesen. Branch und
+   Arbeitsbaum beider Repositories prüfen. Vor der Änderung den Ausgangszustand
+   mit `go test ./internal/server/frontend/...` und einer Browseransicht sichern.
+2. Unter `internal/server/frontend/view/` zuerst `friends.templ`, `home.templ`,
+   `layout.templ` und `ui.templ` lesen. [examples/friends/friends.go](examples/friends/friends.go)
+   zeigt die gewünschte Struktur, verwendet aber Beispieldaten und englische
+   Texte. Echte Service-Typen, Übersetzungen, Layout, Klassen und Routen erhalten.
+3. Die lokale Bibliothek für die Entwicklung einbinden, keine maschinenspezifischen
+   Pfade in dauerhafte Projektkonfiguration übernehmen. `Friends` nach Go portieren.
+   `friendItem` wird auch von der Startseite aufgerufen. Beide Aufrufer prüfen.
+   Generiertes `friends_templ.go` nicht von Hand bearbeiten; beim Ablösen der
+   Vorlage auf veraltete generierte Deklarationen achten.
+4. `m.WithContext` für `T(ctx)` und bei Bedarf `templ.WithChildren` für bestehende
+   Layout-Slots verwenden. `h.Div{Ext: htmx.Attrs{...}}` ist die aktuelle API.
+   Keine alten `.Text(...)`-Methoden, `HX`-Felder oder öffentlichen `Children`.
+5. Generierung und Frontend-Tests laut Projektanleitung ausführen. Im Browser
+   leere und gefüllte Listen, Anfragen, Aktionen, Präsenz, Meldungen, Abstände,
+   Übersetzungen und die 30-Sekunden-Aktualisierung von `#friend-list` prüfen.
+   Auch die Startseite prüfen. Diff zur Lesbarkeitsbewertung vorlegen, bevor
+   weitere Seiten umgestellt werden. Änderungen in darts-o-mat uncommitted lassen.
+
+### Danach
+
+- **v0.5:** Nach Bewertung des Piloten gemeinsame UI, Layout und einfachere
+  Serveransichten schrittweise migrieren. Aufwand anhand des Piloten neu schätzen.
+- **v0.6:** Spielansicht und Kamera-UI, einschließlich SVG, HTMX/SSE, Heatmap,
+  Kalibrierung und externen Event-Listenern. Erst nach vollständiger Migration
+  templ aus Build, Modulen und Dokumentation entfernen.
+- **v1.0:** API stabilisieren, Sicherheitsprüfung, Dokumentation und Release.
+
+### Prüfungen in htmlements
+
+Die Bibliothek verwendet Go 1.27 und nur die Standardbibliothek. Nach Änderungen
+am Generator zuerst `go generate ./html ./svg` ausführen und beide generierten
+Dateien mitprüfen. Zuletzt erfolgreich: `go test -race ./...`, `go vet ./...`,
+SVG-Fuzzing, reproduzierbare Generierung und der Chromium-Test des Board-Beispiels.
+Dieser Browsertest deckt nicht die echte darts-o-mat-Anwendung ab.
+
+```sh
+go test -race ./...
+go vet ./...
+go test ./examples/board -bench=. -benchmem
+go -C benchmarks test -bench=List -benchmem
+```
+
+## Aktuelle API
 
 Das zentrale Interface im Paket `htmlements`:
 
@@ -75,28 +128,28 @@ Die Eltern-Kind-Struktur prüft der Compiler bewusst nicht (Stufe 3).
 `h.Ul{}.With(h.Div{})` bleibt damit kompilierbar. Dafür muss etwa `UserItem` keinen
 speziellen `ListItem`-Rückgabetyp offenlegen.
 
-### Entscheidungen vor dem Generator
+### Entscheidungen zum Generator
 
 - **Attribute:** `Div{Href: ...}` soll nicht kompilieren. Globale Attribute
   wie `Class` sollen direkt im Struct-Literal verfügbar sein. Eingebettete
   Structs erlauben das für ihre Felder nicht.
 - **Werte:** Eigene Typen für `InputType` und `ButtonType` verhindern Verwechslungen.
   Benannte String-Typen allein schließen ungültige Literale nicht aus.
-- **Nullwerte:** Für `MinLength` ist `0` ein gültiger Wert. Eine Darstellung
-  wählen, die `0` und „nicht gesetzt“ unterscheidet. Boolesche HTML-Attribute
-  bei `false` weglassen.
-- **Erweiterungen:** Einen kontrollierten Weg für `data-*`, `aria-*` und HTMX
-  vorsehen. Regeln für Attributnamen, doppelte Attribute und Escaping festlegen.
-- **Iteratoren:** Wiederholtes Rendern bei einmal lesbaren Quellen dokumentieren
-  und eine Strategie für Fehler aus der Datenquelle festlegen.
+- **Nullwerte:** `MinLength: new(uint(0))` unterscheidet `0` von „nicht gesetzt“.
+  Boolesche HTML-Attribute bei `false` weglassen.
+- **Erweiterungen:** `Ext` nimmt `m.Attributes` entgegen. `m.Attrs` kombiniert
+  mehrere Erweiterungen. Der Writer prüft Namen, Duplikate und URL-Felder.
+- **Iteratoren:** `EachErr` reicht Quellfehler weiter. Einmal lesbare Quellen
+  machen die Komponente einmalig renderbar. Konkrete Rückgabetypen wie `h.Li`
+  vermeiden bei `For` und `Each` Interface-Kopien pro Eintrag.
 
 ## Architektur
 
 ```text
 htmlements/
-├── component.go          # Component, ComponentFunc
+├── component.go          # Komponenten, Iteratoren, Fragment, PreRender
+├── attributes.go         # Öffentliche Erweiterungsschnittstelle
 ├── render.go             # HTTP-Integration
-├── control.go            # For, Each, Fragment
 ├── html/                 # HTML-Elemente und Text
 ├── svg/                  # Inline-SVG
 ├── htmx/                 # Optionale HTMX- und SSE-Attribute
@@ -199,6 +252,12 @@ nach dieser Probe und der ersten echten Seite neu schätzen.
 
 ## Benchmarks
 
+Lokale Einzelmessungen nach `1d2fd2f`, keine Zielwerte: Board ohne Heatmap
+live ca. 291 µs und 124 KB, mit vorbereiteter Oberfläche ca. 3,85 µs und 2 KB,
+mit dynamischer Heatmap ca. 2,15 ms und 1,35 MB. `PreRender` nur für Inhalte
+verwenden, die alle Requests teilen dürfen. Bei 10.000 Überschriften mit
+konkretem Rückgabetyp ca. 160 KB, mit Interface-Rückgabe ca. 2,72 MB.
+
 Mit `go test -bench=. -benchmem` Laufzeit, Bytes und Allokationen pro Vorgang
 erfassen. Aufbau und Rendering zusammen sowie getrennt messen. Vergleich:
 `html/template`, templ, gomponents und direktes Schreiben in einen `io.Writer`
@@ -209,10 +268,10 @@ mit Sonderzeichen, Tabelle mit 10.000 Zeilen und Iterator mit 100.000 Einträgen
 Beim Iterator zusätzlich Zeit bis zur ersten Ausgabe und maximalen Speicherbedarf
 messen. Die Performance von templ ist ein Vergleichsziel, keine Zusage.
 
-## Releases und Aufwand
+## Ursprüngliche Aufwandsschätzung für die Bibliothek
 
-Grobe kumulative Schätzung für eine erfahrene Go-Entwicklungskraft in Vollzeit.
-Nach dem Prototyp anhand der Messungen und offenen API-Fragen aktualisieren.
+Grobe kumulative Schätzung für eine erfahrene Go-Entwicklungskraft in Vollzeit,
+keine Restaufwandsschätzung für die Migration.
 
 | Version | Ergebnis | Personentage gesamt |
 |---|---|---:|
