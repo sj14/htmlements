@@ -106,7 +106,10 @@ h.Span{
 
 The [element catalog](internal/gen/spec.go) currently covers 94 HTML tags.
 The catalog is a subset of HTML, not a validator. Common fields include
-`Class`, `AriaLabel`, `Data` and `Ext`. Use `new(false)`, `new(0)` or
+`Class`, `Aria`, `Data` and `Ext`. Group ARIA attributes as in
+`h.Button{Aria: &h.Aria{Label: "Mute", Pressed: "false"}}`.
+HTML and SVG share the same `Aria` type. Empty strings omit individual attributes.
+Use `new(false)`, `new(0)` or
 `new("")` on pointer fields to distinguish an explicit value from omission.
 
 For example, a checked radio button without a `value` submits `"on"`. To

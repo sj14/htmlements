@@ -24,7 +24,7 @@ func Friends(list FriendList, errMsg, info string) Component {
 					Name:           "username",
 					Class:          "rounded-xl bg-white/10 px-3",
 					Placeholder:    "Username",
-					AriaLabel:      "Username",
+					Aria:           &h.Aria{Label: "Username"},
 					Autocapitalize: "none",
 					Required:       true,
 				},

@@ -48,7 +48,7 @@ func page(currentBoard m.Component) m.Component {
 			h.H1{Text: "Select a field"},
 			h.Div{Ext: m.Attrs(htmx.Attrs{Ext: "sse"}, htmx.SSE{Connect: "/events"})}.With(
 				h.Span{Text: "Live score: "},
-				h.Output{ID: "score", AriaLive: "polite", Ext: htmx.SSE{Swap: "score"}},
+				h.Output{ID: "score", Aria: &h.Aria{Live: "polite"}, Ext: htmx.SSE{Swap: "score"}},
 			),
 			currentBoard,
 			h.Button{
@@ -76,8 +76,9 @@ func board(background m.Component, last *field, hits map[*field]int) m.Component
 	}
 	return h.Div{ID: "board"}.With(
 		svg.SVG{
-			ViewBox: "0 0 456 456", Width: "456", Height: "456", AriaLabel: "Dartboard",
-			Ext: htmx.Attrs{Target: "#board", Swap: htmx.OuterHTML},
+			ViewBox: "0 0 456 456", Width: "456", Height: "456",
+			Aria: &svg.Aria{Label: "Dartboard"},
+			Ext:  htmx.Attrs{Target: "#board", Swap: htmx.OuterHTML},
 		}.With(background, marker),
 		h.P{ID: "last", Text: label},
 	)

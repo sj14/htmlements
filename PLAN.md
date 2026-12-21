@@ -309,7 +309,8 @@ Das sind Allokationsstellen, keine Zuordnung der gesamten Kosten zu Ursachen.
 ### Bibliotheksbenchmarks
 
 `BenchmarkElementCopy` (linux/amd64, Go 1.27.4): Ein als `m.Component`
-gespeichertes `h.Div` belegt bei der Konvertierung 256 B, die Kopie eines
+gespeichertes `h.Div` ohne ARIA belegt bei der Konvertierung mit `Aria *Aria`
+192 B (vorher 256 B), die Kopie eines
 bestehenden Interface-Werts benötigt keine weitere Allokation.
 `BenchmarkWith` isoliert die Kinder-Slices mit bereits konvertierten Kindern.
 Gegenüber `6729aeb` (Median je sechs Läufe, `-cpu=1 -benchtime=200ms`):

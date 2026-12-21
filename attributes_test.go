@@ -107,7 +107,7 @@ func TestExtensionErrorsBeforeOpeningTag(t *testing.T) {
 			return failed
 		}), failed},
 	} {
-		view := h.Div{AriaLabel: "label", Data: h.Data{"sound": "on"}, Ext: tc.ext}
+		view := h.Div{Aria: &h.Aria{Label: "label"}, Data: h.Data{"sound": "on"}, Ext: tc.ext}
 		var out strings.Builder
 		err := view.Render(t.Context(), &out)
 		if !errors.Is(err, tc.want) || out.Len() != 0 {

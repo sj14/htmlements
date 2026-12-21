@@ -11,6 +11,7 @@ import (
 	"github.com/sj14/htmlements/internal/markup"
 )
 
+type Aria = markup.Aria
 type Data = markup.Data
 type Style = markup.Style
 

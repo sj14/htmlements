@@ -11,31 +11,31 @@ import (
 
 // SVG represents the <svg> element.
 type SVG struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Xmlns                                                     string
-	ViewBox                                                   string
-	Width                                                     string
-	Height                                                    string
-	PreserveAspectRatio                                       string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Xmlns                        string
+	ViewBox                      string
+	Width                        string
+	Height                       string
+	PreserveAspectRatio          string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -83,11 +83,7 @@ func (a *SVG) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -113,26 +109,26 @@ func (a SVG) With(children ...htmlements.Component) SVG {
 
 // G represents the <g> element.
 type G struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -170,11 +166,7 @@ func (a *G) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -200,27 +192,27 @@ func (a G) With(children ...htmlements.Component) G {
 
 // Path represents the <path> element.
 type Path struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	D                                                         string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	D                            string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -260,11 +252,7 @@ func (a *Path) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -290,29 +278,29 @@ func (a Path) With(children ...htmlements.Component) Path {
 
 // Circle represents the <circle> element.
 type Circle struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	CX                                                        string
-	CY                                                        string
-	R                                                         string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	CX                           string
+	CY                           string
+	R                            string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -356,11 +344,7 @@ func (a *Circle) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -386,30 +370,30 @@ func (a Circle) With(children ...htmlements.Component) Circle {
 
 // Line represents the <line> element.
 type Line struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	X1                                                        string
-	Y1                                                        string
-	X2                                                        string
-	Y2                                                        string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	X1                           string
+	Y1                           string
+	X2                           string
+	Y2                           string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -455,11 +439,7 @@ func (a *Line) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -485,32 +465,32 @@ func (a Line) With(children ...htmlements.Component) Line {
 
 // Rect represents the <rect> element.
 type Rect struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	X                                                         string
-	Y                                                         string
-	Width                                                     string
-	Height                                                    string
-	RX                                                        string
-	RY                                                        string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	X                            string
+	Y                            string
+	Width                        string
+	Height                       string
+	RX                           string
+	RY                           string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -560,11 +540,7 @@ func (a *Rect) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -590,33 +566,33 @@ func (a Rect) With(children ...htmlements.Component) Rect {
 
 // Text represents the <text> element.
 type Text struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	X                                                         string
-	Y                                                         string
-	FontSize                                                  string
-	FontFamily                                                string
-	FontWeight                                                string
-	TextAnchor                                                string
-	DominantBaseline                                          string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	X                            string
+	Y                            string
+	FontSize                     string
+	FontFamily                   string
+	FontWeight                   string
+	TextAnchor                   string
+	DominantBaseline             string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -668,11 +644,7 @@ func (a *Text) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -698,32 +670,32 @@ func (a Text) With(children ...htmlements.Component) Text {
 
 // Image represents the <image> element.
 type Image struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Href                                                      string
-	X                                                         string
-	Y                                                         string
-	Width                                                     string
-	Height                                                    string
-	PreserveAspectRatio                                       string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Href                         string
+	X                            string
+	Y                            string
+	Width                        string
+	Height                       string
+	PreserveAspectRatio          string
+	Fill                         string
+	Stroke                       string
+	StrokeWidth                  string
+	StrokeLinecap                string
+	StrokeLinejoin               string
+	StrokeDasharray              string
+	StrokeOpacity                string
+	FillOpacity                  string
+	FillRule                     string
+	Opacity                      string
+	PointerEvents                string
+	Transform                    string
 
 	Text     string
 	children []htmlements.Component
@@ -773,11 +745,7 @@ func (a *Image) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)

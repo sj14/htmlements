@@ -54,14 +54,14 @@ const (
 
 // HTML represents the <html> element.
 type HTML struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -75,11 +75,7 @@ func (a *HTML) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -105,14 +101,14 @@ func (a HTML) With(children ...htmlements.Component) HTML {
 
 // Head represents the <head> element.
 type Head struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -126,11 +122,7 @@ func (a *Head) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -156,14 +148,14 @@ func (a Head) With(children ...htmlements.Component) Head {
 
 // Body represents the <body> element.
 type Body struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -177,11 +169,7 @@ func (a *Body) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -207,14 +195,14 @@ func (a Body) With(children ...htmlements.Component) Body {
 
 // Header represents the <header> element.
 type Header struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -228,11 +216,7 @@ func (a *Header) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -258,14 +242,14 @@ func (a Header) With(children ...htmlements.Component) Header {
 
 // Footer represents the <footer> element.
 type Footer struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -279,11 +263,7 @@ func (a *Footer) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -309,14 +289,14 @@ func (a Footer) With(children ...htmlements.Component) Footer {
 
 // Main represents the <main> element.
 type Main struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -330,11 +310,7 @@ func (a *Main) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -360,14 +336,14 @@ func (a Main) With(children ...htmlements.Component) Main {
 
 // Nav represents the <nav> element.
 type Nav struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -381,11 +357,7 @@ func (a *Nav) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -411,14 +383,14 @@ func (a Nav) With(children ...htmlements.Component) Nav {
 
 // Section represents the <section> element.
 type Section struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -432,11 +404,7 @@ func (a *Section) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -462,14 +430,14 @@ func (a Section) With(children ...htmlements.Component) Section {
 
 // Article represents the <article> element.
 type Article struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -483,11 +451,7 @@ func (a *Article) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -513,14 +477,14 @@ func (a Article) With(children ...htmlements.Component) Article {
 
 // Aside represents the <aside> element.
 type Aside struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -534,11 +498,7 @@ func (a *Aside) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -564,14 +524,14 @@ func (a Aside) With(children ...htmlements.Component) Aside {
 
 // Address represents the <address> element.
 type Address struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -585,11 +545,7 @@ func (a *Address) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -615,14 +571,14 @@ func (a Address) With(children ...htmlements.Component) Address {
 
 // H1 represents the <h1> element.
 type H1 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -636,11 +592,7 @@ func (a *H1) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -666,14 +618,14 @@ func (a H1) With(children ...htmlements.Component) H1 {
 
 // H2 represents the <h2> element.
 type H2 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -687,11 +639,7 @@ func (a *H2) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -717,14 +665,14 @@ func (a H2) With(children ...htmlements.Component) H2 {
 
 // H3 represents the <h3> element.
 type H3 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -738,11 +686,7 @@ func (a *H3) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -768,14 +712,14 @@ func (a H3) With(children ...htmlements.Component) H3 {
 
 // H4 represents the <h4> element.
 type H4 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -789,11 +733,7 @@ func (a *H4) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -819,14 +759,14 @@ func (a H4) With(children ...htmlements.Component) H4 {
 
 // H5 represents the <h5> element.
 type H5 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -840,11 +780,7 @@ func (a *H5) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -870,14 +806,14 @@ func (a H5) With(children ...htmlements.Component) H5 {
 
 // H6 represents the <h6> element.
 type H6 struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -891,11 +827,7 @@ func (a *H6) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -921,14 +853,14 @@ func (a H6) With(children ...htmlements.Component) H6 {
 
 // Div represents the <div> element.
 type Div struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -942,11 +874,7 @@ func (a *Div) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -972,14 +900,14 @@ func (a Div) With(children ...htmlements.Component) Div {
 
 // P represents the <p> element.
 type P struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -993,11 +921,7 @@ func (a *P) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1023,14 +947,14 @@ func (a P) With(children ...htmlements.Component) P {
 
 // Span represents the <span> element.
 type Span struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1044,11 +968,7 @@ func (a *Span) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1074,14 +994,14 @@ func (a Span) With(children ...htmlements.Component) Span {
 
 // Strong represents the <strong> element.
 type Strong struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1095,11 +1015,7 @@ func (a *Strong) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1125,14 +1041,14 @@ func (a Strong) With(children ...htmlements.Component) Strong {
 
 // Em represents the <em> element.
 type Em struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1146,11 +1062,7 @@ func (a *Em) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1176,14 +1088,14 @@ func (a Em) With(children ...htmlements.Component) Em {
 
 // B represents the <b> element.
 type B struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1197,11 +1109,7 @@ func (a *B) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1227,14 +1135,14 @@ func (a B) With(children ...htmlements.Component) B {
 
 // I represents the <i> element.
 type I struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1248,11 +1156,7 @@ func (a *I) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1278,14 +1182,14 @@ func (a I) With(children ...htmlements.Component) I {
 
 // U represents the <u> element.
 type U struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1299,11 +1203,7 @@ func (a *U) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1329,14 +1229,14 @@ func (a U) With(children ...htmlements.Component) U {
 
 // S represents the <s> element.
 type S struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1350,11 +1250,7 @@ func (a *S) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1380,14 +1276,14 @@ func (a S) With(children ...htmlements.Component) S {
 
 // Small represents the <small> element.
 type Small struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1401,11 +1297,7 @@ func (a *Small) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1431,14 +1323,14 @@ func (a Small) With(children ...htmlements.Component) Small {
 
 // Sub represents the <sub> element.
 type Sub struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1452,11 +1344,7 @@ func (a *Sub) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1482,14 +1370,14 @@ func (a Sub) With(children ...htmlements.Component) Sub {
 
 // Sup represents the <sup> element.
 type Sup struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1503,11 +1391,7 @@ func (a *Sup) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1533,14 +1417,14 @@ func (a Sup) With(children ...htmlements.Component) Sup {
 
 // Mark represents the <mark> element.
 type Mark struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1554,11 +1438,7 @@ func (a *Mark) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1584,14 +1464,14 @@ func (a Mark) With(children ...htmlements.Component) Mark {
 
 // Code represents the <code> element.
 type Code struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1605,11 +1485,7 @@ func (a *Code) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1635,14 +1511,14 @@ func (a Code) With(children ...htmlements.Component) Code {
 
 // Pre represents the <pre> element.
 type Pre struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1656,11 +1532,7 @@ func (a *Pre) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1687,14 +1559,14 @@ func (a Pre) With(children ...htmlements.Component) Pre {
 
 // Kbd represents the <kbd> element.
 type Kbd struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1708,11 +1580,7 @@ func (a *Kbd) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1738,14 +1606,14 @@ func (a Kbd) With(children ...htmlements.Component) Kbd {
 
 // Samp represents the <samp> element.
 type Samp struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1759,11 +1627,7 @@ func (a *Samp) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1789,14 +1653,14 @@ func (a Samp) With(children ...htmlements.Component) Samp {
 
 // Var represents the <var> element.
 type Var struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1810,11 +1674,7 @@ func (a *Var) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1840,14 +1700,14 @@ func (a Var) With(children ...htmlements.Component) Var {
 
 // Abbr represents the <abbr> element.
 type Abbr struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1861,11 +1721,7 @@ func (a *Abbr) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1891,14 +1747,14 @@ func (a Abbr) With(children ...htmlements.Component) Abbr {
 
 // Cite represents the <cite> element.
 type Cite struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1912,11 +1768,7 @@ func (a *Cite) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1942,14 +1794,14 @@ func (a Cite) With(children ...htmlements.Component) Cite {
 
 // Bdi represents the <bdi> element.
 type Bdi struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -1963,11 +1815,7 @@ func (a *Bdi) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -1993,14 +1841,14 @@ func (a Bdi) With(children ...htmlements.Component) Bdi {
 
 // Bdo represents the <bdo> element.
 type Bdo struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2014,11 +1862,7 @@ func (a *Bdo) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2044,14 +1888,14 @@ func (a Bdo) With(children ...htmlements.Component) Bdo {
 
 // Ruby represents the <ruby> element.
 type Ruby struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2065,11 +1909,7 @@ func (a *Ruby) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2095,14 +1935,14 @@ func (a Ruby) With(children ...htmlements.Component) Ruby {
 
 // Rt represents the <rt> element.
 type Rt struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2116,11 +1956,7 @@ func (a *Rt) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2146,14 +1982,14 @@ func (a Rt) With(children ...htmlements.Component) Rt {
 
 // Rp represents the <rp> element.
 type Rp struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2167,11 +2003,7 @@ func (a *Rp) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2197,14 +2029,14 @@ func (a Rp) With(children ...htmlements.Component) Rp {
 
 // Wbr represents the <wbr> element.
 type Wbr struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 }
 
 func (a *Wbr) opening() (markup.Text, error) {
@@ -2215,11 +2047,7 @@ func (a *Wbr) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2240,14 +2068,14 @@ func (a Wbr) Render(ctx context.Context, w io.Writer) error {
 
 // Br represents the <br> element.
 type Br struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 }
 
 func (a *Br) opening() (markup.Text, error) {
@@ -2258,11 +2086,7 @@ func (a *Br) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2283,14 +2107,14 @@ func (a Br) Render(ctx context.Context, w io.Writer) error {
 
 // Hr represents the <hr> element.
 type Hr struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 }
 
 func (a *Hr) opening() (markup.Text, error) {
@@ -2301,11 +2125,7 @@ func (a *Hr) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2326,14 +2146,14 @@ func (a Hr) Render(ctx context.Context, w io.Writer) error {
 
 // Ul represents the <ul> element.
 type Ul struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2347,11 +2167,7 @@ func (a *Ul) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2377,14 +2193,14 @@ func (a Ul) With(children ...htmlements.Component) Ul {
 
 // Dl represents the <dl> element.
 type Dl struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2398,11 +2214,7 @@ func (a *Dl) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2428,14 +2240,14 @@ func (a Dl) With(children ...htmlements.Component) Dl {
 
 // Dt represents the <dt> element.
 type Dt struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2449,11 +2261,7 @@ func (a *Dt) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2479,14 +2287,14 @@ func (a Dt) With(children ...htmlements.Component) Dt {
 
 // Dd represents the <dd> element.
 type Dd struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2500,11 +2308,7 @@ func (a *Dd) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2530,14 +2334,14 @@ func (a Dd) With(children ...htmlements.Component) Dd {
 
 // Figure represents the <figure> element.
 type Figure struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2551,11 +2355,7 @@ func (a *Figure) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2581,14 +2381,14 @@ func (a Figure) With(children ...htmlements.Component) Figure {
 
 // Figcaption represents the <figcaption> element.
 type Figcaption struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2602,11 +2402,7 @@ func (a *Figcaption) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2632,14 +2428,14 @@ func (a Figcaption) With(children ...htmlements.Component) Figcaption {
 
 // Summary represents the <summary> element.
 type Summary struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2653,11 +2449,7 @@ func (a *Summary) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2683,14 +2475,14 @@ func (a Summary) With(children ...htmlements.Component) Summary {
 
 // Legend represents the <legend> element.
 type Legend struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2704,11 +2496,7 @@ func (a *Legend) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2734,14 +2522,14 @@ func (a Legend) With(children ...htmlements.Component) Legend {
 
 // Picture represents the <picture> element.
 type Picture struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2755,11 +2543,7 @@ func (a *Picture) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2785,14 +2569,14 @@ func (a Picture) With(children ...htmlements.Component) Picture {
 
 // Datalist represents the <datalist> element.
 type Datalist struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2806,11 +2590,7 @@ func (a *Datalist) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2836,14 +2616,14 @@ func (a Datalist) With(children ...htmlements.Component) Datalist {
 
 // Noscript represents the <noscript> element.
 type Noscript struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2857,11 +2637,7 @@ func (a *Noscript) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2887,15 +2663,15 @@ func (a Noscript) With(children ...htmlements.Component) Noscript {
 
 // Li represents the <li> element.
 type Li struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Value                                                     *int
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Value                        *int
 
 	Text     string
 	children []htmlements.Component
@@ -2911,11 +2687,7 @@ func (a *Li) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2941,14 +2713,14 @@ func (a Li) With(children ...htmlements.Component) Li {
 
 // Title represents the <title> element.
 type Title struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -2962,11 +2734,7 @@ func (a *Title) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -2992,15 +2760,15 @@ func (a Title) With(children ...htmlements.Component) Title {
 
 // Details represents the <details> element.
 type Details struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Open                                                      bool
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Open                         bool
 
 	Text     string
 	children []htmlements.Component
@@ -3016,11 +2784,7 @@ func (a *Details) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3046,17 +2810,17 @@ func (a Details) With(children ...htmlements.Component) Details {
 
 // Ol represents the <ol> element.
 type Ol struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Start                                                     *int
-	Reversed                                                  bool
-	Type                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Start                        *int
+	Reversed                     bool
+	Type                         string
 
 	Text     string
 	children []htmlements.Component
@@ -3076,11 +2840,7 @@ func (a *Ol) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3106,15 +2866,15 @@ func (a Ol) With(children ...htmlements.Component) Ol {
 
 // Blockquote represents the <blockquote> element.
 type Blockquote struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Cite                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Cite                         string
 
 	Text     string
 	children []htmlements.Component
@@ -3130,11 +2890,7 @@ func (a *Blockquote) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3160,15 +2916,15 @@ func (a Blockquote) With(children ...htmlements.Component) Blockquote {
 
 // Q represents the <q> element.
 type Q struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Cite                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Cite                         string
 
 	Text     string
 	children []htmlements.Component
@@ -3184,11 +2940,7 @@ func (a *Q) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3214,15 +2966,15 @@ func (a Q) With(children ...htmlements.Component) Q {
 
 // Time represents the <time> element.
 type Time struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	DateTime                                                  string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	DateTime                     string
 
 	Text     string
 	children []htmlements.Component
@@ -3238,11 +2990,7 @@ func (a *Time) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3268,20 +3016,20 @@ func (a Time) With(children ...htmlements.Component) Time {
 
 // A represents the <a> element.
 type A struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Href                                                      string
-	Target                                                    string
-	Rel                                                       string
-	Download                                                  *string
-	Hreflang                                                  string
-	Type                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Href                         string
+	Target                       string
+	Rel                          string
+	Download                     *string
+	Hreflang                     string
+	Type                         string
 
 	Text     string
 	children []htmlements.Component
@@ -3307,11 +3055,7 @@ func (a *A) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3337,21 +3081,21 @@ func (a A) With(children ...htmlements.Component) A {
 
 // Area represents the <area> element.
 type Area struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Href                                                      string
-	Target                                                    string
-	Rel                                                       string
-	Download                                                  *string
-	Alt                                                       *string
-	Coords                                                    string
-	Shape                                                     string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Href                         string
+	Target                       string
+	Rel                          string
+	Download                     *string
+	Alt                          *string
+	Coords                       string
+	Shape                        string
 }
 
 func (a *Area) opening() (markup.Text, error) {
@@ -3376,11 +3120,7 @@ func (a *Area) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3401,20 +3141,20 @@ func (a Area) Render(ctx context.Context, w io.Writer) error {
 
 // Link represents the <link> element.
 type Link struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Rel                                                       string
-	Href                                                      string
-	As                                                        string
-	Type                                                      string
-	Media                                                     string
-	CrossOrigin                                               *string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Rel                          string
+	Href                         string
+	As                           string
+	Type                         string
+	Media                        string
+	CrossOrigin                  *string
 }
 
 func (a *Link) opening() (markup.Text, error) {
@@ -3437,11 +3177,7 @@ func (a *Link) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3462,17 +3198,17 @@ func (a Link) Render(ctx context.Context, w io.Writer) error {
 
 // Meta represents the <meta> element.
 type Meta struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Charset                                                   string
-	Name                                                      string
-	Content                                                   string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Charset                      string
+	Name                         string
+	Content                      string
 }
 
 func (a *Meta) opening() (markup.Text, error) {
@@ -3489,11 +3225,7 @@ func (a *Meta) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3514,20 +3246,20 @@ func (a Meta) Render(ctx context.Context, w io.Writer) error {
 
 // Script represents the <script> element.
 type Script struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Src                                                       string
-	Type                                                      string
-	Async                                                     bool
-	Defer                                                     bool
-	CrossOrigin                                               *string
-	Integrity                                                 string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	Type                         string
+	Async                        bool
+	Defer                        bool
+	CrossOrigin                  *string
+	Integrity                    string
 }
 
 func (a *Script) opening() (markup.Text, error) {
@@ -3550,11 +3282,7 @@ func (a *Script) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3575,21 +3303,21 @@ func (a Script) Render(ctx context.Context, w io.Writer) error {
 
 // Img represents the <img> element.
 type Img struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Src                                                       string
-	Alt                                                       string
-	Width                                                     *uint
-	Height                                                    *uint
-	Loading                                                   string
-	Decoding                                                  string
-	CrossOrigin                                               *string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	Alt                          string
+	Width                        *uint
+	Height                       *uint
+	Loading                      string
+	Decoding                     string
+	CrossOrigin                  *string
 }
 
 func (a *Img) opening() (markup.Text, error) {
@@ -3614,11 +3342,7 @@ func (a *Img) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3639,21 +3363,21 @@ func (a Img) Render(ctx context.Context, w io.Writer) error {
 
 // Form represents the <form> element.
 type Form struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Method                                                    FormMethod
-	Action                                                    string
-	Name                                                      string
-	Enctype                                                   string
-	Autocomplete                                              string
-	NoValidate                                                bool
-	Target                                                    string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Method                       FormMethod
+	Action                       string
+	Name                         string
+	Enctype                      string
+	Autocomplete                 string
+	NoValidate                   bool
+	Target                       string
 
 	Text     string
 	children []htmlements.Component
@@ -3681,11 +3405,7 @@ func (a *Form) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3711,22 +3431,22 @@ func (a Form) With(children ...htmlements.Component) Form {
 
 // Button represents the <button> element.
 type Button struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Type                                                      ButtonType
-	Name                                                      string
-	Value                                                     *string
-	Disabled                                                  bool
-	Form                                                      string
-	FormAction                                                string
-	FormMethod                                                FormMethod
-	FormNoValidate                                            bool
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Type                         ButtonType
+	Name                         string
+	Value                        *string
+	Disabled                     bool
+	Form                         string
+	FormAction                   string
+	FormMethod                   FormMethod
+	FormNoValidate               bool
 
 	Text     string
 	children []htmlements.Component
@@ -3756,11 +3476,7 @@ func (a *Button) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3786,38 +3502,38 @@ func (a Button) With(children ...htmlements.Component) Button {
 
 // Input represents the <input> element.
 type Input struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Type                                                      InputType
-	Name                                                      string
-	Value                                                     *string
-	Placeholder                                               string
-	Autocapitalize                                            string
-	Autocomplete                                              string
-	InputMode                                                 string
-	Pattern                                                   *string
-	Required                                                  bool
-	MinLength                                                 *uint
-	MaxLength                                                 *uint
-	Min                                                       string
-	Max                                                       string
-	Step                                                      string
-	Checked                                                   bool
-	Disabled                                                  bool
-	ReadOnly                                                  bool
-	Multiple                                                  bool
-	Accept                                                    string
-	List                                                      string
-	Form                                                      string
-	Size                                                      *uint
-	Src                                                       string
-	Alt                                                       string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Type                         InputType
+	Name                         string
+	Value                        *string
+	Placeholder                  string
+	Autocapitalize               string
+	Autocomplete                 string
+	InputMode                    string
+	Pattern                      *string
+	Required                     bool
+	MinLength                    *uint
+	MaxLength                    *uint
+	Min                          string
+	Max                          string
+	Step                         string
+	Checked                      bool
+	Disabled                     bool
+	ReadOnly                     bool
+	Multiple                     bool
+	Accept                       string
+	List                         string
+	Form                         string
+	Size                         *uint
+	Src                          string
+	Alt                          string
 }
 
 func (a *Input) opening() (markup.Text, error) {
@@ -3876,11 +3592,7 @@ func (a *Input) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3901,21 +3613,21 @@ func (a Input) Render(ctx context.Context, w io.Writer) error {
 
 // Select represents the <select> element.
 type Select struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Name                                                      string
-	Required                                                  bool
-	Disabled                                                  bool
-	Multiple                                                  bool
-	Size                                                      *uint
-	Form                                                      string
-	Autocomplete                                              string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Name                         string
+	Required                     bool
+	Disabled                     bool
+	Multiple                     bool
+	Size                         *uint
+	Form                         string
+	Autocomplete                 string
 
 	Text     string
 	children []htmlements.Component
@@ -3943,11 +3655,7 @@ func (a *Select) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -3973,16 +3681,16 @@ func (a Select) With(children ...htmlements.Component) Select {
 
 // Optgroup represents the <optgroup> element.
 type Optgroup struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Label                                                     string
-	Disabled                                                  bool
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Label                        string
+	Disabled                     bool
 
 	Text     string
 	children []htmlements.Component
@@ -4000,11 +3708,7 @@ func (a *Optgroup) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4030,18 +3734,18 @@ func (a Optgroup) With(children ...htmlements.Component) Optgroup {
 
 // Option represents the <option> element.
 type Option struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Value                                                     *string
-	Label                                                     string
-	Selected                                                  bool
-	Disabled                                                  bool
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Value                        *string
+	Label                        string
+	Selected                     bool
+	Disabled                     bool
 
 	Text     string
 	children []htmlements.Component
@@ -4063,11 +3767,7 @@ func (a *Option) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4093,25 +3793,25 @@ func (a Option) With(children ...htmlements.Component) Option {
 
 // Textarea represents the <textarea> element.
 type Textarea struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Name                                                      string
-	Placeholder                                               string
-	Rows                                                      *uint
-	Cols                                                      *uint
-	MinLength                                                 *uint
-	MaxLength                                                 *uint
-	ReadOnly                                                  bool
-	Required                                                  bool
-	Disabled                                                  bool
-	Autocomplete                                              string
-	Form                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Name                         string
+	Placeholder                  string
+	Rows                         *uint
+	Cols                         *uint
+	MinLength                    *uint
+	MaxLength                    *uint
+	ReadOnly                     bool
+	Required                     bool
+	Disabled                     bool
+	Autocomplete                 string
+	Form                         string
 
 	Text     string
 	children []htmlements.Component
@@ -4147,11 +3847,7 @@ func (a *Textarea) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4178,17 +3874,17 @@ func (a Textarea) With(children ...htmlements.Component) Textarea {
 
 // Output represents the <output> element.
 type Output struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	For                                                       string
-	Form                                                      string
-	Name                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	For                          string
+	Form                         string
+	Name                         string
 
 	Text     string
 	children []htmlements.Component
@@ -4208,11 +3904,7 @@ func (a *Output) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4238,15 +3930,15 @@ func (a Output) With(children ...htmlements.Component) Output {
 
 // Label represents the <label> element.
 type Label struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	For                                                       string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	For                          string
 
 	Text     string
 	children []htmlements.Component
@@ -4262,11 +3954,7 @@ func (a *Label) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4292,17 +3980,17 @@ func (a Label) With(children ...htmlements.Component) Label {
 
 // Fieldset represents the <fieldset> element.
 type Fieldset struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Name                                                      string
-	Disabled                                                  bool
-	Form                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Name                         string
+	Disabled                     bool
+	Form                         string
 
 	Text     string
 	children []htmlements.Component
@@ -4322,11 +4010,7 @@ func (a *Fieldset) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4352,14 +4036,14 @@ func (a Fieldset) With(children ...htmlements.Component) Fieldset {
 
 // Table represents the <table> element.
 type Table struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4373,11 +4057,7 @@ func (a *Table) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4403,14 +4083,14 @@ func (a Table) With(children ...htmlements.Component) Table {
 
 // Thead represents the <thead> element.
 type Thead struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4424,11 +4104,7 @@ func (a *Thead) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4454,14 +4130,14 @@ func (a Thead) With(children ...htmlements.Component) Thead {
 
 // Tbody represents the <tbody> element.
 type Tbody struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4475,11 +4151,7 @@ func (a *Tbody) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4505,14 +4177,14 @@ func (a Tbody) With(children ...htmlements.Component) Tbody {
 
 // Tfoot represents the <tfoot> element.
 type Tfoot struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4526,11 +4198,7 @@ func (a *Tfoot) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4556,14 +4224,14 @@ func (a Tfoot) With(children ...htmlements.Component) Tfoot {
 
 // Tr represents the <tr> element.
 type Tr struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4577,11 +4245,7 @@ func (a *Tr) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4607,14 +4271,14 @@ func (a Tr) With(children ...htmlements.Component) Tr {
 
 // Caption represents the <caption> element.
 type Caption struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
 
 	Text     string
 	children []htmlements.Component
@@ -4628,11 +4292,7 @@ func (a *Caption) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4658,17 +4318,17 @@ func (a Caption) With(children ...htmlements.Component) Caption {
 
 // Td represents the <td> element.
 type Td struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	ColSpan                                                   *uint
-	RowSpan                                                   *uint
-	Headers                                                   string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	ColSpan                      *uint
+	RowSpan                      *uint
+	Headers                      string
 
 	Text     string
 	children []htmlements.Component
@@ -4688,11 +4348,7 @@ func (a *Td) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4718,19 +4374,19 @@ func (a Td) With(children ...htmlements.Component) Td {
 
 // Th represents the <th> element.
 type Th struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	ColSpan                                                   *uint
-	RowSpan                                                   *uint
-	Headers                                                   string
-	Scope                                                     string
-	Abbr                                                      string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	ColSpan                      *uint
+	RowSpan                      *uint
+	Headers                      string
+	Scope                        string
+	Abbr                         string
 
 	Text     string
 	children []htmlements.Component
@@ -4754,11 +4410,7 @@ func (a *Th) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4784,15 +4436,15 @@ func (a Th) With(children ...htmlements.Component) Th {
 
 // Col represents the <col> element.
 type Col struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Span                                                      *uint
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Span                         *uint
 }
 
 func (a *Col) opening() (markup.Text, error) {
@@ -4805,11 +4457,7 @@ func (a *Col) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4830,15 +4478,15 @@ func (a Col) Render(ctx context.Context, w io.Writer) error {
 
 // Colgroup represents the <colgroup> element.
 type Colgroup struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Span                                                      *uint
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Span                         *uint
 
 	Text     string
 	children []htmlements.Component
@@ -4854,11 +4502,7 @@ func (a *Colgroup) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4884,16 +4528,16 @@ func (a Colgroup) With(children ...htmlements.Component) Colgroup {
 
 // Progress represents the <progress> element.
 type Progress struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Value                                                     string
-	Max                                                       string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Value                        string
+	Max                          string
 
 	Text     string
 	children []htmlements.Component
@@ -4911,11 +4555,7 @@ func (a *Progress) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4941,16 +4581,16 @@ func (a Progress) With(children ...htmlements.Component) Progress {
 
 // Canvas represents the <canvas> element.
 type Canvas struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Width                                                     *uint
-	Height                                                    *uint
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Width                        *uint
+	Height                       *uint
 
 	Text     string
 	children []htmlements.Component
@@ -4968,11 +4608,7 @@ func (a *Canvas) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -4998,23 +4634,23 @@ func (a Canvas) With(children ...htmlements.Component) Canvas {
 
 // Video represents the <video> element.
 type Video struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Src                                                       string
-	Poster                                                    string
-	CrossOrigin                                               *string
-	Controls                                                  bool
-	Autoplay                                                  bool
-	Loop                                                      bool
-	Muted                                                     bool
-	Width                                                     *uint
-	Height                                                    *uint
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	Poster                       string
+	CrossOrigin                  *string
+	Controls                     bool
+	Autoplay                     bool
+	Loop                         bool
+	Muted                        bool
+	Width                        *uint
+	Height                       *uint
 
 	Text     string
 	children []htmlements.Component
@@ -5046,11 +4682,7 @@ func (a *Video) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -5076,20 +4708,20 @@ func (a Video) With(children ...htmlements.Component) Video {
 
 // Audio represents the <audio> element.
 type Audio struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Src                                                       string
-	CrossOrigin                                               *string
-	Controls                                                  bool
-	Autoplay                                                  bool
-	Loop                                                      bool
-	Muted                                                     bool
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	CrossOrigin                  *string
+	Controls                     bool
+	Autoplay                     bool
+	Loop                         bool
+	Muted                        bool
 
 	Text     string
 	children []htmlements.Component
@@ -5115,11 +4747,7 @@ func (a *Audio) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)
@@ -5145,17 +4773,17 @@ func (a Audio) With(children ...htmlements.Component) Audio {
 
 // Source represents the <source> element.
 type Source struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	Ext                                                       htmlements.Attributes
-	Src                                                       string
-	Type                                                      string
-	Media                                                     string
+	ID, Class, Title, Lang, Role string
+	Aria                         *Aria
+	Hidden, Autofocus            bool
+	TabIndex                     *int
+	Spellcheck                   *bool
+	Data                         Data
+	Style                        *Style
+	Ext                          htmlements.Attributes
+	Src                          string
+	Type                         string
+	Media                        string
 }
 
 func (a *Source) opening() (markup.Text, error) {
@@ -5172,11 +4800,7 @@ func (a *Source) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)

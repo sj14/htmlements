@@ -106,7 +106,7 @@ const source = `
 // {{.Name}} represents the <{{.Tag}}> element.
 type {{.Name}} struct {
 	ID, Class, Title, Lang, Role string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Aria *Aria
 	Hidden, Autofocus bool
 	TabIndex *int
 	Spellcheck *bool
@@ -138,11 +138,7 @@ func (a *{{.Name}}) opening() (markup.Text, error) {
 	b.Add("title", a.Title)
 	b.Add("lang", a.Lang)
 	b.Add("role", a.Role)
-	b.Add("aria-label", a.AriaLabel)
-	b.Add("aria-live", a.AriaLive)
-	b.Add("aria-hidden", a.AriaHidden)
-	b.Add("aria-current", a.AriaCurrent)
-	b.Add("aria-pressed", a.AriaPressed)
+	b.Aria(a.Aria)
 	b.Flag("hidden", a.Hidden)
 	b.Flag("autofocus", a.Autofocus)
 	markup.Optional(&b, "tabindex", a.TabIndex)

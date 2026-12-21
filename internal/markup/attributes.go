@@ -22,6 +22,22 @@ var (
 // Data holds data-* attributes keyed by lowercase suffix, e.g. "sound-id".
 type Data map[string]string
 
+// Aria groups optional ARIA attributes. Empty strings omit the attribute.
+type Aria struct {
+	Label, Live, Hidden, Current, Pressed string
+}
+
+func (b *Builder) Aria(a *Aria) {
+	if a == nil {
+		return
+	}
+	b.Add("aria-label", a.Label)
+	b.Add("aria-live", a.Live)
+	b.Add("aria-hidden", a.Hidden)
+	b.Add("aria-current", a.Current)
+	b.Add("aria-pressed", a.Pressed)
+}
+
 type Builder struct {
 	tag  string
 	svg  bool
