@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"github.com/sj14/htmlements"
+	"github.com/sj14/htmlements/internal/markup"
 )
 
 type FormMethod string
@@ -61,33 +62,32 @@ type HTML struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *HTML) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *HTML) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<html>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<html>", a.Ext)
 }
 
 func (a HTML) Render(ctx context.Context, w io.Writer) error {
@@ -95,12 +95,12 @@ func (a HTML) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</html>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</html>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a HTML) With(children ...htmlements.Component) HTML {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -113,33 +113,32 @@ type Head struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Head) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Head) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<head>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<head>", a.Ext)
 }
 
 func (a Head) Render(ctx context.Context, w io.Writer) error {
@@ -147,12 +146,12 @@ func (a Head) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</head>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</head>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Head) With(children ...htmlements.Component) Head {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -165,33 +164,32 @@ type Body struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Body) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Body) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<body>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<body>", a.Ext)
 }
 
 func (a Body) Render(ctx context.Context, w io.Writer) error {
@@ -199,12 +197,12 @@ func (a Body) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</body>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</body>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Body) With(children ...htmlements.Component) Body {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -217,33 +215,32 @@ type Header struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Header) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Header) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<header>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<header>", a.Ext)
 }
 
 func (a Header) Render(ctx context.Context, w io.Writer) error {
@@ -251,12 +248,12 @@ func (a Header) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</header>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</header>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Header) With(children ...htmlements.Component) Header {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -269,33 +266,32 @@ type Footer struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Footer) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Footer) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<footer>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<footer>", a.Ext)
 }
 
 func (a Footer) Render(ctx context.Context, w io.Writer) error {
@@ -303,12 +299,12 @@ func (a Footer) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</footer>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</footer>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Footer) With(children ...htmlements.Component) Footer {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -321,33 +317,32 @@ type Main struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Main) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Main) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<main>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<main>", a.Ext)
 }
 
 func (a Main) Render(ctx context.Context, w io.Writer) error {
@@ -355,12 +350,12 @@ func (a Main) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</main>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</main>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Main) With(children ...htmlements.Component) Main {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -373,33 +368,32 @@ type Nav struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Nav) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Nav) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<nav>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<nav>", a.Ext)
 }
 
 func (a Nav) Render(ctx context.Context, w io.Writer) error {
@@ -407,12 +401,12 @@ func (a Nav) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</nav>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</nav>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Nav) With(children ...htmlements.Component) Nav {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -425,33 +419,32 @@ type Section struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Section) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Section) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<section>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<section>", a.Ext)
 }
 
 func (a Section) Render(ctx context.Context, w io.Writer) error {
@@ -459,12 +452,12 @@ func (a Section) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</section>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</section>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Section) With(children ...htmlements.Component) Section {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -477,33 +470,32 @@ type Article struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Article) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Article) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<article>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<article>", a.Ext)
 }
 
 func (a Article) Render(ctx context.Context, w io.Writer) error {
@@ -511,12 +503,12 @@ func (a Article) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</article>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</article>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Article) With(children ...htmlements.Component) Article {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -529,33 +521,32 @@ type Aside struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Aside) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Aside) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<aside>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<aside>", a.Ext)
 }
 
 func (a Aside) Render(ctx context.Context, w io.Writer) error {
@@ -563,12 +554,12 @@ func (a Aside) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</aside>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</aside>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Aside) With(children ...htmlements.Component) Aside {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -581,33 +572,32 @@ type Address struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Address) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Address) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<address>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<address>", a.Ext)
 }
 
 func (a Address) Render(ctx context.Context, w io.Writer) error {
@@ -615,12 +605,12 @@ func (a Address) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</address>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</address>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Address) With(children ...htmlements.Component) Address {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -633,33 +623,32 @@ type H1 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H1) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H1) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h1>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h1>", a.Ext)
 }
 
 func (a H1) Render(ctx context.Context, w io.Writer) error {
@@ -667,12 +656,12 @@ func (a H1) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h1>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h1>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H1) With(children ...htmlements.Component) H1 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -685,33 +674,32 @@ type H2 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H2) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H2) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h2>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h2>", a.Ext)
 }
 
 func (a H2) Render(ctx context.Context, w io.Writer) error {
@@ -719,12 +707,12 @@ func (a H2) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h2>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h2>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H2) With(children ...htmlements.Component) H2 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -737,33 +725,32 @@ type H3 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H3) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H3) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h3>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h3>", a.Ext)
 }
 
 func (a H3) Render(ctx context.Context, w io.Writer) error {
@@ -771,12 +758,12 @@ func (a H3) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h3>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h3>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H3) With(children ...htmlements.Component) H3 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -789,33 +776,32 @@ type H4 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H4) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H4) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h4>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h4>", a.Ext)
 }
 
 func (a H4) Render(ctx context.Context, w io.Writer) error {
@@ -823,12 +809,12 @@ func (a H4) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h4>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h4>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H4) With(children ...htmlements.Component) H4 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -841,33 +827,32 @@ type H5 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H5) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H5) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h5>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h5>", a.Ext)
 }
 
 func (a H5) Render(ctx context.Context, w io.Writer) error {
@@ -875,12 +860,12 @@ func (a H5) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h5>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h5>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H5) With(children ...htmlements.Component) H5 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -893,33 +878,32 @@ type H6 struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *H6) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *H6) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<h6>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<h6>", a.Ext)
 }
 
 func (a H6) Render(ctx context.Context, w io.Writer) error {
@@ -927,12 +911,12 @@ func (a H6) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</h6>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</h6>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a H6) With(children ...htmlements.Component) H6 {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -945,33 +929,32 @@ type Div struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Div) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Div) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<div>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<div>", a.Ext)
 }
 
 func (a Div) Render(ctx context.Context, w io.Writer) error {
@@ -979,12 +962,12 @@ func (a Div) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</div>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</div>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Div) With(children ...htmlements.Component) Div {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -997,33 +980,32 @@ type P struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *P) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *P) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<p>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<p>", a.Ext)
 }
 
 func (a P) Render(ctx context.Context, w io.Writer) error {
@@ -1031,12 +1013,12 @@ func (a P) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</p>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</p>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a P) With(children ...htmlements.Component) P {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1049,33 +1031,32 @@ type Span struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Span) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Span) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<span>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<span>", a.Ext)
 }
 
 func (a Span) Render(ctx context.Context, w io.Writer) error {
@@ -1083,12 +1064,12 @@ func (a Span) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</span>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</span>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Span) With(children ...htmlements.Component) Span {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1101,33 +1082,32 @@ type Strong struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Strong) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Strong) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<strong>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<strong>", a.Ext)
 }
 
 func (a Strong) Render(ctx context.Context, w io.Writer) error {
@@ -1135,12 +1115,12 @@ func (a Strong) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</strong>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</strong>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Strong) With(children ...htmlements.Component) Strong {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1153,33 +1133,32 @@ type Em struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Em) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Em) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<em>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<em>", a.Ext)
 }
 
 func (a Em) Render(ctx context.Context, w io.Writer) error {
@@ -1187,12 +1166,12 @@ func (a Em) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</em>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</em>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Em) With(children ...htmlements.Component) Em {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1205,33 +1184,32 @@ type B struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *B) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *B) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<b>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<b>", a.Ext)
 }
 
 func (a B) Render(ctx context.Context, w io.Writer) error {
@@ -1239,12 +1217,12 @@ func (a B) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</b>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</b>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a B) With(children ...htmlements.Component) B {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1257,33 +1235,32 @@ type I struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *I) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *I) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<i>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<i>", a.Ext)
 }
 
 func (a I) Render(ctx context.Context, w io.Writer) error {
@@ -1291,12 +1268,12 @@ func (a I) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</i>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</i>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a I) With(children ...htmlements.Component) I {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1309,33 +1286,32 @@ type U struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *U) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *U) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<u>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<u>", a.Ext)
 }
 
 func (a U) Render(ctx context.Context, w io.Writer) error {
@@ -1343,12 +1319,12 @@ func (a U) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</u>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</u>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a U) With(children ...htmlements.Component) U {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1361,33 +1337,32 @@ type S struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *S) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *S) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<s>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<s>", a.Ext)
 }
 
 func (a S) Render(ctx context.Context, w io.Writer) error {
@@ -1395,12 +1370,12 @@ func (a S) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</s>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</s>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a S) With(children ...htmlements.Component) S {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1413,33 +1388,32 @@ type Small struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Small) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Small) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<small>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<small>", a.Ext)
 }
 
 func (a Small) Render(ctx context.Context, w io.Writer) error {
@@ -1447,12 +1421,12 @@ func (a Small) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</small>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</small>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Small) With(children ...htmlements.Component) Small {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1465,33 +1439,32 @@ type Sub struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Sub) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Sub) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<sub>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<sub>", a.Ext)
 }
 
 func (a Sub) Render(ctx context.Context, w io.Writer) error {
@@ -1499,12 +1472,12 @@ func (a Sub) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</sub>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</sub>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Sub) With(children ...htmlements.Component) Sub {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1517,33 +1490,32 @@ type Sup struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Sup) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Sup) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<sup>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<sup>", a.Ext)
 }
 
 func (a Sup) Render(ctx context.Context, w io.Writer) error {
@@ -1551,12 +1523,12 @@ func (a Sup) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</sup>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</sup>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Sup) With(children ...htmlements.Component) Sup {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1569,33 +1541,32 @@ type Mark struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Mark) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Mark) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<mark>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<mark>", a.Ext)
 }
 
 func (a Mark) Render(ctx context.Context, w io.Writer) error {
@@ -1603,12 +1574,12 @@ func (a Mark) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</mark>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</mark>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Mark) With(children ...htmlements.Component) Mark {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1621,33 +1592,32 @@ type Code struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Code) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Code) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<code>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<code>", a.Ext)
 }
 
 func (a Code) Render(ctx context.Context, w io.Writer) error {
@@ -1655,12 +1625,12 @@ func (a Code) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</code>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</code>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Code) With(children ...htmlements.Component) Code {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1673,33 +1643,32 @@ type Pre struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Pre) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Pre) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<pre>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<pre>", a.Ext)
 }
 
 func (a Pre) Render(ctx context.Context, w io.Writer) error {
@@ -1707,12 +1676,12 @@ func (a Pre) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</pre>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</pre>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Pre) With(children ...htmlements.Component) Pre {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1725,33 +1694,32 @@ type Kbd struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Kbd) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Kbd) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<kbd>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<kbd>", a.Ext)
 }
 
 func (a Kbd) Render(ctx context.Context, w io.Writer) error {
@@ -1759,12 +1727,12 @@ func (a Kbd) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</kbd>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</kbd>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Kbd) With(children ...htmlements.Component) Kbd {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1777,33 +1745,32 @@ type Samp struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Samp) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Samp) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<samp>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<samp>", a.Ext)
 }
 
 func (a Samp) Render(ctx context.Context, w io.Writer) error {
@@ -1811,12 +1778,12 @@ func (a Samp) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</samp>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</samp>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Samp) With(children ...htmlements.Component) Samp {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1829,33 +1796,32 @@ type Var struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Var) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Var) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<var>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<var>", a.Ext)
 }
 
 func (a Var) Render(ctx context.Context, w io.Writer) error {
@@ -1863,12 +1829,12 @@ func (a Var) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</var>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</var>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Var) With(children ...htmlements.Component) Var {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1881,33 +1847,32 @@ type Abbr struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Abbr) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Abbr) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<abbr>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<abbr>", a.Ext)
 }
 
 func (a Abbr) Render(ctx context.Context, w io.Writer) error {
@@ -1915,12 +1880,12 @@ func (a Abbr) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</abbr>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</abbr>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Abbr) With(children ...htmlements.Component) Abbr {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1933,33 +1898,32 @@ type Cite struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Cite) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Cite) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<cite>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<cite>", a.Ext)
 }
 
 func (a Cite) Render(ctx context.Context, w io.Writer) error {
@@ -1967,12 +1931,12 @@ func (a Cite) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</cite>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</cite>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Cite) With(children ...htmlements.Component) Cite {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -1985,33 +1949,32 @@ type Bdi struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Bdi) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Bdi) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<bdi>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<bdi>", a.Ext)
 }
 
 func (a Bdi) Render(ctx context.Context, w io.Writer) error {
@@ -2019,12 +1982,12 @@ func (a Bdi) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</bdi>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</bdi>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Bdi) With(children ...htmlements.Component) Bdi {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2037,33 +2000,32 @@ type Bdo struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Bdo) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Bdo) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<bdo>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<bdo>", a.Ext)
 }
 
 func (a Bdo) Render(ctx context.Context, w io.Writer) error {
@@ -2071,12 +2033,12 @@ func (a Bdo) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</bdo>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</bdo>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Bdo) With(children ...htmlements.Component) Bdo {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2089,33 +2051,32 @@ type Ruby struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Ruby) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Ruby) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<ruby>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<ruby>", a.Ext)
 }
 
 func (a Ruby) Render(ctx context.Context, w io.Writer) error {
@@ -2123,12 +2084,12 @@ func (a Ruby) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</ruby>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</ruby>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Ruby) With(children ...htmlements.Component) Ruby {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2141,33 +2102,32 @@ type Rt struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Rt) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Rt) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<rt>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<rt>", a.Ext)
 }
 
 func (a Rt) Render(ctx context.Context, w io.Writer) error {
@@ -2175,12 +2135,12 @@ func (a Rt) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</rt>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</rt>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Rt) With(children ...htmlements.Component) Rt {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2193,33 +2153,32 @@ type Rp struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Rp) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Rp) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<rp>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<rp>", a.Ext)
 }
 
 func (a Rp) Render(ctx context.Context, w io.Writer) error {
@@ -2227,12 +2186,12 @@ func (a Rp) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</rp>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</rp>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Rp) With(children ...htmlements.Component) Rp {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2245,30 +2204,29 @@ type Wbr struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 }
 
-func (a *Wbr) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Wbr) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<wbr>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<wbr>", a.Ext)
 }
 
 func (a Wbr) Render(ctx context.Context, w io.Writer) error {
@@ -2289,30 +2247,29 @@ type Br struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 }
 
-func (a *Br) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Br) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<br>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<br>", a.Ext)
 }
 
 func (a Br) Render(ctx context.Context, w io.Writer) error {
@@ -2333,30 +2290,29 @@ type Hr struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 }
 
-func (a *Hr) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Hr) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<hr>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<hr>", a.Ext)
 }
 
 func (a Hr) Render(ctx context.Context, w io.Writer) error {
@@ -2377,33 +2333,32 @@ type Ul struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Ul) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Ul) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<ul>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<ul>", a.Ext)
 }
 
 func (a Ul) Render(ctx context.Context, w io.Writer) error {
@@ -2411,12 +2366,12 @@ func (a Ul) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</ul>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</ul>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Ul) With(children ...htmlements.Component) Ul {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2429,33 +2384,32 @@ type Dl struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Dl) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Dl) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<dl>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<dl>", a.Ext)
 }
 
 func (a Dl) Render(ctx context.Context, w io.Writer) error {
@@ -2463,12 +2417,12 @@ func (a Dl) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</dl>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</dl>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Dl) With(children ...htmlements.Component) Dl {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2481,33 +2435,32 @@ type Dt struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Dt) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Dt) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<dt>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<dt>", a.Ext)
 }
 
 func (a Dt) Render(ctx context.Context, w io.Writer) error {
@@ -2515,12 +2468,12 @@ func (a Dt) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</dt>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</dt>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Dt) With(children ...htmlements.Component) Dt {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2533,33 +2486,32 @@ type Dd struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Dd) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Dd) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<dd>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<dd>", a.Ext)
 }
 
 func (a Dd) Render(ctx context.Context, w io.Writer) error {
@@ -2567,12 +2519,12 @@ func (a Dd) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</dd>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</dd>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Dd) With(children ...htmlements.Component) Dd {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2585,33 +2537,32 @@ type Figure struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Figure) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Figure) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<figure>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<figure>", a.Ext)
 }
 
 func (a Figure) Render(ctx context.Context, w io.Writer) error {
@@ -2619,12 +2570,12 @@ func (a Figure) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</figure>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</figure>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Figure) With(children ...htmlements.Component) Figure {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2637,33 +2588,32 @@ type Figcaption struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Figcaption) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Figcaption) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<figcaption>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<figcaption>", a.Ext)
 }
 
 func (a Figcaption) Render(ctx context.Context, w io.Writer) error {
@@ -2671,12 +2621,12 @@ func (a Figcaption) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</figcaption>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</figcaption>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Figcaption) With(children ...htmlements.Component) Figcaption {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2689,33 +2639,32 @@ type Summary struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Summary) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Summary) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<summary>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<summary>", a.Ext)
 }
 
 func (a Summary) Render(ctx context.Context, w io.Writer) error {
@@ -2723,12 +2672,12 @@ func (a Summary) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</summary>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</summary>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Summary) With(children ...htmlements.Component) Summary {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2741,33 +2690,32 @@ type Legend struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Legend) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Legend) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<legend>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<legend>", a.Ext)
 }
 
 func (a Legend) Render(ctx context.Context, w io.Writer) error {
@@ -2775,12 +2723,12 @@ func (a Legend) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</legend>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</legend>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Legend) With(children ...htmlements.Component) Legend {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2793,33 +2741,32 @@ type Picture struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Picture) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Picture) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<picture>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<picture>", a.Ext)
 }
 
 func (a Picture) Render(ctx context.Context, w io.Writer) error {
@@ -2827,12 +2774,12 @@ func (a Picture) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</picture>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</picture>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Picture) With(children ...htmlements.Component) Picture {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2845,33 +2792,32 @@ type Datalist struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Datalist) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Datalist) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<datalist>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<datalist>", a.Ext)
 }
 
 func (a Datalist) Render(ctx context.Context, w io.Writer) error {
@@ -2879,12 +2825,12 @@ func (a Datalist) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</datalist>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</datalist>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Datalist) With(children ...htmlements.Component) Datalist {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2897,33 +2843,32 @@ type Noscript struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Noscript) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Noscript) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<noscript>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<noscript>", a.Ext)
 }
 
 func (a Noscript) Render(ctx context.Context, w io.Writer) error {
@@ -2931,12 +2876,12 @@ func (a Noscript) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</noscript>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</noscript>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Noscript) With(children ...htmlements.Component) Noscript {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -2949,36 +2894,35 @@ type Li struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Value                                                     *int
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Li) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Li) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "value", a.Value)
+	markup.Optional(&b, "value", a.Value)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<li>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<li>", a.Ext)
 }
 
 func (a Li) Render(ctx context.Context, w io.Writer) error {
@@ -2986,12 +2930,12 @@ func (a Li) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</li>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</li>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Li) With(children ...htmlements.Component) Li {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3004,33 +2948,32 @@ type Title struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Title) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Title) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<title>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<title>", a.Ext)
 }
 
 func (a Title) Render(ctx context.Context, w io.Writer) error {
@@ -3038,12 +2981,12 @@ func (a Title) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</title>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</title>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Title) With(children ...htmlements.Component) Title {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3056,36 +2999,35 @@ type Details struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Open                                                      bool
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Details) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Details) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.flag("open", a.Open)
+	b.Flag("open", a.Open)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<details>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<details>", a.Ext)
 }
 
 func (a Details) Render(ctx context.Context, w io.Writer) error {
@@ -3093,12 +3035,12 @@ func (a Details) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</details>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</details>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Details) With(children ...htmlements.Component) Details {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3111,42 +3053,41 @@ type Ol struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Start                                                     *int
 	Reversed                                                  bool
 	Type                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Ol) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Ol) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "start", a.Start)
+	markup.Optional(&b, "start", a.Start)
 
-	b.flag("reversed", a.Reversed)
+	b.Flag("reversed", a.Reversed)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<ol>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<ol>", a.Ext)
 }
 
 func (a Ol) Render(ctx context.Context, w io.Writer) error {
@@ -3154,12 +3095,12 @@ func (a Ol) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</ol>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</ol>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Ol) With(children ...htmlements.Component) Ol {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3172,36 +3113,35 @@ type Blockquote struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Cite                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Blockquote) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Blockquote) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("cite", a.Cite)
+	b.URL("cite", a.Cite)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<blockquote>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<blockquote>", a.Ext)
 }
 
 func (a Blockquote) Render(ctx context.Context, w io.Writer) error {
@@ -3209,12 +3149,12 @@ func (a Blockquote) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</blockquote>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</blockquote>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Blockquote) With(children ...htmlements.Component) Blockquote {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3227,36 +3167,35 @@ type Q struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Cite                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Q) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Q) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("cite", a.Cite)
+	b.URL("cite", a.Cite)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<q>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<q>", a.Ext)
 }
 
 func (a Q) Render(ctx context.Context, w io.Writer) error {
@@ -3264,12 +3203,12 @@ func (a Q) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</q>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</q>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Q) With(children ...htmlements.Component) Q {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3282,36 +3221,35 @@ type Time struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	DateTime                                                  string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Time) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Time) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("datetime", a.DateTime)
+	b.Add("datetime", a.DateTime)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<time>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<time>", a.Ext)
 }
 
 func (a Time) Render(ctx context.Context, w io.Writer) error {
@@ -3319,12 +3257,12 @@ func (a Time) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</time>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</time>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Time) With(children ...htmlements.Component) Time {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3337,8 +3275,7 @@ type A struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Href                                                      string
 	Target                                                    string
 	Rel                                                       string
@@ -3347,41 +3284,41 @@ type A struct {
 	Type                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *A) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *A) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("href", a.Href)
+	b.URL("href", a.Href)
 
-	b.add("target", a.Target)
+	b.Add("target", a.Target)
 
-	b.add("rel", a.Rel)
+	b.Add("rel", a.Rel)
 
-	b.add("download", a.Download)
+	b.Add("download", a.Download)
 
-	b.add("hreflang", a.Hreflang)
+	b.Add("hreflang", a.Hreflang)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<a>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<a>", a.Ext)
 }
 
 func (a A) Render(ctx context.Context, w io.Writer) error {
@@ -3389,12 +3326,12 @@ func (a A) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</a>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</a>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a A) With(children ...htmlements.Component) A {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3407,8 +3344,7 @@ type Area struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Href                                                      string
 	Target                                                    string
 	Rel                                                       string
@@ -3417,38 +3353,38 @@ type Area struct {
 	Type                                                      string
 }
 
-func (a *Area) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Area) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("href", a.Href)
+	b.URL("href", a.Href)
 
-	b.add("target", a.Target)
+	b.Add("target", a.Target)
 
-	b.add("rel", a.Rel)
+	b.Add("rel", a.Rel)
 
-	b.add("download", a.Download)
+	b.Add("download", a.Download)
 
-	b.add("hreflang", a.Hreflang)
+	b.Add("hreflang", a.Hreflang)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<area>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<area>", a.Ext)
 }
 
 func (a Area) Render(ctx context.Context, w io.Writer) error {
@@ -3469,8 +3405,7 @@ type Link struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Rel                                                       string
 	Href                                                      string
 	As                                                        string
@@ -3479,38 +3414,38 @@ type Link struct {
 	CrossOrigin                                               string
 }
 
-func (a *Link) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Link) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("rel", a.Rel)
+	b.Add("rel", a.Rel)
 
-	b.url("href", a.Href)
+	b.URL("href", a.Href)
 
-	b.add("as", a.As)
+	b.Add("as", a.As)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.add("media", a.Media)
+	b.Add("media", a.Media)
 
-	b.add("crossorigin", a.CrossOrigin)
+	b.Add("crossorigin", a.CrossOrigin)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<link>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<link>", a.Ext)
 }
 
 func (a Link) Render(ctx context.Context, w io.Writer) error {
@@ -3531,39 +3466,38 @@ type Meta struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Charset                                                   string
 	Name                                                      string
 	Content                                                   string
 }
 
-func (a *Meta) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Meta) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("charset", a.Charset)
+	b.Add("charset", a.Charset)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("content", a.Content)
+	b.Add("content", a.Content)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<meta>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<meta>", a.Ext)
 }
 
 func (a Meta) Render(ctx context.Context, w io.Writer) error {
@@ -3584,8 +3518,7 @@ type Script struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Type                                                      string
 	Async                                                     bool
@@ -3594,38 +3527,38 @@ type Script struct {
 	Integrity                                                 string
 }
 
-func (a *Script) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Script) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("src", a.Src)
+	b.URL("src", a.Src)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.flag("async", a.Async)
+	b.Flag("async", a.Async)
 
-	b.flag("defer", a.Defer)
+	b.Flag("defer", a.Defer)
 
-	b.add("crossorigin", a.CrossOrigin)
+	b.Add("crossorigin", a.CrossOrigin)
 
-	b.add("integrity", a.Integrity)
+	b.Add("integrity", a.Integrity)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<script>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<script>", a.Ext)
 }
 
 func (a Script) Render(ctx context.Context, w io.Writer) error {
@@ -3646,8 +3579,7 @@ type Img struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Alt                                                       string
 	Width                                                     *uint
@@ -3657,40 +3589,40 @@ type Img struct {
 	CrossOrigin                                               string
 }
 
-func (a *Img) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Img) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("src", a.Src)
+	b.ImageURL("src", a.Src)
 
-	b.value("alt", a.Alt)
+	b.Value("alt", a.Alt)
 
-	optional(&b, "width", a.Width)
+	markup.Optional(&b, "width", a.Width)
 
-	optional(&b, "height", a.Height)
+	markup.Optional(&b, "height", a.Height)
 
-	b.add("loading", a.Loading)
+	b.Add("loading", a.Loading)
 
-	b.add("decoding", a.Decoding)
+	b.Add("decoding", a.Decoding)
 
-	b.add("crossorigin", a.CrossOrigin)
+	b.Add("crossorigin", a.CrossOrigin)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<img>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<img>", a.Ext)
 }
 
 func (a Img) Render(ctx context.Context, w io.Writer) error {
@@ -3711,8 +3643,7 @@ type Form struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Method                                                    FormMethod
 	Action                                                    string
 	Name                                                      string
@@ -3722,43 +3653,43 @@ type Form struct {
 	Target                                                    string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Form) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Form) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("method", string(a.Method))
+	b.Add("method", string(a.Method))
 
-	b.url("action", a.Action)
+	b.URL("action", a.Action)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("enctype", a.Enctype)
+	b.Add("enctype", a.Enctype)
 
-	b.add("autocomplete", a.Autocomplete)
+	b.Add("autocomplete", a.Autocomplete)
 
-	b.flag("novalidate", a.NoValidate)
+	b.Flag("novalidate", a.NoValidate)
 
-	b.add("target", a.Target)
+	b.Add("target", a.Target)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<form>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<form>", a.Ext)
 }
 
 func (a Form) Render(ctx context.Context, w io.Writer) error {
@@ -3766,12 +3697,12 @@ func (a Form) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</form>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</form>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Form) With(children ...htmlements.Component) Form {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3784,8 +3715,7 @@ type Button struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Type                                                      ButtonType
 	Name                                                      string
 	Value                                                     string
@@ -3796,45 +3726,45 @@ type Button struct {
 	FormNoValidate                                            bool
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Button) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Button) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("type", string(a.Type))
+	b.Add("type", string(a.Type))
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("value", a.Value)
+	b.Add("value", a.Value)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.url("formaction", a.FormAction)
+	b.URL("formaction", a.FormAction)
 
-	b.add("formmethod", string(a.FormMethod))
+	b.Add("formmethod", string(a.FormMethod))
 
-	b.flag("formnovalidate", a.FormNoValidate)
+	b.Flag("formnovalidate", a.FormNoValidate)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<button>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<button>", a.Ext)
 }
 
 func (a Button) Render(ctx context.Context, w io.Writer) error {
@@ -3842,12 +3772,12 @@ func (a Button) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</button>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</button>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Button) With(children ...htmlements.Component) Button {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -3860,8 +3790,7 @@ type Input struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Type                                                      InputType
 	Name                                                      string
 	Value                                                     string
@@ -3888,74 +3817,74 @@ type Input struct {
 	Alt                                                       string
 }
 
-func (a *Input) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Input) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("type", string(a.Type))
+	b.Add("type", string(a.Type))
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("value", a.Value)
+	b.Add("value", a.Value)
 
-	b.add("placeholder", a.Placeholder)
+	b.Add("placeholder", a.Placeholder)
 
-	b.add("autocapitalize", a.Autocapitalize)
+	b.Add("autocapitalize", a.Autocapitalize)
 
-	b.add("autocomplete", a.Autocomplete)
+	b.Add("autocomplete", a.Autocomplete)
 
-	b.add("inputmode", a.InputMode)
+	b.Add("inputmode", a.InputMode)
 
-	b.add("pattern", a.Pattern)
+	b.Add("pattern", a.Pattern)
 
-	b.flag("required", a.Required)
+	b.Flag("required", a.Required)
 
-	optional(&b, "minlength", a.MinLength)
+	markup.Optional(&b, "minlength", a.MinLength)
 
-	optional(&b, "maxlength", a.MaxLength)
+	markup.Optional(&b, "maxlength", a.MaxLength)
 
-	b.add("min", a.Min)
+	b.Add("min", a.Min)
 
-	b.add("max", a.Max)
+	b.Add("max", a.Max)
 
-	b.add("step", a.Step)
+	b.Add("step", a.Step)
 
-	b.flag("checked", a.Checked)
+	b.Flag("checked", a.Checked)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.flag("readonly", a.ReadOnly)
+	b.Flag("readonly", a.ReadOnly)
 
-	b.flag("multiple", a.Multiple)
+	b.Flag("multiple", a.Multiple)
 
-	b.add("accept", a.Accept)
+	b.Add("accept", a.Accept)
 
-	b.add("list", a.List)
+	b.Add("list", a.List)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	optional(&b, "size", a.Size)
+	markup.Optional(&b, "size", a.Size)
 
-	b.url("src", a.Src)
+	b.URL("src", a.Src)
 
-	b.add("alt", a.Alt)
+	b.Add("alt", a.Alt)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<input>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<input>", a.Ext)
 }
 
 func (a Input) Render(ctx context.Context, w io.Writer) error {
@@ -3976,8 +3905,7 @@ type Select struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Name                                                      string
 	Required                                                  bool
 	Disabled                                                  bool
@@ -3987,43 +3915,43 @@ type Select struct {
 	Autocomplete                                              string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Select) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Select) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.flag("required", a.Required)
+	b.Flag("required", a.Required)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.flag("multiple", a.Multiple)
+	b.Flag("multiple", a.Multiple)
 
-	optional(&b, "size", a.Size)
+	markup.Optional(&b, "size", a.Size)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.add("autocomplete", a.Autocomplete)
+	b.Add("autocomplete", a.Autocomplete)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<select>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<select>", a.Ext)
 }
 
 func (a Select) Render(ctx context.Context, w io.Writer) error {
@@ -4031,12 +3959,12 @@ func (a Select) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</select>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</select>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Select) With(children ...htmlements.Component) Select {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4049,39 +3977,38 @@ type Optgroup struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Label                                                     string
 	Disabled                                                  bool
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Optgroup) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Optgroup) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("label", a.Label)
+	b.Add("label", a.Label)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<optgroup>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<optgroup>", a.Ext)
 }
 
 func (a Optgroup) Render(ctx context.Context, w io.Writer) error {
@@ -4089,12 +4016,12 @@ func (a Optgroup) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</optgroup>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</optgroup>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Optgroup) With(children ...htmlements.Component) Optgroup {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4107,45 +4034,44 @@ type Option struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Value                                                     *string
 	Label                                                     string
 	Selected                                                  bool
 	Disabled                                                  bool
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Option) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Option) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "value", a.Value)
+	markup.Optional(&b, "value", a.Value)
 
-	b.add("label", a.Label)
+	b.Add("label", a.Label)
 
-	b.flag("selected", a.Selected)
+	b.Flag("selected", a.Selected)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<option>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<option>", a.Ext)
 }
 
 func (a Option) Render(ctx context.Context, w io.Writer) error {
@@ -4153,12 +4079,12 @@ func (a Option) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</option>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</option>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Option) With(children ...htmlements.Component) Option {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4171,8 +4097,7 @@ type Textarea struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Name                                                      string
 	Placeholder                                               string
 	Rows                                                      *uint
@@ -4186,51 +4111,51 @@ type Textarea struct {
 	Form                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Textarea) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Textarea) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("placeholder", a.Placeholder)
+	b.Add("placeholder", a.Placeholder)
 
-	optional(&b, "rows", a.Rows)
+	markup.Optional(&b, "rows", a.Rows)
 
-	optional(&b, "cols", a.Cols)
+	markup.Optional(&b, "cols", a.Cols)
 
-	optional(&b, "minlength", a.MinLength)
+	markup.Optional(&b, "minlength", a.MinLength)
 
-	optional(&b, "maxlength", a.MaxLength)
+	markup.Optional(&b, "maxlength", a.MaxLength)
 
-	b.flag("readonly", a.ReadOnly)
+	b.Flag("readonly", a.ReadOnly)
 
-	b.flag("required", a.Required)
+	b.Flag("required", a.Required)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.add("autocomplete", a.Autocomplete)
+	b.Add("autocomplete", a.Autocomplete)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<textarea>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<textarea>", a.Ext)
 }
 
 func (a Textarea) Render(ctx context.Context, w io.Writer) error {
@@ -4238,12 +4163,12 @@ func (a Textarea) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</textarea>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</textarea>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Textarea) With(children ...htmlements.Component) Textarea {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4256,42 +4181,41 @@ type Output struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	For                                                       string
 	Form                                                      string
 	Name                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Output) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Output) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("for", a.For)
+	b.Add("for", a.For)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<output>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<output>", a.Ext)
 }
 
 func (a Output) Render(ctx context.Context, w io.Writer) error {
@@ -4299,12 +4223,12 @@ func (a Output) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</output>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</output>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Output) With(children ...htmlements.Component) Output {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4317,39 +4241,38 @@ type Label struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	For                                                       string
 	Form                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Label) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Label) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("for", a.For)
+	b.Add("for", a.For)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<label>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<label>", a.Ext)
 }
 
 func (a Label) Render(ctx context.Context, w io.Writer) error {
@@ -4357,12 +4280,12 @@ func (a Label) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</label>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</label>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Label) With(children ...htmlements.Component) Label {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4375,42 +4298,41 @@ type Fieldset struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Name                                                      string
 	Disabled                                                  bool
 	Form                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Fieldset) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Fieldset) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("name", a.Name)
+	b.Add("name", a.Name)
 
-	b.flag("disabled", a.Disabled)
+	b.Flag("disabled", a.Disabled)
 
-	b.add("form", a.Form)
+	b.Add("form", a.Form)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<fieldset>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<fieldset>", a.Ext)
 }
 
 func (a Fieldset) Render(ctx context.Context, w io.Writer) error {
@@ -4418,12 +4340,12 @@ func (a Fieldset) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</fieldset>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</fieldset>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Fieldset) With(children ...htmlements.Component) Fieldset {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4436,33 +4358,32 @@ type Table struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Table) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Table) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<table>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<table>", a.Ext)
 }
 
 func (a Table) Render(ctx context.Context, w io.Writer) error {
@@ -4470,12 +4391,12 @@ func (a Table) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</table>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</table>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Table) With(children ...htmlements.Component) Table {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4488,33 +4409,32 @@ type Thead struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Thead) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Thead) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<thead>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<thead>", a.Ext)
 }
 
 func (a Thead) Render(ctx context.Context, w io.Writer) error {
@@ -4522,12 +4442,12 @@ func (a Thead) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</thead>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</thead>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Thead) With(children ...htmlements.Component) Thead {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4540,33 +4460,32 @@ type Tbody struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Tbody) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Tbody) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<tbody>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<tbody>", a.Ext)
 }
 
 func (a Tbody) Render(ctx context.Context, w io.Writer) error {
@@ -4574,12 +4493,12 @@ func (a Tbody) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</tbody>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</tbody>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Tbody) With(children ...htmlements.Component) Tbody {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4592,33 +4511,32 @@ type Tfoot struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Tfoot) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Tfoot) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<tfoot>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<tfoot>", a.Ext)
 }
 
 func (a Tfoot) Render(ctx context.Context, w io.Writer) error {
@@ -4626,12 +4544,12 @@ func (a Tfoot) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</tfoot>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</tfoot>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Tfoot) With(children ...htmlements.Component) Tfoot {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4644,33 +4562,32 @@ type Tr struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Tr) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Tr) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<tr>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<tr>", a.Ext)
 }
 
 func (a Tr) Render(ctx context.Context, w io.Writer) error {
@@ -4678,12 +4595,12 @@ func (a Tr) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</tr>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</tr>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Tr) With(children ...htmlements.Component) Tr {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4696,33 +4613,32 @@ type Caption struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Caption) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Caption) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<caption>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<caption>", a.Ext)
 }
 
 func (a Caption) Render(ctx context.Context, w io.Writer) error {
@@ -4730,12 +4646,12 @@ func (a Caption) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</caption>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</caption>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Caption) With(children ...htmlements.Component) Caption {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4748,42 +4664,41 @@ type Td struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	ColSpan                                                   *uint
 	RowSpan                                                   *uint
 	Headers                                                   string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Td) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Td) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "colspan", a.ColSpan)
+	markup.Optional(&b, "colspan", a.ColSpan)
 
-	optional(&b, "rowspan", a.RowSpan)
+	markup.Optional(&b, "rowspan", a.RowSpan)
 
-	b.add("headers", a.Headers)
+	b.Add("headers", a.Headers)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<td>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<td>", a.Ext)
 }
 
 func (a Td) Render(ctx context.Context, w io.Writer) error {
@@ -4791,12 +4706,12 @@ func (a Td) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</td>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</td>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Td) With(children ...htmlements.Component) Td {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4809,8 +4724,7 @@ type Th struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	ColSpan                                                   *uint
 	RowSpan                                                   *uint
 	Headers                                                   string
@@ -4818,39 +4732,39 @@ type Th struct {
 	Abbr                                                      string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Th) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Th) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "colspan", a.ColSpan)
+	markup.Optional(&b, "colspan", a.ColSpan)
 
-	optional(&b, "rowspan", a.RowSpan)
+	markup.Optional(&b, "rowspan", a.RowSpan)
 
-	b.add("headers", a.Headers)
+	b.Add("headers", a.Headers)
 
-	b.add("scope", a.Scope)
+	b.Add("scope", a.Scope)
 
-	b.add("abbr", a.Abbr)
+	b.Add("abbr", a.Abbr)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<th>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<th>", a.Ext)
 }
 
 func (a Th) Render(ctx context.Context, w io.Writer) error {
@@ -4858,12 +4772,12 @@ func (a Th) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</th>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</th>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Th) With(children ...htmlements.Component) Th {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4876,33 +4790,32 @@ type Col struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Span                                                      *uint
 }
 
-func (a *Col) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Col) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "span", a.Span)
+	markup.Optional(&b, "span", a.Span)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<col>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<col>", a.Ext)
 }
 
 func (a Col) Render(ctx context.Context, w io.Writer) error {
@@ -4923,36 +4836,35 @@ type Colgroup struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Span                                                      *uint
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Colgroup) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Colgroup) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "span", a.Span)
+	markup.Optional(&b, "span", a.Span)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<colgroup>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<colgroup>", a.Ext)
 }
 
 func (a Colgroup) Render(ctx context.Context, w io.Writer) error {
@@ -4960,12 +4872,12 @@ func (a Colgroup) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</colgroup>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</colgroup>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Colgroup) With(children ...htmlements.Component) Colgroup {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -4978,39 +4890,38 @@ type Progress struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Value                                                     string
 	Max                                                       string
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Progress) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Progress) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.add("value", a.Value)
+	b.Add("value", a.Value)
 
-	b.add("max", a.Max)
+	b.Add("max", a.Max)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<progress>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<progress>", a.Ext)
 }
 
 func (a Progress) Render(ctx context.Context, w io.Writer) error {
@@ -5018,12 +4929,12 @@ func (a Progress) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</progress>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</progress>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Progress) With(children ...htmlements.Component) Progress {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -5036,39 +4947,38 @@ type Canvas struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Width                                                     *uint
 	Height                                                    *uint
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Canvas) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Canvas) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	optional(&b, "width", a.Width)
+	markup.Optional(&b, "width", a.Width)
 
-	optional(&b, "height", a.Height)
+	markup.Optional(&b, "height", a.Height)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<canvas>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<canvas>", a.Ext)
 }
 
 func (a Canvas) Render(ctx context.Context, w io.Writer) error {
@@ -5076,12 +4986,12 @@ func (a Canvas) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</canvas>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</canvas>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Canvas) With(children ...htmlements.Component) Canvas {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -5094,8 +5004,7 @@ type Video struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Poster                                                    string
 	Controls                                                  bool
@@ -5106,45 +5015,45 @@ type Video struct {
 	Height                                                    *uint
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Video) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Video) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("src", a.Src)
+	b.URL("src", a.Src)
 
-	b.url("poster", a.Poster)
+	b.URL("poster", a.Poster)
 
-	b.flag("controls", a.Controls)
+	b.Flag("controls", a.Controls)
 
-	b.flag("autoplay", a.Autoplay)
+	b.Flag("autoplay", a.Autoplay)
 
-	b.flag("loop", a.Loop)
+	b.Flag("loop", a.Loop)
 
-	b.flag("muted", a.Muted)
+	b.Flag("muted", a.Muted)
 
-	optional(&b, "width", a.Width)
+	markup.Optional(&b, "width", a.Width)
 
-	optional(&b, "height", a.Height)
+	markup.Optional(&b, "height", a.Height)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<video>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<video>", a.Ext)
 }
 
 func (a Video) Render(ctx context.Context, w io.Writer) error {
@@ -5152,12 +5061,12 @@ func (a Video) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</video>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</video>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Video) With(children ...htmlements.Component) Video {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -5170,8 +5079,7 @@ type Audio struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Controls                                                  bool
 	Autoplay                                                  bool
@@ -5179,39 +5087,39 @@ type Audio struct {
 	Muted                                                     bool
 
 	Text     string
-	Children htmlements.Children
+	children []htmlements.Component
 }
 
-func (a *Audio) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Audio) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("src", a.Src)
+	b.URL("src", a.Src)
 
-	b.flag("controls", a.Controls)
+	b.Flag("controls", a.Controls)
 
-	b.flag("autoplay", a.Autoplay)
+	b.Flag("autoplay", a.Autoplay)
 
-	b.flag("loop", a.Loop)
+	b.Flag("loop", a.Loop)
 
-	b.flag("muted", a.Muted)
+	b.Flag("muted", a.Muted)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<audio>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<audio>", a.Ext)
 }
 
 func (a Audio) Render(ctx context.Context, w io.Writer) error {
@@ -5219,12 +5127,12 @@ func (a Audio) Render(ctx context.Context, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	return renderElement(ctx, w, open, "</audio>", a.Text, a.Children)
+	return markup.Render(ctx, w, open, "</audio>", a.Text, a.children)
 }
 
 // With returns a copy with children appended after any existing children.
 func (a Audio) With(children ...htmlements.Component) Audio {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
+	a.children = slices.Concat(a.children, children)
 	return a
 }
 
@@ -5237,39 +5145,38 @@ type Source struct {
 	Spellcheck                                                *bool
 	Data                                                      Data
 	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
+	Ext                                                       htmlements.Attributes
 	Src                                                       string
 	Type                                                      string
 	Media                                                     string
 }
 
-func (a *Source) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
+func (a *Source) opening() (markup.Text, error) {
+	b := markup.NewBuilder(a.Ext)
+	b.Add("id", a.ID)
+	b.Add("class", a.Class)
 
-	b.url("src", a.Src)
+	b.URL("src", a.Src)
 
-	b.add("type", a.Type)
+	b.Add("type", a.Type)
 
-	b.add("media", a.Media)
+	b.Add("media", a.Media)
 
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<source>")
+	b.Add("title", a.Title)
+	b.Add("lang", a.Lang)
+	b.Add("role", a.Role)
+	b.Add("aria-label", a.AriaLabel)
+	b.Add("aria-live", a.AriaLive)
+	b.Add("aria-hidden", a.AriaHidden)
+	b.Add("aria-current", a.AriaCurrent)
+	b.Add("aria-pressed", a.AriaPressed)
+	b.Flag("hidden", a.Hidden)
+	b.Flag("autofocus", a.Autofocus)
+	markup.Optional(&b, "tabindex", a.TabIndex)
+	markup.Optional(&b, "spellcheck", a.Spellcheck)
+	b.Style(a.Style)
+	b.Data(a.Data)
+	return b.Open("<source>", a.Ext)
 }
 
 func (a Source) Render(ctx context.Context, w io.Writer) error {
@@ -5279,804 +5186,4 @@ func (a Source) Render(ctx context.Context, w io.Writer) error {
 	}
 	return open.Render(ctx, w)
 
-}
-
-// SVG represents the <svg> element.
-type SVG struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	Xmlns                                                     string
-	ViewBox                                                   string
-	Width                                                     string
-	Height                                                    string
-	PreserveAspectRatio                                       string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *SVG) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("xmlns", a.Xmlns)
-
-	b.add("viewBox", a.ViewBox)
-
-	b.add("width", a.Width)
-
-	b.add("height", a.Height)
-
-	b.add("preserveAspectRatio", a.PreserveAspectRatio)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<svg>")
-}
-
-func (a SVG) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</svg>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a SVG) With(children ...htmlements.Component) SVG {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// G represents the <g> element.
-type G struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *G) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<g>")
-}
-
-func (a G) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</g>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a G) With(children ...htmlements.Component) G {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// Path represents the <path> element.
-type Path struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	D                                                         string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *Path) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("d", a.D)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<path>")
-}
-
-func (a Path) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</path>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a Path) With(children ...htmlements.Component) Path {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// Circle represents the <circle> element.
-type Circle struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	CX                                                        string
-	CY                                                        string
-	R                                                         string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *Circle) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("cx", a.CX)
-
-	b.add("cy", a.CY)
-
-	b.add("r", a.R)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<circle>")
-}
-
-func (a Circle) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</circle>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a Circle) With(children ...htmlements.Component) Circle {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// Line represents the <line> element.
-type Line struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	X1                                                        string
-	Y1                                                        string
-	X2                                                        string
-	Y2                                                        string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *Line) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("x1", a.X1)
-
-	b.add("y1", a.Y1)
-
-	b.add("x2", a.X2)
-
-	b.add("y2", a.Y2)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<line>")
-}
-
-func (a Line) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</line>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a Line) With(children ...htmlements.Component) Line {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// Rect represents the <rect> element.
-type Rect struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	X                                                         string
-	Y                                                         string
-	Width                                                     string
-	Height                                                    string
-	RX                                                        string
-	RY                                                        string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *Rect) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("x", a.X)
-
-	b.add("y", a.Y)
-
-	b.add("width", a.Width)
-
-	b.add("height", a.Height)
-
-	b.add("rx", a.RX)
-
-	b.add("ry", a.RY)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<rect>")
-}
-
-func (a Rect) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</rect>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a Rect) With(children ...htmlements.Component) Rect {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// SVGText represents the <text> element.
-type SVGText struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	X                                                         string
-	Y                                                         string
-	FontSize                                                  string
-	FontFamily                                                string
-	FontWeight                                                string
-	TextAnchor                                                string
-	DominantBaseline                                          string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *SVGText) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.add("x", a.X)
-
-	b.add("y", a.Y)
-
-	b.add("font-size", a.FontSize)
-
-	b.add("font-family", a.FontFamily)
-
-	b.add("font-weight", a.FontWeight)
-
-	b.add("text-anchor", a.TextAnchor)
-
-	b.add("dominant-baseline", a.DominantBaseline)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<text>")
-}
-
-func (a SVGText) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</text>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a SVGText) With(children ...htmlements.Component) SVGText {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
-}
-
-// Image represents the <image> element.
-type Image struct {
-	ID, Class, Title, Lang, Role                              string
-	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
-	Hidden, Autofocus                                         bool
-	TabIndex                                                  *int
-	Spellcheck                                                *bool
-	Data                                                      Data
-	Style                                                     *Style
-	HX                                                        HX
-	SSE                                                       SSE
-	Href                                                      string
-	X                                                         string
-	Y                                                         string
-	Width                                                     string
-	Height                                                    string
-	PreserveAspectRatio                                       string
-	Fill                                                      string
-	Stroke                                                    string
-	StrokeWidth                                               string
-	StrokeLinecap                                             string
-	StrokeLinejoin                                            string
-	StrokeDasharray                                           string
-	StrokeOpacity                                             string
-	FillOpacity                                               string
-	FillRule                                                  string
-	Opacity                                                   string
-	PointerEvents                                             string
-	Transform                                                 string
-
-	Text     string
-	Children htmlements.Children
-}
-
-func (a *Image) opening() (text, error) {
-	var b attributes
-	b.add("id", a.ID)
-	b.add("class", a.Class)
-
-	b.url("href", a.Href)
-
-	b.add("x", a.X)
-
-	b.add("y", a.Y)
-
-	b.add("width", a.Width)
-
-	b.add("height", a.Height)
-
-	b.add("preserveAspectRatio", a.PreserveAspectRatio)
-
-	b.paint("fill", a.Fill)
-
-	b.paint("stroke", a.Stroke)
-
-	b.add("stroke-width", a.StrokeWidth)
-
-	b.add("stroke-linecap", a.StrokeLinecap)
-
-	b.add("stroke-linejoin", a.StrokeLinejoin)
-
-	b.add("stroke-dasharray", a.StrokeDasharray)
-
-	b.add("stroke-opacity", a.StrokeOpacity)
-
-	b.add("fill-opacity", a.FillOpacity)
-
-	b.add("fill-rule", a.FillRule)
-
-	b.add("opacity", a.Opacity)
-
-	b.add("pointer-events", a.PointerEvents)
-
-	b.add("transform", a.Transform)
-
-	b.add("title", a.Title)
-	b.add("lang", a.Lang)
-	b.add("role", a.Role)
-	b.add("aria-label", a.AriaLabel)
-	b.add("aria-live", a.AriaLive)
-	b.add("aria-hidden", a.AriaHidden)
-	b.add("aria-current", a.AriaCurrent)
-	b.add("aria-pressed", a.AriaPressed)
-	b.flag("hidden", a.Hidden)
-	b.flag("autofocus", a.Autofocus)
-	optional(&b, "tabindex", a.TabIndex)
-	optional(&b, "spellcheck", a.Spellcheck)
-	b.style(a.Style)
-	b.extensions(a.Data, &a.HX, &a.SSE)
-	return b.open("<image>")
-}
-
-func (a Image) Render(ctx context.Context, w io.Writer) error {
-	open, err := a.opening()
-	if err != nil {
-		return err
-	}
-	return renderElement(ctx, w, open, "</image>", a.Text, a.Children)
-}
-
-// With returns a copy with children appended after any existing children.
-func (a Image) With(children ...htmlements.Component) Image {
-	a.Children = slices.Concat(a.Children, htmlements.Children(children))
-	return a
 }

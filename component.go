@@ -6,6 +6,7 @@ import (
 	"io"
 	"iter"
 	"slices"
+	"strings"
 )
 
 type Component interface {
@@ -28,10 +29,30 @@ func WithContext(build func(context.Context) Component) Component {
 	})
 }
 
-// Children renders siblings in order without an enclosing HTML element.
-type Children []Component
+// PreRender captures a component's output once, using ctx. The returned
+// component can be shared across requests and does not consult the original
+// view again. Use it only for content common to all of those requests.
+func PreRender(ctx context.Context, view Component) (Component, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	var buf strings.Builder
+	if err := view.Render(ctx, &buf); err != nil {
+		return nil, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	content := buf.String()
+	return ComponentFunc(func(_ context.Context, w io.Writer) error {
+		_, err := io.WriteString(w, content)
+		return err
+	}), nil
+}
 
-func (children Children) Render(ctx context.Context, w io.Writer) error {
+type fragment []Component
+
+func (children fragment) Render(ctx context.Context, w io.Writer) error {
 	for _, child := range children {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -45,7 +66,7 @@ func (children Children) Render(ctx context.Context, w io.Writer) error {
 
 // Fragment groups siblings without an enclosing HTML element.
 func Fragment(children ...Component) Component {
-	return Children(children)
+	return fragment(children)
 }
 
 // If renders child only when show is true. Go evaluates child either way;

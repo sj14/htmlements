@@ -13,6 +13,38 @@ import (
 
 type oneWrite struct{ out strings.Builder }
 
+func TestPreRenderCapturesOnce(t *testing.T) {
+	calls := 0
+	view := m.WithContext(func(context.Context) m.Component {
+		calls++
+		return h.Span{Text: "A & B"}
+	})
+	static, err := m.PreRender(t.Context(), view)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out strings.Builder
+	if err := m.Fragment(static, static).Render(t.Context(), &out); err != nil {
+		t.Fatal(err)
+	}
+	if calls != 1 || out.String() != strings.Repeat("<span>A &amp; B</span>", 2) {
+		t.Fatal(calls, out.String())
+	}
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if err := static.Render(ctx, io.Discard); err != context.Canceled {
+		t.Fatal(err)
+	}
+}
+
+func TestPreRenderDiscardsPartialOutput(t *testing.T) {
+	view := m.Fragment(h.Text("prefix"), h.A{Href: "javascript:x"})
+	static, err := m.PreRender(t.Context(), view)
+	if static != nil || err != m.ErrUnsafeURL {
+		t.Fatal(static, err)
+	}
+}
+
 func (w *oneWrite) Write(p []byte) (int, error) {
 	if w.out.Len() > 0 {
 		return 0, io.ErrClosedPipe

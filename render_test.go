@@ -9,6 +9,7 @@ import (
 
 	m "github.com/sj14/htmlements"
 	h "github.com/sj14/htmlements/html"
+	"github.com/sj14/htmlements/htmx"
 )
 
 func TestFragmentUsesRequestContext(t *testing.T) {
@@ -16,7 +17,7 @@ func TestFragmentUsesRequestContext(t *testing.T) {
 	view := m.WithContext(func(ctx context.Context) m.Component {
 		return m.Fragment(
 			h.H2{Text: ctx.Value(labelKey{}).(string)},
-			h.Div{ID: "board", HX: h.HX{SwapOOB: "innerHTML"}, Text: "180"},
+			h.Div{ID: "board", Ext: htmx.Attrs{SwapOOB: "innerHTML"}, Text: "180"},
 		)
 	})
 	for _, label := range []string{"Spiel", "Game"} {

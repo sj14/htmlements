@@ -1,14 +1,21 @@
 package main
 
 import (
+	"bytes"
+	"context"
+	"encoding/base64"
 	"fmt"
 	"image"
 	"image/color"
+	"image/png"
+	"io"
 	"math"
 	"strconv"
 
 	m "github.com/sj14/htmlements"
 	h "github.com/sj14/htmlements/html"
+	"github.com/sj14/htmlements/htmx"
+	"github.com/sj14/htmlements/svg"
 )
 
 type field struct {
@@ -39,40 +46,54 @@ func page(currentBoard m.Component) m.Component {
 		),
 		h.Body{}.With(
 			h.H1{Text: "Select a field"},
-			h.Div{HX: h.HX{Ext: "sse"}, SSE: h.SSE{Connect: "/events"}}.With(
+			h.Div{Ext: m.Attrs(htmx.Attrs{Ext: "sse"}, htmx.SSE{Connect: "/events"})}.With(
 				h.Span{Text: "Live score: "},
-				h.Output{ID: "score", AriaLive: "polite", SSE: h.SSE{Swap: "score"}},
+				h.Output{ID: "score", AriaLive: "polite", Ext: htmx.SSE{Swap: "score"}},
 			),
 			currentBoard,
 			h.Button{
 				Type: h.ButtonButton,
-				HX:   h.HX{Post: "/reset", Target: "#board", Swap: "outerHTML", Confirm: "Reset score?"},
+				Ext:  htmx.Attrs{Post: "/reset", Target: "#board", Swap: htmx.OuterHTML, Confirm: "Reset score?"},
 				Text: "Reset",
 			},
 		),
 	))
 }
 
-func board(last *field, hits map[*field]int) m.Component {
+func surface() m.Component {
+	return m.Fragment(
+		svg.Circle{CX: "228", CY: "228", R: "226", Fill: "#17181c"},
+		m.For(fields, func(f field) m.Component { return f.shape }),
+	)
+}
+
+func board(background m.Component, last *field, hits map[*field]int) m.Component {
 	label := "No throw yet"
 	marker := m.Fragment()
 	if last != nil {
 		label = fmt.Sprintf("%s %d · %d points", last.segment, last.number, last.points())
-		marker = h.Image{
-			Width: "456", Height: "456", PointerEvents: "none",
-		}.PNG(heatmap(hits))
+		marker = overlay(hits)
 	}
 	return h.Div{ID: "board"}.With(
-		h.SVG{
+		svg.SVG{
 			ViewBox: "0 0 456 456", Width: "456", Height: "456", AriaLabel: "Dartboard",
-			HX: h.HX{Target: "#board", Swap: "outerHTML"},
-		}.With(
-			h.Circle{CX: "228", CY: "228", R: "226", Fill: "#17181c"},
-			m.For(fields, func(f field) m.Component { return f.shape }),
-			marker,
-		),
+			Ext: htmx.Attrs{Target: "#board", Swap: htmx.OuterHTML},
+		}.With(background, marker),
 		h.P{ID: "last", Text: label},
 	)
+}
+
+func overlay(hits map[*field]int) m.Component {
+	return m.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		var buf bytes.Buffer
+		if err := png.Encode(&buf, heatmap(hits)); err != nil {
+			return err
+		}
+		return svg.Image{
+			Href:  "data:image/png;base64," + base64.StdEncoding.EncodeToString(buf.Bytes()),
+			Width: "456", Height: "456", PointerEvents: "none",
+		}.Render(ctx, w)
+	})
 }
 
 // Approximate each hit by its sector's center, not the physical click.
@@ -108,8 +129,8 @@ func sector(inner, outer, angle float64) string {
 		x1, y1, x2, y2, outer, outer, x3, y3, x4, y4, inner, inner, x1, y1)
 }
 
-func hit(number int, segment string) h.HX {
-	return h.HX{Post: "/throw", Vals: fmt.Sprintf(`{"number":"%d","segment":"%s"}`, number, segment)}
+func hit(number int, segment string) htmx.Attrs {
+	return htmx.Attrs{Post: "/throw", Vals: fmt.Sprintf(`{"number":"%d","segment":"%s"}`, number, segment)}
 }
 
 var fields = buildFields()
@@ -133,13 +154,13 @@ func buildFields() []field {
 			{"double", sector(177, 191, angle), accent, 184},
 		} {
 			x, y := point(ring.radius, angle)
-			var shape m.Component = h.Path{
+			var shape m.Component = svg.Path{
 				D: ring.path, Fill: ring.fill, Stroke: "#8b8f98", StrokeWidth: "0.8",
-				HX: hit(n, ring.segment),
+				Ext: hit(n, ring.segment),
 			}
 			if ring.segment == "single" {
 				tx, ty := point(207, angle)
-				shape = m.Fragment(shape, h.SVGText{
+				shape = m.Fragment(shape, svg.Text{
 					X: coord(tx), Y: coord(ty), TextAnchor: "middle", DominantBaseline: "central",
 					Fill: "white", FontSize: "20", PointerEvents: "none",
 					Text: strconv.Itoa(n),
@@ -149,7 +170,7 @@ func buildFields() []field {
 		}
 	}
 	return append(result,
-		field{25, "single", 240, 228, h.Circle{CX: "228", CY: "228", R: "18", Fill: "#1f9a5c", HX: hit(25, "single")}},
-		field{25, "double", 228, 228, h.Circle{CX: "228", CY: "228", R: "7", Fill: "#d0313a", HX: hit(25, "double")}},
+		field{25, "single", 240, 228, svg.Circle{CX: "228", CY: "228", R: "18", Fill: "#1f9a5c", Ext: hit(25, "single")}},
+		field{25, "double", 228, 228, svg.Circle{CX: "228", CY: "228", R: "7", Fill: "#d0313a", Ext: hit(25, "double")}},
 	)
 }

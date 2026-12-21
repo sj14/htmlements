@@ -11,7 +11,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go generate ./html
-      - run: git diff --exit-code -- html/elements_gen.go
+      - run: go generate ./html ./svg
+      - run: git diff --exit-code -- html/elements_gen.go svg/elements_gen.go
       - run: go test ./...
       - run: go vet ./...

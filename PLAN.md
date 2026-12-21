@@ -35,7 +35,7 @@ type Component interface {
 ```
 
 Im Unterpaket `html` ist jedes Element ein direkt renderbares Struct.
-`Text` wird escaped vor `Children` ausgegeben. `.With(...)` ergänzt Kinder
+`Text` wird escaped vor den Kindern ausgegeben. `.With(...)` ergänzt Kinder
 auf einer Kopie mit eigenem Slice. Leere Elemente wie `input` haben keine
 Inhaltsfelder. Im Beispiel steht `h` für `htmlements/html`.
 
@@ -97,9 +97,11 @@ htmlements/
 ├── component.go          # Component, ComponentFunc
 ├── render.go             # HTTP-Integration
 ├── control.go            # For, Each, Fragment
-├── html/                 # Text, Elemente, Attributtypen, Konstanten
+├── html/                 # HTML-Elemente und Text
+├── svg/                  # Inline-SVG
+├── htmx/                 # Optionale HTMX- und SSE-Attribute
 ├── internal/
-│   ├── escape/           # kontextabhängige Ausgabe
+│   ├── markup/           # Gemeinsames Rendering und Attributprüfung
 │   └── gen/              # Generator und versionierter Katalog (spec.go)
 ├── benchmarks/
 └── examples/
@@ -147,7 +149,14 @@ Animationszeiten und numerische CSS-Variablen für Kamera, Spieluhr und Text.
 
 ## Stand v0.4
 
-Acht SVG-Structs und `Image.PNG` unterstützen das interaktive Beispiel in
+Das Paket `svg` stellt acht SVG-Structs bereit. Die Anwendung kodiert das PNG
+für die Heatmap. `PreRender` bereitet die statischen Trefferflächen einmal
+beim Start vor. Die Treffer und die Beschriftung bleiben dynamisch.
+HTML und SVG halten ihre Kinder privat. Das Feld `Ext` erlaubt eigene
+Framework-Pakete über `Attributes` und `AttributeWriter`. Auch HTMX und SSE
+verwenden ausschließlich diese öffentliche Schnittstelle.
+
+Das interaktive Beispiel liegt in
 `examples/board`. In Chromium mit den HTMX- und SSE-Skripten von darts-o-mat
 geprüft: Triple 20, Bullseye, Austausch des Boards, Live-Score 60 → 110,
 beide Treffer in der PNG-Heatmap und Reset. Für nachfolgende Klicks das

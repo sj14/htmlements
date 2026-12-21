@@ -9,10 +9,16 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	m "github.com/sj14/htmlements"
 )
 
 func TestLiveScore(t *testing.T) {
-	server := httptest.NewServer(routes(t.TempDir()))
+	handler, err := routes(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := httptest.NewServer(handler)
 	defer server.Close()
 	client := server.Client()
 	client.Timeout = 10 * time.Second
@@ -57,18 +63,30 @@ func TestLiveScore(t *testing.T) {
 }
 
 func BenchmarkBoard(b *testing.B) {
+	background, err := m.PreRender(b.Context(), surface())
+	if err != nil {
+		b.Fatal(err)
+	}
 	last := &fields[0]
 	hits := map[*field]int{last: 2, &fields[1]: 1}
-	b.Run("empty", func(b *testing.B) {
+	b.Run("live", func(b *testing.B) {
+		live := surface()
 		for b.Loop() {
-			if err := board(nil, nil).Render(b.Context(), io.Discard); err != nil {
+			if err := board(live, nil, nil).Render(b.Context(), io.Discard); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+	b.Run("prerendered", func(b *testing.B) {
+		for b.Loop() {
+			if err := board(background, nil, nil).Render(b.Context(), io.Discard); err != nil {
 				b.Fatal(err)
 			}
 		}
 	})
 	b.Run("heatmap", func(b *testing.B) {
 		for b.Loop() {
-			if err := board(last, hits).Render(b.Context(), io.Discard); err != nil {
+			if err := board(background, last, hits).Render(b.Context(), io.Discard); err != nil {
 				b.Fatal(err)
 			}
 		}

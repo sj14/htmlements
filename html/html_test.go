@@ -9,19 +9,19 @@ import (
 )
 
 func TestWithKeepsTemplatesIndependent(t *testing.T) {
-	children := make(m.Children, 1, 4)
+	children := make([]m.Component, 1, 4)
 	children[0] = h.Strong{Text: "Sam"}
-	base := h.P{Text: "Hi & welcome ", Children: children}
+	base := h.P{Text: "Hi & welcome "}.With(children...)
 	first := base.With(h.Text("!"))
 	second := base.With(h.Text("?"))
-	first.Children[0] = h.Strong{Text: "Alex"}
+	children[0] = h.Strong{Text: "Alex"}
 
 	var out strings.Builder
 	if err := m.Fragment(base, first, second).Render(t.Context(), &out); err != nil {
 		t.Fatal(err)
 	}
 	want := `<p>Hi &amp; welcome <strong>Sam</strong></p>` +
-		`<p>Hi &amp; welcome <strong>Alex</strong>!</p>` +
+		`<p>Hi &amp; welcome <strong>Sam</strong>!</p>` +
 		`<p>Hi &amp; welcome <strong>Sam</strong>?</p>`
 	if out.String() != want {
 		t.Fatal(out.String())

@@ -6,16 +6,16 @@ import (
 
 	m "github.com/sj14/htmlements"
 	h "github.com/sj14/htmlements/html"
+	"github.com/sj14/htmlements/htmx"
 )
 
 func TestGameUpdates(t *testing.T) {
 	stream := h.Div{
-		HX:   h.HX{Ext: "sse"},
-		SSE:  h.SSE{Connect: "/games/1/events"},
+		Ext:  m.Attrs(htmx.Attrs{Ext: "sse"}, htmx.SSE{Connect: "/games/1/events"}),
 		Data: h.Data{"sound-id": "1", "refresh": "#board"},
 	}.With(
 		h.Button{
-			HX:   h.HX{Post: "/games/1/board", Vals: `{"id":"a&b"}`},
+			Ext:  htmx.Attrs{Post: "/games/1/board", Vals: `{"id":"a&b"}`},
 			Text: "Play",
 		},
 	)
@@ -39,8 +39,8 @@ func TestRejectedAttributes(t *testing.T) {
 		{h.Div{Data: h.Data{"hx-post": "/post"}}, h.ErrDataName},
 		{h.Form{Action: "javascript:x"}, h.ErrUnsafeURL},
 		{h.Script{Src: "data:text/javascript,x"}, h.ErrUnsafeURL},
-		{h.Input{HX: h.HX{Post: "javascript:x"}}, h.ErrUnsafeURL},
-		{h.Div{SSE: h.SSE{Connect: "javascript:x"}}, h.ErrUnsafeURL},
+		{h.Input{Ext: htmx.Attrs{Post: "javascript:x"}}, h.ErrUnsafeURL},
+		{h.Div{Ext: htmx.SSE{Connect: "javascript:x"}}, h.ErrUnsafeURL},
 	} {
 		var out strings.Builder
 		if err := tc.node.Render(t.Context(), &out); err != tc.err || out.Len() != 0 {

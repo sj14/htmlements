@@ -2,6 +2,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
@@ -15,18 +16,19 @@ import (
 )
 
 type game struct {
-	mu        sync.Mutex
-	score     int
-	last      *field
-	hits      map[*field]int
-	listeners map[chan struct{}]bool
+	background m.Component
+	mu         sync.Mutex
+	score      int
+	last       *field
+	hits       map[*field]int
+	listeners  map[chan struct{}]bool
 }
 
 func (g *game) currentBoard() m.Component {
 	g.mu.Lock()
 	last, hits := g.last, maps.Clone(g.hits)
 	g.mu.Unlock()
-	return board(last, hits)
+	return board(g.background, last, hits)
 }
 
 func (g *game) record(f *field) {
@@ -85,8 +87,12 @@ func render(w http.ResponseWriter, r *http.Request, view m.Component) {
 	}
 }
 
-func routes(assets string) http.Handler {
-	g := &game{listeners: make(map[chan struct{}]bool), hits: make(map[*field]int)}
+func routes(assets string) (http.Handler, error) {
+	background, err := m.PreRender(context.Background(), surface())
+	if err != nil {
+		return nil, err
+	}
+	g := &game{background: background, listeners: make(map[chan struct{}]bool), hits: make(map[*field]int)}
 	mux := http.NewServeMux()
 	for _, name := range []string{"htmx.min.js", "htmx-ext-sse.min.js"} {
 		mux.HandleFunc("GET /"+name, func(w http.ResponseWriter, r *http.Request) {
@@ -114,13 +120,17 @@ func routes(assets string) http.Handler {
 		g.record(nil)
 		render(w, r, g.currentBoard())
 	})
-	return http.NewCrossOriginProtection().Handler(mux)
+	return http.NewCrossOriginProtection().Handler(mux), nil
 }
 
 func main() {
 	assets := flag.String("assets", ".", "directory containing htmx.min.js and htmx-ext-sse.min.js")
 	addr := flag.String("addr", "127.0.0.1:8080", "listen address")
 	flag.Parse()
+	handler, err := routes(*assets)
+	if err != nil {
+		log.Fatal(err)
+	}
 	log.Printf("http://%s", *addr)
-	log.Fatal(http.ListenAndServe(*addr, routes(*assets)))
+	log.Fatal(http.ListenAndServe(*addr, handler))
 }

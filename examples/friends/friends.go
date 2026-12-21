@@ -5,6 +5,7 @@ import (
 
 	m "github.com/sj14/htmlements"
 	h "github.com/sj14/htmlements/html"
+	"github.com/sj14/htmlements/htmx"
 )
 
 type Component = m.Component
@@ -37,12 +38,12 @@ func Friends(list FriendList, errMsg, info string) Component {
 
 		h.Div{
 			ID: "friend-list",
-			HX: h.HX{
+			Ext: htmx.Attrs{
 				Get:     "/friends",
 				Trigger: "every 30s",
 				Target:  "this",
 				Select:  "#friend-list",
-				Swap:    "outerHTML",
+				Swap:    htmx.OuterHTML,
 			},
 		}.With(
 			panel("Your friends", "", rows(list.Friends, remove)),

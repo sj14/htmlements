@@ -27,19 +27,16 @@ return h.Div{}.With(
 )
 ```
 
-`With` returns the same concrete type with a new child slice, leaving the
-original slice intact. You can also set `Children` directly. `Text` comes
-first; use `h.Text` for text between or after children.
+`With` appends children to a copy of the same concrete type. The original
+element keeps its private child list. `Text` comes first; use `h.Text` for
+text between or after children.
 
 ```go
-base := h.P{
-    Text: "Hello ",
-    Children: htmlements.Children{h.Strong{Text: name}},
-}
+base := h.P{Text: "Hello "}.With(h.Strong{Text: name})
 greeting := base.With(h.Text("!"))
 ```
 
-Assign `Children` to replace the list or set it to `nil` to clear it.
+Pass a `[]htmlements.Component` with `.With(children...)` for a dynamic list.
 Void elements and external scripts have no content fields.
 
 `If` skips rendering, not construction. Use a Go `if` when a child is
@@ -69,7 +66,8 @@ layout, Tailwind build, htmx runtime and server routes belong to darts-o-mat.
 
 ## Request-scoped views and partial updates
 
-Use `m` for `github.com/sj14/htmlements`. `WithContext` runs at render time.
+Use `m` for `github.com/sj14/htmlements`, `h` for its `html` package, and
+import `github.com/sj14/htmlements/htmx` for HTMX. `WithContext` runs at render time.
 `Fragment` renders siblings without a wrapper, including out-of-band updates.
 
 ```go
@@ -80,7 +78,7 @@ func score(label func(context.Context) string, points int, active bool) m.Compon
             h.Span{
                 ID:    "score",
                 Class: h.Classes("font-number", h.ClassIf(active, "animate-glow")),
-                HX:    h.HX{SwapOOB: "outerHTML"},
+                Ext:   htmx.Attrs{SwapOOB: "outerHTML"},
                 Text:  strconv.Itoa(points),
             },
         )
@@ -108,18 +106,45 @@ h.Span{
 
 The [element catalog](internal/gen/spec.go) currently covers 94 HTML tags.
 The catalog is a subset of HTML, not a validator. Common fields include
-`Class`, `AriaLabel`, `Data`, `HX` and `SSE`. Use `new(false)`, `new(0)` or
+`Class`, `AriaLabel`, `Data` and `Ext`. Use `new(false)`, `new(0)` or
 `new("")` on pointer fields to distinguish an explicit value from omission.
+
+## Optional framework packages
+
+The HTML and SVG packages do not depend on HTMX. Use `Ext` for a single
+extension or `m.Attrs` to combine several in order:
 
 ```go
 h.Div{
-    HX:   h.HX{Ext: "sse"},
-    SSE:  h.SSE{Connect: "/games/1/events", Swap: "events"},
+    Ext: m.Attrs(
+        htmx.Attrs{Ext: "sse"},
+        htmx.SSE{Connect: "/games/1/events", Swap: "events"},
+    ),
     Data: h.Data{"refresh": "#board"},
 }.With(
-    h.Button{HX: h.HX{Post: "/games/1/undo", Target: "#board"}, Text: "Undo"},
+    h.Button{Ext: htmx.Attrs{Post: "/games/1/undo", Target: "#board"}, Text: "Undo"},
 )
 ```
+
+Any Go package can implement `m.Attributes` without changing the generator:
+
+```go
+type Widget struct {
+    Label, Source string
+}
+
+func (a Widget) WriteAttributes(w m.AttributeWriter) error {
+    w.Add("widget-label", a.Label)
+    w.URL("widget-source", a.Source)
+    return nil
+}
+```
+
+Use `h.Div{Ext: Widget{Label: name, Source: "/items"}}`. Use fixed,
+lowercase hyphenated names and `URL` for URL-valued attributes. `Add` and
+`URL` omit empty strings; `Value` keeps them. `Flag` emits a boolean flag.
+The writer escapes values and rejects invalid or duplicate names before
+writing the opening tag. An extension can return its own error as well.
 
 `Data` keys are lowercase suffixes containing letters, digits and hyphens.
 `hx-` and `sse-` are reserved. Keep htmx expressions, script sources and
@@ -129,17 +154,19 @@ inline scripts, inline event handlers and arbitrary CSS are outside this catalog
 
 ## Inline SVG and the live board
 
-The generator also provides `SVG`, `G`, `Path`, `Circle`, `Line`, `Rect`,
-`SVGText` and `Image` for inline SVG. Empty shapes render directly.
+`github.com/sj14/htmlements/svg` provides `SVG`, `G`, `Path`, `Circle`,
+`Line`, `Rect`, `Text` and `Image` for inline SVG. Empty shapes render directly.
 `Fill` and `Stroke` accept hex colors and alphabetic paint keywords, not
-`url()` references. `h.Image{...}.PNG(img)` encodes an `image.Image` rather
-than accepting arbitrary data URLs.
+`url()` references. Only `svg.Image.Href` and `h.Img.Src` additionally accept
+`data:image/png;base64,` with valid base64 and the PNG signature. The
+application encodes its pixels; the library does not decode or verify the
+entire image.
 
 ```go
-h.SVG{ViewBox: "0 0 456 456", HX: h.HX{Target: "#board", Swap: "outerHTML"}}.With(
-    h.Circle{
+svg.SVG{ViewBox: "0 0 456 456", Ext: htmx.Attrs{Target: "#board", Swap: htmx.OuterHTML}}.With(
+    svg.Circle{
         CX: "228", CY: "228", R: "7", Fill: "#d0313a",
-        HX: h.HX{Post: "/throw", Vals: `{"number":"25","segment":"double"}`},
+        Ext: htmx.Attrs{Post: "/throw", Vals: `{"number":"25","segment":"double"}`},
     },
 )
 ```
@@ -157,12 +184,19 @@ The submitting tab swaps the board and its cumulative PNG heatmap. Both tabs
 receive scores 60 and 110 over SSE. The heatmap uses representative sector
 positions, not mouse coordinates. Reset uses `hx-confirm` before posting.
 
-Use `HX.Confirm` for HTMX requests, not ordinary form submissions. For native
+Use `htmx.Attrs.Confirm` for HTMX requests, not ordinary form submissions. For native
 forms and camera coordinate calculations, use `Data` hooks and a delegated
 listener in an external script so swapped elements work without inline code.
 
-For library contributors: edit `internal/gen/spec.go`, run `go generate ./html`
-and commit `html/elements_gen.go` with the change. CI checks the generated file.
+## Reusing static markup
+
+`background, err := m.PreRender(ctx, surface())` renders once and returns a
+component that replays those bytes. Check `err` before using it. The board
+example shares the static SVG fields across requests and renders the heatmap
+separately. Keep per-user content and translations outside a shared snapshot.
+
+For library contributors: edit `internal/gen/spec.go`, run
+`go generate ./html ./svg` and commit both generated files. CI checks them.
 
 ## Comparison benchmark
 

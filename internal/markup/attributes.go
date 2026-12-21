@@ -1,0 +1,151 @@
+package markup
+
+import (
+	"bytes"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"html"
+	"maps"
+	"net/url"
+	"slices"
+	"strings"
+
+	m "github.com/sj14/htmlements"
+)
+
+var (
+	ErrUnsafeURL = m.ErrUnsafeURL
+	ErrDataName  = errors.New("html: invalid or reserved data attribute name")
+)
+
+// Data holds data-* attributes keyed by lowercase suffix, e.g. "sound-id".
+type Data map[string]string
+
+type Builder struct {
+	buf  strings.Builder
+	err  error
+	seen map[string]bool
+}
+
+func NewBuilder(ext m.Attributes) Builder {
+	var b Builder
+	if ext != nil {
+		b.seen = make(map[string]bool)
+	}
+	return b
+}
+
+func (b *Builder) record(name string) {
+	if b.seen == nil {
+		return
+	}
+	if b.seen[name] {
+		b.err = fmt.Errorf("%w: %s", m.ErrDuplicateAttribute, name)
+	}
+	b.seen[name] = true
+}
+
+func (b *Builder) Value(name, value string) {
+	b.record(name)
+	b.buf.WriteString(` ` + name + `="`)
+	b.buf.WriteString(html.EscapeString(value))
+	b.buf.WriteByte('"')
+}
+
+func (b *Builder) Add(name, value string) {
+	if value != "" {
+		b.Value(name, value)
+	}
+}
+
+func (b *Builder) Flag(name string, enabled bool) {
+	if enabled {
+		b.record(name)
+		b.buf.WriteString(" " + name)
+	}
+}
+
+func Optional[T int | uint | string | bool](b *Builder, name string, value *T) {
+	if value != nil {
+		b.Value(name, fmt.Sprint(*value))
+	}
+}
+
+func (b *Builder) URL(name, value string) {
+	if value == "" {
+		return
+	}
+	u, err := url.Parse(value)
+	if err != nil || strings.TrimSpace(value) != value ||
+		(u.Scheme != "" && u.Scheme != "http" && u.Scheme != "https") {
+		b.err = ErrUnsafeURL
+		return
+	}
+	b.Value(name, value)
+}
+
+// ImageURL accepts application-encoded PNGs only in image source fields.
+// Check the media type, base64 and PNG signature without decoding pixels.
+func (b *Builder) ImageURL(name, value string) {
+	payload, ok := strings.CutPrefix(value, "data:image/png;base64,")
+	if !ok {
+		b.URL(name, value)
+		return
+	}
+	data, err := base64.StdEncoding.Strict().DecodeString(payload)
+	if err != nil || !bytes.HasPrefix(data, []byte("\x89PNG\r\n\x1a\n")) {
+		b.err = ErrUnsafeURL
+		return
+	}
+	b.Value(name, value)
+}
+
+func validName(name string) bool {
+	if name == "" {
+		return false
+	}
+	for _, c := range name {
+		if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '-') {
+			return false
+		}
+	}
+	return true
+}
+
+func validDataName(name string) bool {
+	return validName(name) && !strings.HasPrefix(name, "hx-") && !strings.HasPrefix(name, "sse-")
+}
+
+func (b *Builder) Data(data Data) {
+	if len(data) > 0 {
+		for _, name := range slices.Sorted(maps.Keys(data)) {
+			if !validDataName(name) {
+				b.err = ErrDataName
+				return
+			}
+			b.Value("data-"+name, data[name])
+		}
+	}
+}
+
+func (b *Builder) Open(tag string, ext m.Attributes) (Text, error) {
+	if b.err != nil {
+		return "", b.err
+	}
+	if ext != nil {
+		// Isolate extension calls so plain elements keep a stack-local builder.
+		extra := extensionWriter{b: Builder{seen: b.seen}}
+		if err := ext.WriteAttributes(&extra); err != nil {
+			return "", err
+		}
+		if extra.b.err != nil {
+			return "", extra.b.err
+		}
+		b.buf.WriteString(extra.b.buf.String())
+	}
+	if b.buf.Len() == 0 {
+		return Text(tag), nil
+	}
+	return Text(strings.TrimSuffix(tag, ">") + b.buf.String() + ">"), nil
+}

@@ -17,7 +17,7 @@ var groups = []group{
 	{"Link", "Rel Href:url As Type Media CrossOrigin"},
 	{"Meta", "Charset Name Content"},
 	{"Script", "Src:url Type Async:bool Defer:bool CrossOrigin Integrity"},
-	{"Img", "Src:url Alt:always Width:*uint Height:*uint Loading Decoding CrossOrigin"},
+	{"Img", "Src:imageurl Alt:always Width:*uint Height:*uint Loading Decoding CrossOrigin"},
 	{"Form", "Method:FormMethod Action:url Name Enctype Autocomplete NoValidate:bool Target"},
 	{"Button", "Type:ButtonType Name Value Disabled:bool Form FormAction:url FormMethod:FormMethod FormNoValidate:bool"},
 	{"Input", "Type:InputType Name Value Placeholder Autocapitalize Autocomplete InputMode Pattern Required:bool MinLength:*uint MaxLength:*uint Min Max Step Checked:bool Disabled:bool ReadOnly:bool Multiple:bool Accept List Form Size:*uint Src:url Alt"},
@@ -52,8 +52,8 @@ var svgGroups = []group{
 	{"Circle", "CX CY R"},
 	{"Line", "X1 Y1 X2 Y2"},
 	{"Rect", "X Y Width Height RX RY"},
-	{"SVGText", "X Y FontSize FontFamily FontWeight TextAnchor DominantBaseline"},
-	{"Image", "Href:url X Y Width Height PreserveAspectRatio"},
+	{"Text", "X Y FontSize FontFamily FontWeight TextAnchor DominantBaseline"},
+	{"Image", "Href:imageurl X Y Width Height PreserveAspectRatio"},
 }
 
 var svgAttrs = map[string]string{
