@@ -21,6 +21,28 @@ func (f ComponentFunc) Render(ctx context.Context, w io.Writer) error {
 	return f(ctx, w)
 }
 
+// WithContext builds the view for each render, e.g. using request-local translations.
+func WithContext(build func(context.Context) Component) Component {
+	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		return build(ctx).Render(ctx, w)
+	})
+}
+
+// Fragment renders siblings in order without an enclosing HTML element.
+func Fragment(children ...Component) Component {
+	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		for _, child := range children {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			if err := child.Render(ctx, w); err != nil {
+				return err
+			}
+		}
+		return ctx.Err()
+	})
+}
+
 // If renders child only when show is true. Go evaluates child either way;
 // use an ordinary if statement when construction itself must be conditional.
 func If(show bool, child Component) Component {
@@ -40,16 +62,37 @@ func For[T any](items []T, build func(T) Component) Component {
 func Each[T any](items iter.Seq[T], build func(T) Component) Component {
 	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		for item := range items {
-			if err := ctx.Err(); err != nil {
-				return err
-			}
-			if err := build(item).Render(ctx, w); err != nil {
-				return err
-			}
-			if err := ctx.Err(); err != nil {
+			if err := renderItem(ctx, w, item, build); err != nil {
 				return err
 			}
 		}
 		return ctx.Err()
 	})
+}
+
+// EachErr stops on the first source or rendering error. A value paired
+// with a non-nil error is not rendered.
+func EachErr[T any](items iter.Seq2[T, error], build func(T) Component) Component {
+	return ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		for item, err := range items {
+			if err != nil {
+				return err
+			}
+			if err := renderItem(ctx, w, item, build); err != nil {
+				return err
+			}
+		}
+		return ctx.Err()
+	})
+}
+
+func renderItem[T any](ctx context.Context, w io.Writer, item T, build func(T) Component) error {
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := build(item).Render(ctx, w); err != nil {
+		return err
+	}
+	// Stop the producer before it fetches another item.
+	return ctx.Err()
 }

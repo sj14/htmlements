@@ -135,6 +135,18 @@ gerendert. Bei leerer und gefüllter Liste stimmten die geparsten HTML-Bäume
 nach Sortierung der Attribute und Entfernung reiner Leerraumknoten überein.
 Leerzeichen zwischen Inline-Elementen beim Browservergleich ausdrücklich prüfen.
 
+## Stand v0.3
+
+`WithContext` löst Übersetzungen beim Rendern auf, `Fragment` gruppiert
+Geschwister ohne Wrapper. Beide wurden zusammen mit `Classes` im Overlay
+der Freundeseite geprüft. `ClassIf` deckt bedingte Tailwind-Klassen ab.
+`Render` streamt mit HTTP-Status und Request-Context, `EachErr` reicht
+Quellfehler aus Iteratoren weiter. `Style` erlaubt geprüfte Farbwerte,
+Animationszeiten und numerische CSS-Variablen für Kamera, Spieluhr und Text.
+
+Als Nächstes (v0.4) die SVG-Trefferflächen und deren HTMX-Interaktion am
+Dartboard prüfen. Danach die erste Seite auf dem Migrationsbranch portieren.
+
 ### Empfohlene Migration (Schätzung in Personentagen ab v0.2)
 
 | Schritt | Aufwand |
@@ -187,7 +199,7 @@ Nach dem Prototyp anhand der Messungen und offenen API-Fragen aktualisieren.
 | v0.1 | Prototyp, Beispiele, erste Messungen | 3–5 |
 | v0.2 | Generator, typisierte Attribute, breite HTML-Abdeckung | 8–15 |
 | v0.3 | Escaping, Context, Iteratoren und HTTP-Integration ausgebaut | 15–25 |
-| v0.4 | Benchmarks, Optimierung, Fuzzing, API-Überarbeitung | 22–35 |
+| v0.4 | SVG und interaktives Dartboard, Benchmarks und Fuzzing | 22–35 |
 | v1.0 | Stabile API, Dokumentation, Sicherheitsprüfung, CI und Releases | 28–52 |
 
 Außerhalb von v1.0 liegen eigene CSS- und JavaScript-Sprachen, clientseitige

@@ -35,7 +35,8 @@ escaped. Links accept relative references and HTTP(S) URLs. Rendering may
 return an error after earlier elements have been written.
 
 `htmlements.For` takes a slice and `htmlements.Each` takes an `iter.Seq`.
-Both build one child at a time. See [the example](examples/main.go) for a
+`htmlements.EachErr` accepts `iter.Seq2[T, error]` and stops on a source error.
+All three build one child at a time. See [the example](examples/main.go) for a
 form and 10,000 streamed profiles.
 
 ```sh
@@ -48,6 +49,41 @@ The [friends view](examples/friends/friends.go) adapts the friends page from
 presence badges and htmx polling. Run `go run ./examples/friends` to inspect
 the HTML. The example uses fixture data and English labels; the application
 layout, Tailwind build, htmx runtime and server routes belong to darts-o-mat.
+
+## Request-scoped views and partial updates
+
+Use `m` for `github.com/sj14/htmlements`. `WithContext` runs at render time.
+`Fragment` renders siblings without a wrapper, including out-of-band updates.
+
+```go
+func score(label func(context.Context) string, points int, active bool) m.Component {
+    return m.WithContext(func(ctx context.Context) m.Component {
+        return m.Fragment(
+            h.H2{}.Text(label(ctx)),
+            h.Span{
+                ID:    "score",
+                Class: h.Classes("font-number", h.ClassIf(active, "animate-glow")),
+                HX:    h.HX{SwapOOB: "outerHTML"},
+            }.Text(strconv.Itoa(points)),
+        )
+    })
+}
+```
+
+In an HTTP handler, `m.Render(w, r, http.StatusOK, view)` sends the HTML
+content type and status, then streams with `r.Context()`. Log errors after
+the response starts; use a buffer first if the status depends on success.
+
+`Style` supports hex colors, animation timings (`s`, `ms`) and numeric CSS
+variables (unitless, `px`, `rem`, `em`, `%`, `s`, `ms`). Unsupported values
+return `h.ErrInvalidStyle` before the affected element is written.
+
+```go
+h.Span{
+    Class: "text-fit",
+    Style: &h.Style{Vars: map[string]string{"--fit-len": "3", "--fit-max": "14rem"}},
+}.Text("180")
+```
 
 ## Element coverage
 
@@ -70,7 +106,7 @@ h.Div{
 `hx-` and `sse-` are reserved. Keep htmx expressions, script sources and
 other executable configuration under application control. URL checks restrict
 schemes, not origins. `Script` renders an external script with a closing tag;
-inline scripts, event handlers, styles and SVG are outside this catalog.
+inline scripts, event handlers, arbitrary CSS and SVG are outside this catalog.
 
 For library contributors: edit `internal/gen/spec.go`, run `go generate ./html`
 and commit `html/elements_gen.go` with the change. CI checks the generated file.

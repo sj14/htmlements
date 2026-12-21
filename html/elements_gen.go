@@ -59,6 +59,7 @@ type HTML struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -80,6 +81,7 @@ func (a *HTML) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<html>")
 }
@@ -104,6 +106,7 @@ type Head struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -125,6 +128,7 @@ func (a *Head) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<head>")
 }
@@ -149,6 +153,7 @@ type Body struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -170,6 +175,7 @@ func (a *Body) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<body>")
 }
@@ -194,6 +200,7 @@ type Header struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -215,6 +222,7 @@ func (a *Header) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<header>")
 }
@@ -239,6 +247,7 @@ type Footer struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -260,6 +269,7 @@ func (a *Footer) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<footer>")
 }
@@ -284,6 +294,7 @@ type Main struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -305,6 +316,7 @@ func (a *Main) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<main>")
 }
@@ -329,6 +341,7 @@ type Nav struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -350,6 +363,7 @@ func (a *Nav) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<nav>")
 }
@@ -374,6 +388,7 @@ type Section struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -395,6 +410,7 @@ func (a *Section) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<section>")
 }
@@ -419,6 +435,7 @@ type Article struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -440,6 +457,7 @@ func (a *Article) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<article>")
 }
@@ -464,6 +482,7 @@ type Aside struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -485,6 +504,7 @@ func (a *Aside) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<aside>")
 }
@@ -509,6 +529,7 @@ type Address struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -530,6 +551,7 @@ func (a *Address) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<address>")
 }
@@ -554,6 +576,7 @@ type H1 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -575,6 +598,7 @@ func (a *H1) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h1>")
 }
@@ -599,6 +623,7 @@ type H2 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -620,6 +645,7 @@ func (a *H2) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h2>")
 }
@@ -644,6 +670,7 @@ type H3 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -665,6 +692,7 @@ func (a *H3) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h3>")
 }
@@ -689,6 +717,7 @@ type H4 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -710,6 +739,7 @@ func (a *H4) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h4>")
 }
@@ -734,6 +764,7 @@ type H5 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -755,6 +786,7 @@ func (a *H5) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h5>")
 }
@@ -779,6 +811,7 @@ type H6 struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -800,6 +833,7 @@ func (a *H6) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<h6>")
 }
@@ -824,6 +858,7 @@ type Div struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -845,6 +880,7 @@ func (a *Div) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<div>")
 }
@@ -869,6 +905,7 @@ type P struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -890,6 +927,7 @@ func (a *P) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<p>")
 }
@@ -914,6 +952,7 @@ type Span struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -935,6 +974,7 @@ func (a *Span) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<span>")
 }
@@ -959,6 +999,7 @@ type Strong struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -980,6 +1021,7 @@ func (a *Strong) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<strong>")
 }
@@ -1004,6 +1046,7 @@ type Em struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1025,6 +1068,7 @@ func (a *Em) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<em>")
 }
@@ -1049,6 +1093,7 @@ type B struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1070,6 +1115,7 @@ func (a *B) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<b>")
 }
@@ -1094,6 +1140,7 @@ type I struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1115,6 +1162,7 @@ func (a *I) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<i>")
 }
@@ -1139,6 +1187,7 @@ type U struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1160,6 +1209,7 @@ func (a *U) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<u>")
 }
@@ -1184,6 +1234,7 @@ type S struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1205,6 +1256,7 @@ func (a *S) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<s>")
 }
@@ -1229,6 +1281,7 @@ type Small struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1250,6 +1303,7 @@ func (a *Small) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<small>")
 }
@@ -1274,6 +1328,7 @@ type Sub struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1295,6 +1350,7 @@ func (a *Sub) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<sub>")
 }
@@ -1319,6 +1375,7 @@ type Sup struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1340,6 +1397,7 @@ func (a *Sup) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<sup>")
 }
@@ -1364,6 +1422,7 @@ type Mark struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1385,6 +1444,7 @@ func (a *Mark) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<mark>")
 }
@@ -1409,6 +1469,7 @@ type Code struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1430,6 +1491,7 @@ func (a *Code) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<code>")
 }
@@ -1454,6 +1516,7 @@ type Pre struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1475,6 +1538,7 @@ func (a *Pre) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<pre>")
 }
@@ -1499,6 +1563,7 @@ type Kbd struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1520,6 +1585,7 @@ func (a *Kbd) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<kbd>")
 }
@@ -1544,6 +1610,7 @@ type Samp struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1565,6 +1632,7 @@ func (a *Samp) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<samp>")
 }
@@ -1589,6 +1657,7 @@ type Var struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1610,6 +1679,7 @@ func (a *Var) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<var>")
 }
@@ -1634,6 +1704,7 @@ type Abbr struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1655,6 +1726,7 @@ func (a *Abbr) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<abbr>")
 }
@@ -1679,6 +1751,7 @@ type Cite struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1700,6 +1773,7 @@ func (a *Cite) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<cite>")
 }
@@ -1724,6 +1798,7 @@ type Bdi struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1745,6 +1820,7 @@ func (a *Bdi) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<bdi>")
 }
@@ -1769,6 +1845,7 @@ type Bdo struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1790,6 +1867,7 @@ func (a *Bdo) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<bdo>")
 }
@@ -1814,6 +1892,7 @@ type Ruby struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1835,6 +1914,7 @@ func (a *Ruby) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<ruby>")
 }
@@ -1859,6 +1939,7 @@ type Rt struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1880,6 +1961,7 @@ func (a *Rt) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<rt>")
 }
@@ -1904,6 +1986,7 @@ type Rp struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1925,6 +2008,7 @@ func (a *Rp) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<rp>")
 }
@@ -1949,6 +2033,7 @@ type Wbr struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -1970,6 +2055,7 @@ func (a *Wbr) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<wbr>")
 }
@@ -1990,6 +2076,7 @@ type Br struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2011,6 +2098,7 @@ func (a *Br) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<br>")
 }
@@ -2031,6 +2119,7 @@ type Hr struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2052,6 +2141,7 @@ func (a *Hr) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<hr>")
 }
@@ -2072,6 +2162,7 @@ type Ul struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2093,6 +2184,7 @@ func (a *Ul) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<ul>")
 }
@@ -2117,6 +2209,7 @@ type Dl struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2138,6 +2231,7 @@ func (a *Dl) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<dl>")
 }
@@ -2162,6 +2256,7 @@ type Dt struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2183,6 +2278,7 @@ func (a *Dt) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<dt>")
 }
@@ -2207,6 +2303,7 @@ type Dd struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2228,6 +2325,7 @@ func (a *Dd) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<dd>")
 }
@@ -2252,6 +2350,7 @@ type Figure struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2273,6 +2372,7 @@ func (a *Figure) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<figure>")
 }
@@ -2297,6 +2397,7 @@ type Figcaption struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2318,6 +2419,7 @@ func (a *Figcaption) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<figcaption>")
 }
@@ -2342,6 +2444,7 @@ type Summary struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2363,6 +2466,7 @@ func (a *Summary) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<summary>")
 }
@@ -2387,6 +2491,7 @@ type Legend struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2408,6 +2513,7 @@ func (a *Legend) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<legend>")
 }
@@ -2432,6 +2538,7 @@ type Picture struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2453,6 +2560,7 @@ func (a *Picture) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<picture>")
 }
@@ -2477,6 +2585,7 @@ type Datalist struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2498,6 +2607,7 @@ func (a *Datalist) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<datalist>")
 }
@@ -2522,6 +2632,7 @@ type Noscript struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2543,6 +2654,7 @@ func (a *Noscript) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<noscript>")
 }
@@ -2567,6 +2679,7 @@ type Li struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Value                                                     *int
@@ -2591,6 +2704,7 @@ func (a *Li) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<li>")
 }
@@ -2615,6 +2729,7 @@ type Title struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -2636,6 +2751,7 @@ func (a *Title) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<title>")
 }
@@ -2660,6 +2776,7 @@ type Details struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Open                                                      bool
@@ -2684,6 +2801,7 @@ func (a *Details) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<details>")
 }
@@ -2708,6 +2826,7 @@ type Ol struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Start                                                     *int
@@ -2738,6 +2857,7 @@ func (a *Ol) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<ol>")
 }
@@ -2762,6 +2882,7 @@ type Blockquote struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Cite                                                      string
@@ -2786,6 +2907,7 @@ func (a *Blockquote) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<blockquote>")
 }
@@ -2810,6 +2932,7 @@ type Q struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Cite                                                      string
@@ -2834,6 +2957,7 @@ func (a *Q) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<q>")
 }
@@ -2858,6 +2982,7 @@ type Time struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	DateTime                                                  string
@@ -2882,6 +3007,7 @@ func (a *Time) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<time>")
 }
@@ -2906,6 +3032,7 @@ type A struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Href                                                      string
@@ -2945,6 +3072,7 @@ func (a *A) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<a>")
 }
@@ -2969,6 +3097,7 @@ type Area struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Href                                                      string
@@ -3008,6 +3137,7 @@ func (a *Area) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<area>")
 }
@@ -3028,6 +3158,7 @@ type Link struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Rel                                                       string
@@ -3067,6 +3198,7 @@ func (a *Link) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<link>")
 }
@@ -3087,6 +3219,7 @@ type Meta struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Charset                                                   string
@@ -3117,6 +3250,7 @@ func (a *Meta) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<meta>")
 }
@@ -3137,6 +3271,7 @@ type Script struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Src                                                       string
@@ -3176,6 +3311,7 @@ func (a *Script) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<script>")
 }
@@ -3196,6 +3332,7 @@ type Img struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Src                                                       string
@@ -3238,6 +3375,7 @@ func (a *Img) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<img>")
 }
@@ -3258,6 +3396,7 @@ type Form struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Method                                                    FormMethod
@@ -3300,6 +3439,7 @@ func (a *Form) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<form>")
 }
@@ -3324,6 +3464,7 @@ type Button struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Type                                                      ButtonType
@@ -3369,6 +3510,7 @@ func (a *Button) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<button>")
 }
@@ -3393,6 +3535,7 @@ type Input struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Type                                                      InputType
@@ -3486,6 +3629,7 @@ func (a *Input) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<input>")
 }
@@ -3506,6 +3650,7 @@ type Select struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Name                                                      string
@@ -3548,6 +3693,7 @@ func (a *Select) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<select>")
 }
@@ -3572,6 +3718,7 @@ type Optgroup struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Label                                                     string
@@ -3599,6 +3746,7 @@ func (a *Optgroup) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<optgroup>")
 }
@@ -3623,6 +3771,7 @@ type Option struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Value                                                     *string
@@ -3656,6 +3805,7 @@ func (a *Option) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<option>")
 }
@@ -3680,6 +3830,7 @@ type Textarea struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Name                                                      string
@@ -3734,6 +3885,7 @@ func (a *Textarea) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<textarea>")
 }
@@ -3758,6 +3910,7 @@ type Output struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	For                                                       string
@@ -3788,6 +3941,7 @@ func (a *Output) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<output>")
 }
@@ -3812,6 +3966,7 @@ type Label struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	For                                                       string
@@ -3839,6 +3994,7 @@ func (a *Label) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<label>")
 }
@@ -3863,6 +4019,7 @@ type Fieldset struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Name                                                      string
@@ -3893,6 +4050,7 @@ func (a *Fieldset) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<fieldset>")
 }
@@ -3917,6 +4075,7 @@ type Table struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -3938,6 +4097,7 @@ func (a *Table) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<table>")
 }
@@ -3962,6 +4122,7 @@ type Thead struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -3983,6 +4144,7 @@ func (a *Thead) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<thead>")
 }
@@ -4007,6 +4169,7 @@ type Tbody struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -4028,6 +4191,7 @@ func (a *Tbody) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<tbody>")
 }
@@ -4052,6 +4216,7 @@ type Tfoot struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -4073,6 +4238,7 @@ func (a *Tfoot) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<tfoot>")
 }
@@ -4097,6 +4263,7 @@ type Tr struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -4118,6 +4285,7 @@ func (a *Tr) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<tr>")
 }
@@ -4142,6 +4310,7 @@ type Caption struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 }
@@ -4163,6 +4332,7 @@ func (a *Caption) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<caption>")
 }
@@ -4187,6 +4357,7 @@ type Td struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	ColSpan                                                   *uint
@@ -4217,6 +4388,7 @@ func (a *Td) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<td>")
 }
@@ -4241,6 +4413,7 @@ type Th struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	ColSpan                                                   *uint
@@ -4277,6 +4450,7 @@ func (a *Th) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<th>")
 }
@@ -4301,6 +4475,7 @@ type Col struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Span                                                      *uint
@@ -4325,6 +4500,7 @@ func (a *Col) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<col>")
 }
@@ -4345,6 +4521,7 @@ type Colgroup struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Span                                                      *uint
@@ -4369,6 +4546,7 @@ func (a *Colgroup) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<colgroup>")
 }
@@ -4393,6 +4571,7 @@ type Progress struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Value                                                     string
@@ -4420,6 +4599,7 @@ func (a *Progress) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<progress>")
 }
@@ -4444,6 +4624,7 @@ type Canvas struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Width                                                     *uint
@@ -4471,6 +4652,7 @@ func (a *Canvas) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<canvas>")
 }
@@ -4495,6 +4677,7 @@ type Video struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Src                                                       string
@@ -4540,6 +4723,7 @@ func (a *Video) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<video>")
 }
@@ -4564,6 +4748,7 @@ type Audio struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Src                                                       string
@@ -4600,6 +4785,7 @@ func (a *Audio) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<audio>")
 }
@@ -4624,6 +4810,7 @@ type Source struct {
 	TabIndex                                                  *int
 	Spellcheck                                                *bool
 	Data                                                      Data
+	Style                                                     *Style
 	HX                                                        HX
 	SSE                                                       SSE
 	Src                                                       string
@@ -4654,6 +4841,7 @@ func (a *Source) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<source>")
 }

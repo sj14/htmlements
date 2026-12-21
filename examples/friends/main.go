@@ -28,10 +28,7 @@ const (
 
 func panel(title, extra string, body Component) Component {
 	class := "rounded-3xl border border-white/10 bg-pub-900 p-5 shadow-xl shadow-black/30"
-	if extra != "" {
-		class += " " + extra
-	}
-	return h.Section{Class: class}.With(
+	return h.Section{Class: h.Classes(class, extra)}.With(
 		h.H2{Class: "mb-3 font-display text-2xl font-extrabold uppercase"}.Text(title),
 		body,
 	)

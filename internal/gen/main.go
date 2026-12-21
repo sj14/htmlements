@@ -86,6 +86,7 @@ type {{.Name}} struct {
 	TabIndex *int
 	Spellcheck *bool
 	Data Data
+	Style *Style
 	HX HX
 	SSE SSE
 	{{range .Fields}}{{.Name}} {{.Type}}
@@ -116,6 +117,7 @@ func (a *{{.Name}}) opening() (text, error) {
 	b.flag("autofocus", a.Autofocus)
 	optional(&b, "tabindex", a.TabIndex)
 	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
 	b.extensions(a.Data, &a.HX, &a.SSE)
 	return b.open("<{{.Tag}}>")
 }
