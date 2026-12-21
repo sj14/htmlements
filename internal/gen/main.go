@@ -27,10 +27,14 @@ func fields(spec string) []field {
 	for _, entry := range strings.Fields(spec) {
 		name, kind, _ := strings.Cut(entry, ":")
 		typ := kind
-		if kind == "" || kind == "url" || kind == "always" {
+		if kind == "" || kind == "url" || kind == "always" || kind == "paint" {
 			typ = "string"
 		}
-		result = append(result, field{name, typ, strings.ToLower(name), kind})
+		attr := svgAttrs[name]
+		if attr == "" {
+			attr = strings.ToLower(name)
+		}
+		result = append(result, field{name, typ, attr, kind})
 	}
 	return result
 }
@@ -59,9 +63,16 @@ import (
 		out.WriteString(")\n")
 	}
 	t := template.Must(template.New("element").Parse(source))
+	for _, g := range svgGroups {
+		g.Fields += presentation
+		groups = append(groups, g)
+	}
 	for _, g := range groups {
 		for _, name := range strings.Fields(g.Names) {
 			tag := strings.ToLower(name)
+			if name == "SVGText" {
+				tag = "text"
+			}
 			e := element{name, tag, slices.Contains(strings.Fields(voidTags), tag), fields(g.Fields)}
 			if err := t.Execute(&out, e); err != nil {
 				log.Fatal(err)
@@ -100,6 +111,7 @@ func (a *{{.Name}}) opening() (text, error) {
 	{{range .Fields}}
 	{{if eq .Kind "bool"}}b.flag("{{.Attr}}", a.{{.Name}})
 	{{else if eq .Kind "url"}}b.url("{{.Attr}}", a.{{.Name}})
+	{{else if eq .Kind "paint"}}b.paint("{{.Attr}}", a.{{.Name}})
 	{{else if or (eq .Kind "*uint") (eq .Kind "*int") (eq .Kind "*string")}}optional(&b, "{{.Attr}}", a.{{.Name}})
 	{{else if eq .Kind "always"}}b.value("{{.Attr}}", a.{{.Name}})
 	{{else if eq .Kind ""}}b.add("{{.Attr}}", a.{{.Name}})

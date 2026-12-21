@@ -41,6 +41,31 @@ var groups = []group{
 
 const voidTags = "area br col hr img input link meta source wbr"
 
+// SVG attribute names are case-sensitive. Shared presentation attributes
+// live here so the HTML and SVG generators use the same escaping rules.
+const presentation = " Fill:paint Stroke:paint StrokeWidth StrokeLinecap StrokeLinejoin StrokeDasharray StrokeOpacity FillOpacity FillRule Opacity PointerEvents Transform"
+
+var svgGroups = []group{
+	{"SVG", "Xmlns ViewBox Width Height PreserveAspectRatio"},
+	{"G", ""},
+	{"Path", "D"},
+	{"Circle", "CX CY R"},
+	{"Line", "X1 Y1 X2 Y2"},
+	{"Rect", "X Y Width Height RX RY"},
+	{"SVGText", "X Y FontSize FontFamily FontWeight TextAnchor DominantBaseline"},
+	{"Image", "Href:url X Y Width Height PreserveAspectRatio"},
+}
+
+var svgAttrs = map[string]string{
+	"ViewBox": "viewBox", "PreserveAspectRatio": "preserveAspectRatio",
+	"StrokeWidth": "stroke-width", "StrokeLinecap": "stroke-linecap",
+	"StrokeLinejoin": "stroke-linejoin", "StrokeDasharray": "stroke-dasharray",
+	"StrokeOpacity": "stroke-opacity", "FillOpacity": "fill-opacity",
+	"FillRule": "fill-rule", "PointerEvents": "pointer-events",
+	"FontSize": "font-size", "FontFamily": "font-family", "FontWeight": "font-weight",
+	"TextAnchor": "text-anchor", "DominantBaseline": "dominant-baseline",
+}
+
 var enums = []struct{ Type, Prefix, Values string }{
 	{"FormMethod", "Method", "Get Post Dialog"},
 	{"ButtonType", "Button", "Submit Button Reset"},

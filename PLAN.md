@@ -144,8 +144,18 @@ der Freundeseite geprüft. `ClassIf` deckt bedingte Tailwind-Klassen ab.
 Quellfehler aus Iteratoren weiter. `Style` erlaubt geprüfte Farbwerte,
 Animationszeiten und numerische CSS-Variablen für Kamera, Spieluhr und Text.
 
-Als Nächstes (v0.4) die SVG-Trefferflächen und deren HTMX-Interaktion am
-Dartboard prüfen. Danach die erste Seite auf dem Migrationsbranch portieren.
+## Stand v0.4
+
+Acht SVG-Structs und `Image.PNG` unterstützen das interaktive Beispiel in
+`examples/board`. In Chromium mit den HTMX- und SSE-Skripten von darts-o-mat
+geprüft: Triple 20, Bullseye, Austausch des Boards, Live-Score 60 → 110,
+beide Treffer in der PNG-Heatmap und Reset. Für nachfolgende Klicks das
+Ende der HTMX-Settling-Phase abwarten. Die Heatmap zeigt Feldpositionen.
+
+Als Nächstes die Freundeseite samt gemeinsamer Nutzung von `friendItem`
+portieren. Vor der Migration von Einstellungen und Kamera-UI native
+Formularbestätigungen, automatische Übermittlung und Klickkoordinaten als
+externe Event-Listener mit `data-*` testen. `hx-confirm` greift nur bei HTMX.
 
 ### Empfohlene Migration (Schätzung in Personentagen ab v0.2)
 

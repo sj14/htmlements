@@ -4853,3 +4853,763 @@ func (a Source) Render(ctx context.Context, w io.Writer) error {
 	}
 	return open.Render(ctx, w)
 }
+
+// SVG represents the <svg> element.
+type SVG struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	Xmlns                                                     string
+	ViewBox                                                   string
+	Width                                                     string
+	Height                                                    string
+	PreserveAspectRatio                                       string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *SVG) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("xmlns", a.Xmlns)
+
+	b.add("viewBox", a.ViewBox)
+
+	b.add("width", a.Width)
+
+	b.add("height", a.Height)
+
+	b.add("preserveAspectRatio", a.PreserveAspectRatio)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<svg>")
+}
+
+func (a SVG) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</svg>", children}
+}
+
+func (a SVG) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// G represents the <g> element.
+type G struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *G) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<g>")
+}
+
+func (a G) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</g>", children}
+}
+
+func (a G) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// Path represents the <path> element.
+type Path struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	D                                                         string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *Path) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("d", a.D)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<path>")
+}
+
+func (a Path) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</path>", children}
+}
+
+func (a Path) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// Circle represents the <circle> element.
+type Circle struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	CX                                                        string
+	CY                                                        string
+	R                                                         string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *Circle) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("cx", a.CX)
+
+	b.add("cy", a.CY)
+
+	b.add("r", a.R)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<circle>")
+}
+
+func (a Circle) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</circle>", children}
+}
+
+func (a Circle) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// Line represents the <line> element.
+type Line struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	X1                                                        string
+	Y1                                                        string
+	X2                                                        string
+	Y2                                                        string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *Line) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("x1", a.X1)
+
+	b.add("y1", a.Y1)
+
+	b.add("x2", a.X2)
+
+	b.add("y2", a.Y2)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<line>")
+}
+
+func (a Line) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</line>", children}
+}
+
+func (a Line) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// Rect represents the <rect> element.
+type Rect struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	X                                                         string
+	Y                                                         string
+	Width                                                     string
+	Height                                                    string
+	RX                                                        string
+	RY                                                        string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *Rect) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("x", a.X)
+
+	b.add("y", a.Y)
+
+	b.add("width", a.Width)
+
+	b.add("height", a.Height)
+
+	b.add("rx", a.RX)
+
+	b.add("ry", a.RY)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<rect>")
+}
+
+func (a Rect) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</rect>", children}
+}
+
+func (a Rect) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// SVGText represents the <text> element.
+type SVGText struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	X                                                         string
+	Y                                                         string
+	FontSize                                                  string
+	FontFamily                                                string
+	FontWeight                                                string
+	TextAnchor                                                string
+	DominantBaseline                                          string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *SVGText) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.add("x", a.X)
+
+	b.add("y", a.Y)
+
+	b.add("font-size", a.FontSize)
+
+	b.add("font-family", a.FontFamily)
+
+	b.add("font-weight", a.FontWeight)
+
+	b.add("text-anchor", a.TextAnchor)
+
+	b.add("dominant-baseline", a.DominantBaseline)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<text>")
+}
+
+func (a SVGText) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</text>", children}
+}
+
+func (a SVGText) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}
+
+// Image represents the <image> element.
+type Image struct {
+	ID, Class, Title, Lang, Role                              string
+	AriaLabel, AriaLive, AriaHidden, AriaCurrent, AriaPressed string
+	Hidden, Autofocus                                         bool
+	TabIndex                                                  *int
+	Spellcheck                                                *bool
+	Data                                                      Data
+	Style                                                     *Style
+	HX                                                        HX
+	SSE                                                       SSE
+	Href                                                      string
+	X                                                         string
+	Y                                                         string
+	Width                                                     string
+	Height                                                    string
+	PreserveAspectRatio                                       string
+	Fill                                                      string
+	Stroke                                                    string
+	StrokeWidth                                               string
+	StrokeLinecap                                             string
+	StrokeLinejoin                                            string
+	StrokeDasharray                                           string
+	StrokeOpacity                                             string
+	FillOpacity                                               string
+	FillRule                                                  string
+	Opacity                                                   string
+	PointerEvents                                             string
+	Transform                                                 string
+}
+
+func (a *Image) opening() (text, error) {
+	var b attributes
+	b.add("id", a.ID)
+	b.add("class", a.Class)
+
+	b.url("href", a.Href)
+
+	b.add("x", a.X)
+
+	b.add("y", a.Y)
+
+	b.add("width", a.Width)
+
+	b.add("height", a.Height)
+
+	b.add("preserveAspectRatio", a.PreserveAspectRatio)
+
+	b.paint("fill", a.Fill)
+
+	b.paint("stroke", a.Stroke)
+
+	b.add("stroke-width", a.StrokeWidth)
+
+	b.add("stroke-linecap", a.StrokeLinecap)
+
+	b.add("stroke-linejoin", a.StrokeLinejoin)
+
+	b.add("stroke-dasharray", a.StrokeDasharray)
+
+	b.add("stroke-opacity", a.StrokeOpacity)
+
+	b.add("fill-opacity", a.FillOpacity)
+
+	b.add("fill-rule", a.FillRule)
+
+	b.add("opacity", a.Opacity)
+
+	b.add("pointer-events", a.PointerEvents)
+
+	b.add("transform", a.Transform)
+
+	b.add("title", a.Title)
+	b.add("lang", a.Lang)
+	b.add("role", a.Role)
+	b.add("aria-label", a.AriaLabel)
+	b.add("aria-live", a.AriaLive)
+	b.add("aria-hidden", a.AriaHidden)
+	b.add("aria-current", a.AriaCurrent)
+	b.add("aria-pressed", a.AriaPressed)
+	b.flag("hidden", a.Hidden)
+	b.flag("autofocus", a.Autofocus)
+	optional(&b, "tabindex", a.TabIndex)
+	optional(&b, "spellcheck", a.Spellcheck)
+	b.style(a.Style)
+	b.extensions(a.Data, &a.HX, &a.SSE)
+	return b.open("<image>")
+}
+
+func (a Image) With(children ...htmlements.Component) htmlements.Component {
+	open, err := a.opening()
+	if err != nil {
+		return renderError{err}
+	}
+	return element{open, "</image>", children}
+}
+
+func (a Image) Text(value string) htmlements.Component {
+	return a.With(Text(value))
+}

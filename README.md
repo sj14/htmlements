@@ -106,7 +106,41 @@ h.Div{
 `hx-` and `sse-` are reserved. Keep htmx expressions, script sources and
 other executable configuration under application control. URL checks restrict
 schemes, not origins. `Script` renders an external script with a closing tag;
-inline scripts, event handlers, arbitrary CSS and SVG are outside this catalog.
+inline scripts, inline event handlers and arbitrary CSS are outside this catalog.
+
+## Inline SVG and the live board
+
+The generator also provides `SVG`, `G`, `Path`, `Circle`, `Line`, `Rect`,
+`SVGText` and `Image` for inline SVG. Use `.With()` for an empty shape.
+`Fill` and `Stroke` accept hex colors and alphabetic paint keywords, not
+`url()` references. `h.Image{...}.PNG(img)` encodes an `image.Image` rather
+than accepting arbitrary data URLs.
+
+```go
+h.SVG{ViewBox: "0 0 456 456", HX: h.HX{Target: "#board", Swap: "outerHTML"}}.With(
+    h.Circle{
+        CX: "228", CY: "228", R: "7", Fill: "#d0313a",
+        HX: h.HX{Post: "/throw", Vals: `{"number":"25","segment":"double"}`},
+    }.With(),
+)
+```
+
+The [board example](examples/board/board.go) needs `htmx.min.js` and
+`htmx-ext-sse.min.js` in a local directory. With darts-o-mat checked out
+alongside this repository, run from the htmlements root:
+
+```sh
+go run ./examples/board -assets ../darts-o-mat/internal/common/static
+```
+
+Open http://127.0.0.1:8080 in two tabs. Hit triple 20 and then the bullseye.
+The submitting tab swaps the board and its cumulative PNG heatmap. Both tabs
+receive scores 60 and 110 over SSE. The heatmap uses representative sector
+positions, not mouse coordinates. Reset uses `hx-confirm` before posting.
+
+Use `HX.Confirm` for HTMX requests, not ordinary form submissions. For native
+forms and camera coordinate calculations, use `Data` hooks and a delegated
+listener in an external script so swapped elements work without inline code.
 
 For library contributors: edit `internal/gen/spec.go`, run `go generate ./html`
 and commit `html/elements_gen.go` with the change. CI checks the generated file.
