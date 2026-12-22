@@ -334,10 +334,9 @@ Das ist ein gemeinsames Ergebnis mehrerer Änderungen, kein Nachweis für `IfFn`
    getrennt, Kamera nach Übersicht, Kalibrierung, Einstellungen, Ereignissen
    und Diagnose. 48 Server-Ausgaben bytegleich, 24 Kamera-Antworten nach
    Normalisierung von Uhrzeit und temporären Pfaden gleich.
-2. **Neu messen.** Mit derselben Bibliotheksversion beide Disziplinen von
-   `BenchmarkTargetGames` (2 und 100 Runden) und `BenchmarkFriends` messen.
-   CPU- und `alloc_space`-Profile aufnehmen, DE/EN-HTML einschließlich
-   Leg-Wechseln, Bearbeitungsrechten, HTMX und Inline-Leerraum vergleichen.
+2. **Neu messen – erledigt.** Beide Disziplinen von `BenchmarkTargetGames`
+   und `BenchmarkFriends` gemessen. 56 DE/EN-Ausgaben bytegleich, darunter
+   drei Legs über zwei Sets, Bearbeitungsrechte, HTMX und Escaping.
 3. **Bibliothek isoliert optimieren.** Einfache Tags, Dart-Link mit `href="#"`
    und HTMX-Attributen sowie ganze Tabellenzeilen messen, Aufbau und Rendering
    getrennt und zusammen. Jeweils einzeln prüfen: Pufferwachstum in `Builder.Value`, `url.Parse`
@@ -351,6 +350,31 @@ Das ist ein gemeinsames Ergebnis mehrerer Änderungen, kein Nachweis für `IfFn`
    `GameView.MayEdit` entscheidet weiter über Berechtigungen. Abschließend
    beide Disziplinen und Verlaufslängen mit templ (`e530ff6`) unter gleichen
    Bedingungen vergleichen: Zeit, Bytes und Allokationen pro Rendern.
+
+#### Profil nach der View-Bereinigung – 22. Dezember 2026
+
+`20b6899` → `c9114dd` in darts-o-mat, jeweils htmlements `07e0181`,
+Go 1.27.4, `GOWORK=off`, 1 CPU, 500 ms, Median aus fünf Messpaaren mit
+wechselnder Reihenfolge. Die absoluten Zeiten schwankten stark; nur innerhalb
+dieser Serie vergleichen. Alle Messwerte stehen im Projektplan in darts-o-mat.
+
+| Rendern | vorher → nachher | B/op | Allokationen/op |
+|---|---:|---:|---:|
+| Around the Clock, 100 Runden | 8,58 → 7,25 ms | 2.513.040 → 1.842.777 | 20.657 → 17.157 |
+| Segmenttraining, 100 Runden | 8,64 → 7,17 ms | 2.510.213 → 1.840.259 | 20.609 → 17.121 |
+| 100 Freunde | 1,44 → 1,43 ms | 424.095 → 420.143 | 4.171 → 3.971 |
+
+Separates 4-s-Profil, Around the Clock, 100 Runden, 600 editierbare Darts:
+
+- CPU kumulativ, überlappend: `gameHistory` 34 %, `Tbody.Render` 56 %,
+  `A.opening` 41 %, `Builder.Value` 32 %, `htmx.Attrs.WriteAttributes` 20 %,
+  `mayEditDart` 3,8 %. Der Zeilenaufbau liegt jetzt vor `Tbody.Render`.
+- `alloc_space` direkt: `strings.Builder.WriteString` 26 %, `dartLink` 19 %
+  (etwa hälftig `h.A` und `htmx.Attrs`), `net/url.parse` 10 %,
+  `Builder.record` 6,6 %. Diese Anteile sind keine Einsparprognose.
+- Nächster Benchmark: editierbarer Dart-Link mit Klasse, Titel, `href="#"`,
+  `hx-get`, `hx-target`, `hx-swap` und Text. Gegenproben ohne HTMX und als
+  nicht editierbarer `span`. Pufferwachstum zuerst untersuchen.
 
 #### IfFn
 
