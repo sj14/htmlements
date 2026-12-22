@@ -325,19 +325,32 @@ Das Overlay reichte Kontext und Texte direkt an Zeilen und Dart-Links weiter,
 baute kurze Dartlisten in einer Schleife und übersprang unnötige Leg-Trenner.
 Das ist ein gemeinsames Ergebnis mehrerer Änderungen, kein Nachweis für `IfFn`.
 
-1. Zunächst die Views in darts-o-mat vereinfachen. Danach mit derselben
-   Bibliotheksversion erneut messen und CPU- sowie `alloc_space`-Profile aufnehmen.
-2. Verbleibende Kosten mit kleinen Benchmarks nachstellen: einfache Tags,
-   Dart-Link mit `href="#"` und HTMX-Attributen, sowie ganze Tabellenzeilen.
-   Aufbau und Rendering getrennt und zusammen messen.
-3. Jeweils einzeln prüfen: Pufferwachstum in `Builder.Value`, `url.Parse`
+### Arbeitsplan für beide Projekte – 22. Dezember 2026
+
+1. **Views vereinfachen – erledigt.** Gemeinsame Historie (`86ecbee`),
+   weniger Kontext-Wrapper und Platzhalter (`c42e497`). Layouts, Checkboxen
+   und freie Dartplätze nehmen Kinder direkt entgegen. Reine Texte verwenden
+   `Text`. Spielansicht nach Board, Historie, Eingabe, Spielern und Statistik
+   getrennt, Kamera nach Übersicht, Kalibrierung, Einstellungen, Ereignissen
+   und Diagnose. 48 Server-Ausgaben bytegleich, 24 Kamera-Antworten nach
+   Normalisierung von Uhrzeit und temporären Pfaden gleich.
+2. **Neu messen.** Mit derselben Bibliotheksversion beide Disziplinen von
+   `BenchmarkTargetGames` (2 und 100 Runden) und `BenchmarkFriends` messen.
+   CPU- und `alloc_space`-Profile aufnehmen, DE/EN-HTML einschließlich
+   Leg-Wechseln, Bearbeitungsrechten, HTMX und Inline-Leerraum vergleichen.
+3. **Bibliothek isoliert optimieren.** Einfache Tags, Dart-Link mit `href="#"`
+   und HTMX-Attributen sowie ganze Tabellenzeilen messen, Aufbau und Rendering
+   getrennt und zusammen. Jeweils einzeln prüfen: Pufferwachstum in `Builder.Value`, `url.Parse`
    für häufige einfache URLs sowie Duplikatprüfung und zweiter Puffer in
    `Builder.Open` bei Extensions. Escaping, URL-Prüfung, Fehlerverhalten und
    Erkennung doppelter Attribute auch über Extension-Grenzen beibehalten.
-4. Nur reproduzierbare Verbesserungen mit gleichwertiger Ausgabe übernehmen.
-   Bibliothekstests einschließlich Sicherheitsfällen und den Anwendungsbenchmark
-   wiederholen. Die quadratische Suche in `mayEditDart` danach separat in
-   darts-o-mat behandeln.
+   [IfFn](#iffn) als Prototyp bewerten. Nur reproduzierbare Verbesserungen
+   mit gleichwertiger Ausgabe übernehmen und die Bibliothekstests wiederholen.
+4. **Dart-Suche in darts-o-mat.** Für `mayEditDart` vorhandenen Log-Index
+   oder einmalige Zuordnung pro Rendern gegen die quadratische Suche messen.
+   `GameView.MayEdit` entscheidet weiter über Berechtigungen. Abschließend
+   beide Disziplinen und Verlaufslängen mit templ (`e530ff6`) unter gleichen
+   Bedingungen vergleichen: Zeit, Bytes und Allokationen pro Rendern.
 
 #### IfFn
 
