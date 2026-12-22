@@ -39,11 +39,20 @@ func (b *Builder) Aria(a *Aria) {
 }
 
 type Builder struct {
-	tag  string
-	svg  bool
-	buf  strings.Builder
-	err  error
-	seen map[string]bool
+	tag    string
+	svg    bool
+	buf    strings.Builder
+	err    error
+	shared *extendedTag
+}
+
+// Only tags with extensions need a buffer shared with an external writer
+// and duplicate checks across native and extension attributes.
+type extendedTag struct {
+	buf      strings.Builder
+	names    [8]string
+	count    int
+	overflow map[string]bool
 }
 
 func NewSVGBuilder(tag string, ext m.Attributes) Builder {
@@ -55,39 +64,63 @@ func NewSVGBuilder(tag string, ext m.Attributes) Builder {
 func NewBuilder(tag string, ext m.Attributes) Builder {
 	b := Builder{tag: tag}
 	if ext != nil {
-		b.seen = make(map[string]bool)
+		b.shared = new(extendedTag)
 	}
 	return b
 }
 
-// Keep attribute-free tags allocation-free. On the first attribute, reserve
-// space for the whole tag including its closing bracket.
-func (b *Builder) start(attributeLen int) {
-	if b.buf.Len() == 0 && b.tag != "" {
-		b.buf.Grow(len(b.tag) + attributeLen)
-		b.buf.WriteString(strings.TrimSuffix(b.tag, ">"))
+func (b *Builder) buffer() *strings.Builder {
+	if b.shared != nil {
+		return &b.shared.buf
 	}
+	return &b.buf
+}
+
+func (b *Builder) start(attributeLen int) *strings.Builder {
+	buf := b.buffer()
+	if buf.Len() == 0 {
+		size := len(b.tag) + attributeLen
+		if b.shared != nil {
+			// Leave room for a typical set of HTMX attributes (URL, target, swap).
+			size += 96
+		}
+		buf.Grow(size)
+		buf.WriteString(strings.TrimSuffix(b.tag, ">"))
+	}
+	return buf
 }
 
 func (b *Builder) record(name string) {
-	if b.seen == nil {
+	tag := b.shared
+	if tag == nil {
 		return
 	}
-	if b.seen[name] {
+	// Most tags fit in the inline list. Bound the scan for larger forms
+	// and data sets by keeping only the additional names in a map.
+	if slices.Contains(tag.names[:tag.count], name) || tag.overflow[name] {
 		b.err = fmt.Errorf("%w: %s", m.ErrDuplicateAttribute, name)
+		return
 	}
-	b.seen[name] = true
+	if tag.count < len(tag.names) {
+		tag.names[tag.count] = name
+		tag.count++
+		return
+	}
+	if tag.overflow == nil {
+		tag.overflow = make(map[string]bool)
+	}
+	tag.overflow[name] = true
 }
 
 func (b *Builder) Value(name, value string) {
 	b.record(name)
 	escaped := html.EscapeString(value)
-	b.start(len(name) + len(escaped) + len(` =""`))
-	b.buf.WriteByte(' ')
-	b.buf.WriteString(name)
-	b.buf.WriteString(`="`)
-	b.buf.WriteString(escaped)
-	b.buf.WriteByte('"')
+	buf := b.start(len(name) + len(escaped) + len(` =""`))
+	buf.WriteByte(' ')
+	buf.WriteString(name)
+	buf.WriteString(`="`)
+	buf.WriteString(escaped)
+	buf.WriteByte('"')
 }
 
 func (b *Builder) Add(name, value string) {
@@ -99,9 +132,9 @@ func (b *Builder) Add(name, value string) {
 func (b *Builder) Flag(name string, enabled bool) {
 	if enabled {
 		b.record(name)
-		b.start(1 + len(name))
-		b.buf.WriteByte(' ')
-		b.buf.WriteString(name)
+		buf := b.start(1 + len(name))
+		buf.WriteByte(' ')
+		buf.WriteString(name)
 	}
 }
 
@@ -115,6 +148,10 @@ func (b *Builder) URL(name, value string) {
 	if value == "" {
 		return
 	}
+	if simpleLocalURL(value) {
+		b.Value(name, value)
+		return
+	}
 	u, err := url.Parse(value)
 	if err != nil || strings.TrimSpace(value) != value ||
 		(u.Scheme != "" && u.Scheme != "http" && u.Scheme != "https") {
@@ -122,6 +159,23 @@ func (b *Builder) URL(name, value string) {
 		return
 	}
 	b.Value(name, value)
+}
+
+// A fragment or a single-slash path with only unreserved ASCII and
+// slashes has no scheme, authority or escapes to parse. Fall back to
+// net/url for everything else, including queries and percent encoding.
+func simpleLocalURL(value string) bool {
+	if !strings.HasPrefix(value, "#") && (!strings.HasPrefix(value, "/") || strings.HasPrefix(value, "//")) {
+		return false
+	}
+	for i := 1; i < len(value); i++ {
+		c := value[i]
+		if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' ||
+			c == '/' || c == '-' || c == '.' || c == '_' || c == '~') {
+			return false
+		}
+	}
+	return true
 }
 
 // ImageURL accepts application-encoded PNGs only in image source fields.
@@ -174,21 +228,18 @@ func (b *Builder) Open(ext m.Attributes) (Text, error) {
 	}
 	if ext != nil {
 		// Isolate extension calls so plain elements keep a stack-local builder.
-		extra := extensionWriter{b: Builder{seen: b.seen, svg: b.svg}}
+		extra := extensionWriter{b: Builder{shared: b.shared, tag: b.tag, svg: b.svg}}
 		if err := ext.WriteAttributes(&extra); err != nil {
 			return "", err
 		}
 		if extra.b.err != nil {
 			return "", extra.b.err
 		}
-		if extra.b.buf.Len() > 0 {
-			b.start(extra.b.buf.Len())
-			b.buf.WriteString(extra.b.buf.String())
-		}
 	}
-	if b.buf.Len() == 0 {
+	buf := b.buffer()
+	if buf.Len() == 0 {
 		return Text(b.tag), nil
 	}
-	b.buf.WriteByte('>')
-	return Text(b.buf.String()), nil
+	buf.WriteByte('>')
+	return Text(buf.String()), nil
 }

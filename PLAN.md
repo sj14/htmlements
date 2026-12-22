@@ -376,6 +376,26 @@ Separates 4-s-Profil, Around the Clock, 100 Runden, 600 editierbare Darts:
   `hx-get`, `hx-target`, `hx-swap` und Text. Gegenproben ohne HTMX und als
   nicht editierbarer `span`. Pufferwachstum zuerst untersuchen.
 
+#### Attribut-Builder – 22. Dezember 2026
+
+`BenchmarkAttributes` im Modul `benchmarks` trennt Aufbau, Rendern und
+beides zusammen. Beim Rendern eines editierbaren Links kostete der alte
+Builder 1.208 B und 12 Allokationen. Nur mehr Platz in beiden Puffern zu
+reservieren erhöhte den Bedarf auf 1.248 B (8 Allokationen). Stattdessen:
+
+1. Gemeinsamer Puffer für Element und Erweiterung mit 96 B Reserve:
+   880 B, 7 Allokationen.
+2. Dazu die ersten acht Attributnamen direkt speichern: 752 B, 5 Allokationen.
+3. Einfache lokale Pfade und Fragmente ohne `url.Parse` prüfen: 464 B,
+   3 Allokationen. Alle anderen URLs durchlaufen die bisherige Prüfung.
+
+Median aus fünf wechselnden Messpaaren gegen `9106789`, 1 CPU, 125 ms:
+Link 3.030 → 1.488 ns, Zeile 10.100 → 6.310 ns, einfacher Span 333 → 365 ns
+(weiter 80 B, eine Allokation). In darts-o-mat `c9114dd` mit 350 ms je Fall
+und voller Historie: 100 Runden Around the Clock 4,69 → 3,76 ms,
+Segmenttraining 4,88 → 4,10 ms. Kurze Spiele zeigen kein einheitliches
+Zeitverhalten. Alle 56 HTML-Ausgaben blieben bytegleich.
+
 #### IfFn
 
 **Vorerst normales `if` bevorzugen.** Bei `m.If(ok, build())` führt Go

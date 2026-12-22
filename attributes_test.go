@@ -100,6 +100,30 @@ type extensionFunc func(m.AttributeWriter) error
 
 func (f extensionFunc) WriteAttributes(w m.AttributeWriter) error { return f(w) }
 
+func TestManyExtensionAttributes(t *testing.T) {
+	fields := extensionFunc(func(w m.AttributeWriter) error {
+		for _, name := range strings.Fields("x-a x-b x-c x-d x-e x-f x-g x-h x-i x-j") {
+			w.Value(name, "ok")
+		}
+		return nil
+	})
+	for _, duplicate := range []string{"", "class", "x-a", "x-j"} {
+		view := h.Div{Class: "card", Ext: fields}
+		if duplicate != "" {
+			view.Ext = m.Attrs(fields, h.Extra{duplicate: "again"})
+		}
+		var out strings.Builder
+		err := view.Render(t.Context(), &out)
+		if duplicate == "" {
+			if err != nil || strings.Count(out.String(), `="ok"`) != 10 {
+				t.Fatalf("got %q, %v", out.String(), err)
+			}
+		} else if !errors.Is(err, m.ErrDuplicateAttribute) || out.Len() != 0 {
+			t.Errorf("duplicate %q: got %q, %v", duplicate, out.String(), err)
+		}
+	}
+}
+
 func TestExtensionErrorsBeforeOpeningTag(t *testing.T) {
 	failed := errors.New("extension failed")
 	attr := func(name string) m.Attributes {

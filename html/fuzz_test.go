@@ -78,7 +78,7 @@ func FuzzAttributes(f *testing.F) {
 }
 
 func FuzzURL(f *testing.F) {
-	for _, s := range []string{"/a?b=1&c=2", "HTTPS://example.org", "//example.org", "mailto:a", "\tcustom:x", "a\nb:c"} {
+	for _, s := range []string{"#", "#board", "/games/1/darts/123", "/a%zz", "/a?b=1&c=2", "HTTPS://example.org", "//example.org", "mailto:a", "\tcustom:x", "a\nb:c"} {
 		f.Add(s)
 	}
 	scheme := regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9+.-]*:`)
