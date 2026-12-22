@@ -345,11 +345,14 @@ Das ist ein gemeinsames Ergebnis mehrerer Änderungen, kein Nachweis für `IfFn`
    Erkennung doppelter Attribute auch über Extension-Grenzen beibehalten.
    [IfFn](#iffn) als Prototyp bewerten. Nur reproduzierbare Verbesserungen
    mit gleichwertiger Ausgabe übernehmen und die Bibliothekstests wiederholen.
-4. **Dart-Suche in darts-o-mat.** Für `mayEditDart` vorhandenen Log-Index
-   oder einmalige Zuordnung pro Rendern gegen die quadratische Suche messen.
-   `GameView.MayEdit` entscheidet weiter über Berechtigungen. Abschließend
-   beide Disziplinen und Verlaufslängen mit templ (`e530ff6`) unter gleichen
-   Bedingungen vergleichen: Zeit, Bytes und Allokationen pro Rendern.
+4. **Dart-Suche und templ-Vergleich – erledigt.** Ein Index pro Historie
+   spart bei 100 Runden nur 2–3 % für 18,5 KB zusätzlich. Daher verworfen.
+   `c9114dd` mit `428bd9a` gegenüber templ `e530ff6`: bei 100 Runden in
+   beiden Disziplinen rund 14 % mehr Zeit, 39 % mehr Bytes, 21 % weniger
+   Allokationen. Bei zwei Runden 61–63 % mehr Zeit. Messreihe und Profile
+   im Projektplan von darts-o-mat. Die Inline-Pagination dort begrenzt die
+   Historie auf 25 Besuche. `BenchmarkTargetGames` vergleicht weiterhin die
+   volle Historie (`render`) und misst die Live-Ansicht separat (`paged`).
 
 #### Profil nach der View-Bereinigung – 22. Dezember 2026
 
